@@ -1,6 +1,6 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 30/11/2026 à 19h16** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 30/11/2026 à 19h17** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 👛 Portefeuille
 
