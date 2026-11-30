@@ -1,6 +1,6 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 30/11/2026 à 13h04** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 30/11/2026 à 13h52** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 👛 Portefeuille
 
@@ -38,6 +38,8 @@
 | Tendance | 0 | 0 % | +0.00 € |
 | Cassure | 0 | 0 % | +0.00 € |
 | Rebond | 0 | 0 % | +0.00 € |
+| Tendance ↓ | 0 | 0 % | +0.00 € |
+| Cassure ↓ | 0 | 0 % | +0.00 € |
 
 ## Feu vert pour l'argent réel ?
 
