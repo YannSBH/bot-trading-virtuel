@@ -3,9 +3,10 @@ Bot de trading VIRTUEL - crypto, rythme moyen (bougies de 4 h).
 Aucun ordre réel : tout est simulé avec les vrais prix Kraken (publics, sans compte).
 
 Chaque exécution :
-  1. récupère les bougies 4 h de 10 cryptos (en euros) ;
+  1. récupère les bougies 4 h de 10 cryptos + l'or (en euros) ;
   2. traite les bougies fermées depuis la dernière exécution ;
-  3. ouvre / ferme des positions virtuelles (stratégies « tendance » et « cassure ») ;
+  3. ouvre / ferme des positions virtuelles (stratégies « tendance », « cassure », « rebond »),
+     avec des mises ajustées selon l'indice Peur et Avidité ;
   4. écrit rapport.md, courbe.svg, journal.csv, etat.json ;
   5. refait un test historique sur ~4 mois (backtest.md).
 """
@@ -27,7 +28,7 @@ PAIRES = {
     "DOT": "DOTEUR", "LTC": "LTCEUR",
     "OR": "PAXGEUR",   # Pax Gold : 1 jeton = 1 once d'or réelle, échangé sur Kraken
 }
-STRATEGIES = {"tendance": "Tendance", "cassure": "Cassure"}
+STRATEGIES = {"tendance": "Tendance", "cassure": "Cassure", "rebond": "Rebond"}
 MAX_POSITIONS = 4              # 4 paris ouverts maximum en même temps
 ETAT_VERSION = 2               # change de version = nouveau départ à 1 000 €
 INTERVALLE_MIN = 240           # bougies de 4 h = rythme moyen
@@ -40,6 +41,7 @@ MULT_MIN, MULT_MAX = 0.5, 2.0  # la mise grandit avec le portefeuille, jusqu'à 
 STOP_ATR = 2.0                 # stop-loss à 2 x la volatilité moyenne (ATR)
 OBJECTIF_ATR = 4.0             # objectif de gain à 4 x l'ATR (gain visé = 2 x risque)
 DUREE_MAX = 30                 # sortie forcée après 30 bougies (5 jours)
+DUREE_REBOND = 12              # un rebond doit arriver en 12 bougies (2 jours) maximum
 MIN_HISTORIQUE = 8             # nb minimum de signaux passés pour oser estimer une probabilité
 ESPERANCE_MIN = 0.001          # on n'engage que si le gain moyen attendu > +0,1 % par trade
 CHAUFFE = 210                  # bougies nécessaires au calcul des moyennes (EMA 200)
@@ -74,8 +76,47 @@ def telecharger(paire):
     ]
 
 
+# Indice Peur et Avidité (alternative.me, gratuit) : jour -> valeur 0..100
+PEUR_AVIDITE = {}
+
+
+def charger_peur():
+    """Historique complet de l'indice. En cas d'erreur : neutre, le bot continue."""
+    global PEUR_AVIDITE
+    try:
+        req = urllib.request.Request("https://api.alternative.me/fng/?limit=0&format=json",
+                                     headers={"User-Agent": "bot-trading-virtuel"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            data = json.load(r)["data"]
+        PEUR_AVIDITE = {int(x["timestamp"]) // 86400: int(x["value"]) for x in data}
+    except Exception as e:
+        print(f"⚠️ Indice Peur et Avidité indisponible : {e}")
+        PEUR_AVIDITE = {}
+
+
+def indice_peur(t):
+    jour = t // 86400
+    return PEUR_AVIDITE.get(jour, PEUR_AVIDITE.get(jour - 1))
+
+
+def libelle_peur(v):
+    if v is None:
+        return "indisponible"
+    return ("Peur extrême" if v <= 25 else "Peur" if v < 45 else "Neutre" if v <= 55
+            else "Avidité" if v < 75 else "Avidité extrême")
+
+
+def multiplicateur_peur(v):
+    """Peur extrême : on mise un peu plus. Avidité extrême : un peu moins."""
+    if v is None:
+        return 1.0
+    return 1.25 if v <= 25 else 0.75 if v >= 75 else 1.0
+
+
 def charger_donnees(source=None):
     """Télécharge toutes les paires ; une paire en erreur est ignorée sans bloquer le bot."""
+    if source is None:
+        charger_peur()
     source = source or telecharger
     donnees = {}
     for a, p in PAIRES.items():
@@ -171,6 +212,13 @@ def signal_cassure(d, i):
             and d["c"][i] > d["e200"][i])
 
 
+def signal_rebond(d, i):
+    """Chute trop forte et trop rapide (RSI sous 25, prix très loin sous sa moyenne)
+    puis premier signe de reprise : on parie sur un rebond technique."""
+    return (d["rsi"][i - 1] < 25 and d["rsi"][i] > d["rsi"][i - 1]
+            and d["c"][i] < d["e20"][i] - 2 * d["atr"][i])
+
+
 def signal(d, i):
     """Renvoie le nom de la stratégie qui donne un signal d'achat, sinon None."""
     if i < CHAUFFE:
@@ -179,12 +227,16 @@ def signal(d, i):
         return "tendance"
     if signal_cassure(d, i):
         return "cassure"
+    if signal_rebond(d, i):
+        return "rebond"
     return None
 
 
-def niveaux(d, i):
+def niveaux(d, i, strategie="tendance"):
     entree = d["c"][i]
     a = d["atr"][i]
+    if strategie == "rebond":
+        return entree - 2.5 * a, entree + 3 * a
     return entree - STOP_ATR * a, entree + OBJECTIF_ATR * a
 
 
@@ -199,6 +251,10 @@ def verifier_sortie(d, j, stop, objectif, age, strategie="tendance"):
         return b["c"], "fin de tendance"
     if strategie == "cassure" and age >= 6 and d["c"][j] < d["e20"][j]:
         return b["c"], "cassure ratée"
+    if strategie == "rebond" and b["c"] >= d["e20"][j]:
+        return b["c"], "rebond atteint"
+    if strategie == "rebond" and age >= DUREE_REBOND:
+        return b["c"], "pas de rebond"
     if age >= DUREE_MAX:
         return b["c"], "durée max"
     return None
@@ -217,7 +273,7 @@ def issues_signaux(donnees):
             strat = signal(d, i)
             if not strat:
                 continue
-            stop, obj = niveaux(d, i)
+            stop, obj = niveaux(d, i, strat)
             for j in range(i + 1, n):
                 s = verifier_sortie(d, j, stop, obj, j - i, strat)
                 if s:
@@ -254,10 +310,12 @@ def niveau_mise(capital):
     return mult, RISQUE_BASE * mult, min(0.5, POSITION_BASE * mult)
 
 
-def taille_position(capital, liquidites, prix, stop, est):
-    """Mise = quart de Kelly, plafonnée par le niveau de mise du moment."""
+def taille_position(capital, liquidites, prix, stop, est, mult_peur=1.0):
+    """Mise = quart de Kelly, plafonnée par le niveau de mise du moment,
+    puis ajustée selon l'humeur du marché (Peur et Avidité)."""
     _, risque_max, position_max = niveau_mise(capital)
-    risque = min(risque_max, est["kelly"] / 4)
+    risque = min(risque_max, est["kelly"] / 4) * mult_peur
+    position_max = min(0.5, position_max * mult_peur)
     if risque <= 0:
         return 0.0
     distance = (prix - stop) / prix
@@ -336,14 +394,17 @@ def avancer(etat, donnees, issues):
             if not strat:
                 continue
             est = estimer(issues, t, strat)
-            decision = {"t": t, "actif": a, "strategie": strat, "n": est["n"], "raison": est["raison"]}
+            peur = indice_peur(t)
+            decision = {"t": t, "actif": a, "strategie": strat, "n": est["n"], "raison": est["raison"],
+                        "peur": peur}
             if est.get("p") is not None:
                 decision.update(p=round(est["p"], 3), esperance=round(est["esperance"], 4))
             if est["ok"] and len(etat["positions"]) >= MAX_POSITIONS:
                 decision["raison"] = "déjà 4 paris ouverts"
             elif est["ok"]:
-                stop, obj = niveaux(d, i)
-                valeur = taille_position(capital, etat["liquidites"], d["c"][i], stop, est)
+                stop, obj = niveaux(d, i, strat)
+                valeur = taille_position(capital, etat["liquidites"], d["c"][i], stop, est,
+                                         multiplicateur_peur(peur))
                 if valeur > 0:
                     prix = d["c"][i] * (1 + GLISSEMENT)
                     cout = valeur * (1 + FRAIS)
@@ -493,11 +554,12 @@ def ecrire_rapport(etat, donnees):
     gains_realises = sum(x["resultat"] for x in etat["trades"])
     valeur = etat["liquidites"] + investi + latent_total
     mult, risque, pos_max = niveau_mise(valeur)
+    fng = indice_peur(etat["dernier_t"])
 
     with open(F_RAPPORT, "w", encoding="utf-8") as f:
         f.write(f"""# 🤖 Bot de trading virtuel
 
-**Mis à jour le {maj}** (heure de Saint-Barth) · {len(donnees)} cryptos en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le {maj}** (heure de Saint-Barth) · {len(donnees)} actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 👛 Portefeuille
 
@@ -515,6 +577,7 @@ def ecrire_rapport(etat, donnees):
 | Gains encaissés (paris terminés) | **{gains_realises:+.2f} €** |
 | Gains en cours (paris ouverts) | {latent_total:+.2f} € |
 | Niveau de mise actuel | x{mult:.2f} → jusqu'à {100 * risque:.2f} % de risque et {100 * pos_max:.0f} % du portefeuille par pari |
+| Humeur du marché | {fng if fng is not None else '–'}/100 ({libelle_peur(fng)}) → mises x{multiplicateur_peur(fng):.2f} |
 
 ## 📈 Comparaison
 
@@ -600,7 +663,7 @@ Signaux repérés au total (avant filtre de probabilité) : {len(issues)}
 # ----------------------------------------------------------------------------
 # PROGRAMME PRINCIPAL
 # ----------------------------------------------------------------------------
-def main(source=telecharger):
+def main(source=None):
     donnees = charger_donnees(source)
     issues = issues_signaux(donnees)
 
