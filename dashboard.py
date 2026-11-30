@@ -59,20 +59,29 @@ def lignes_trades(trades, n):
     out = []
     for x in reversed(trades[-n:]):
         out.append(f"""<div class="ligne">
-<div><b>{x['actif']}</b> <small>{bot.date(x['ouverture'])} → {bot.date(x['fermeture'])}</small><br><small>{html.escape(x['raison'])} · mise {euros(x['mise'])}</small></div>
+<div><b>{x['actif']}</b> <span class="tag">{bot.STRATEGIES.get(x.get('strategie'), '')}</span> <small>{bot.date(x['ouverture'])} → {bot.date(x['fermeture'])}</small><br><small>{html.escape(x['raison'])} · mise {euros(x['mise'])}</small></div>
 <div class="droite {couleur(x['resultat'])}"><b>{euros(x['resultat'], True)}</b><br><small>{pct(x['resultat_pct'])}</small></div></div>""")
     return "".join(out)
 
 
+def blocs_strat(trades):
+    out = []
+    for v in bot.stats_strategies(trades).values():
+        out.append(f"""<div class="carte"><div class="etiq">{v['nom']}</div>
+<div class="chiffre {couleur(v['gains'])}">{euros(v['gains'], True)}</div>
+<small>{v['nb']} paris · réussite {v['reussite']:.0f} %</small></div>""")
+    return '<div class="grille" style="margin-bottom:10px">' + "".join(out) + "</div>"
+
+
 def generer():
-    donnees = {a: bot.preparer(bot.telecharger(p)) for a, p in bot.PAIRES.items()}
+    donnees = bot.charger_donnees()
     issues = bot.issues_signaux(donnees)
     with open(bot.F_ETAT, encoding="utf-8") as f:
         etat = json.load(f)
 
     s = bot.stats(etat)
     investi = sum(p["cout"] for p in etat["positions"].values())
-    latent = sum(p["quantite"] * donnees[a]["c"][-1] * (1 - bot.FRAIS) - p["cout"]
+    latent = sum(p["quantite"] * bot.dernier_prix(donnees, a, p) * (1 - bot.FRAIS) - p["cout"]
                  for a, p in etat["positions"].items())
     encaisse = sum(x["resultat"] for x in etat["trades"])
     valeur = etat["liquidites"] + investi + latent
@@ -82,12 +91,12 @@ def generer():
     # Positions ouvertes
     pos_html = []
     for a, p in etat["positions"].items():
-        prix = donnees[a]["c"][-1]
+        prix = bot.dernier_prix(donnees, a, p)
         lat = p["quantite"] * prix * (1 - bot.FRAIS) - p["cout"]
         prog = (prix - p["stop"]) / max(p["objectif"] - p["stop"], 1e-9)
         prog = max(0, min(1, prog))
         pos_html.append(f"""<div class="carte pos-carte">
-<div class="ligne"><div><b>{a}</b> <small>depuis {bot.date(p['t'])}</small><br><small>mise {euros(p['cout'])} · proba. {100 * p['p']:.0f} %</small></div>
+<div class="ligne"><div><b>{a}</b> <span class="tag">{bot.STRATEGIES[p['strategie']]}</span> <small>depuis {bot.date(p['t'])}</small><br><small>mise {euros(p['cout'])} · proba. {100 * p['p']:.0f} %</small></div>
 <div class="droite {couleur(lat)}"><b>{euros(lat, True)}</b></div></div>
 <div class="jauge"><div style="width:{100 * prog:.0f}%"></div></div>
 <div class="axe"><span>stop {prix_fmt(p['stop'])}</span><span>actuel {prix_fmt(prix)}</span><span>objectif {prix_fmt(p['objectif'])}</span></div></div>""")
@@ -99,7 +108,7 @@ def generer():
         engage = "mise" in x
         detail = (f"proba. {100 * x['p']:.0f} % · espérance {pct(100 * x['esperance'])}"
                   if "p" in x else f"{x['n']} signaux passés")
-        dec.append(f"""<div class="ligne"><div><b>{x['actif']}</b> <small>{bot.date(x['t'])}</small><br><small>{detail}</small></div>
+        dec.append(f"""<div class="ligne"><div><b>{x['actif']}</b> <span class="tag">{bot.STRATEGIES.get(x.get('strategie'), '')}</span> <small>{bot.date(x['t'])}</small><br><small>{detail}</small></div>
 <div class="droite"><span class="badge {'ok' if engage else ''}">{euros(x['mise']) + ' misés' if engage else html.escape(x['raison'])}</span></div></div>""")
     decisions = "".join(dec) or '<p class="vide">Aucun signal analysé pour l\'instant.</p>'
 
@@ -151,11 +160,13 @@ small{{color:var(--doux);font-size:12.5px}}.sous{{color:var(--doux);font-size:13
 .badge{{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--bord);color:var(--doux)}}.badge.ok{{background:rgba(63,185,80,.15);color:var(--vert)}}
 .niveau{{display:flex;align-items:center;gap:12px}}.niveau .barre{{flex:1;height:8px;background:var(--bord);border-radius:4px;overflow:hidden}}.niveau .barre div{{height:100%;background:var(--accent)}}
 .verdict{{font-weight:600;margin-top:8px}}.vide{{color:var(--doux);font-size:14px;margin:4px 0}}
+
+.tag{{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--bord);color:var(--doux);vertical-align:1px}}
 details summary{{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6px}}
 </style></head><body>
 
 <h1>📈 Bot de trading virtuel</h1>
-<div class="sous">BTC · ETH · SOL en euros · mis à jour le {maj} · <b>aucun argent réel</b></div>
+<div class="sous">{len(donnees)} cryptos en euros · mis à jour le {maj} · <b>aucun argent réel</b></div>
 
 <h2>👛 Portefeuille</h2>
 <div class="carte hero">
@@ -187,6 +198,9 @@ details summary{{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6p
 <div class="ligne"><div>Chute maximale</div><div class="droite"><b>{pct(s['dd'], False)}</b></div></div>
 </div>
 
+<h2>🧩 Par stratégie</h2>
+{blocs_strat(etat['trades'])}
+
 <h2>🎯 Paris en cours</h2>
 {positions}
 
@@ -207,6 +221,7 @@ details summary{{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6p
 <div><div class="etiq">Acheter et garder</div><div class="chiffre {couleur(sb['perf_bh'])}">{pct(sb['perf_bh'])}</div></div>
 </div>
 {graphique(bt['courbe'], 'b')}
+{blocs_strat(bt['trades'])}
 <small>{sb['nb']} paris · réussite {sb['reussite']:.0f} % · chute max {pct(sb['dd'], False)}. Un bon test historique ne garantit rien : seul le test en direct compte.</small>
 <details><summary>Voir les paris simulés</summary><div class="liste">{lignes_trades(bt['trades'], 40)}</div></details>
 </div>
@@ -219,7 +234,8 @@ details summary{{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6p
 
 
 def prix_fmt(v):
-    return f"{v:,.2f}".replace(",", " ").replace(".", ",")
+    s = f"{v:,.2f}" if v >= 10 else f"{v:,.4f}"   # 4 décimales pour les petites cryptos (DOGE, ADA…)
+    return s.replace(",", " ").replace(".", ",")
 
 
 if __name__ == "__main__":
