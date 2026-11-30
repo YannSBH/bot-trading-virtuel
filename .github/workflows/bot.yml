@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency: bot-trading
 
@@ -14,6 +16,9 @@ jobs:
   executer:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,6 +26,8 @@ jobs:
           python-version: "3.12"
       - name: Lancer le bot
         run: python bot.py
+      - name: Créer le tableau de bord
+        run: python dashboard.py
       - name: Enregistrer les résultats
         run: |
           git config user.name "bot-trading"
@@ -28,3 +35,10 @@ jobs:
           git add -A
           git diff --cached --quiet || git commit -m "Mise à jour $(date -u +'%d/%m %Hh')"
           git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Publier le tableau de bord
+        id: publication
+        uses: actions/deploy-pages@v4
