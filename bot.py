@@ -5,8 +5,9 @@ Aucun ordre réel : tout est simulé avec les vrais prix Kraken (publics, sans c
 Chaque exécution :
   1. récupère les bougies 4 h de 10 cryptos + l'or (en euros) ;
   2. traite les bougies fermées depuis la dernière exécution ;
-  3. ouvre / ferme des positions virtuelles (stratégies « tendance », « cassure », « rebond »),
-     avec des mises ajustées selon l'indice Peur et Avidité ;
+  3. ouvre / ferme des positions virtuelles, à la hausse (« tendance », « cassure », « rebond »)
+     et à la baisse (« tendance ↓ », « cassure ↓ »), avec des mises ajustées selon
+     l'indice Peur et Avidité ;
   4. écrit rapport.md, courbe.svg, journal.csv, etat.json ;
   5. refait un test historique sur ~4 mois (backtest.md).
 """
@@ -28,13 +29,16 @@ PAIRES = {
     "DOT": "DOTEUR", "LTC": "LTCEUR",
     "OR": "PAXGEUR",   # Pax Gold : 1 jeton = 1 once d'or réelle, échangé sur Kraken
 }
-STRATEGIES = {"tendance": "Tendance", "cassure": "Cassure", "rebond": "Rebond"}
+STRATEGIES = {"tendance": "Tendance", "cassure": "Cassure", "rebond": "Rebond",
+              "tendance_baisse": "Tendance ↓", "cassure_baisse": "Cassure ↓"}
+BAISSE = {"tendance_baisse", "cassure_baisse"}   # paris à la baisse (vente à découvert)
 MAX_POSITIONS = 4              # 4 paris ouverts maximum en même temps
 ETAT_VERSION = 2               # change de version = nouveau départ à 1 000 €
 INTERVALLE_MIN = 240           # bougies de 4 h = rythme moyen
 CAPITAL_INITIAL = 1000.0       # euros virtuels
 FRAIS = 0.0026                 # frais Kraken "taker" par ordre (0,26 %)
 GLISSEMENT = 0.001             # écart de prix défavorable par ordre (0,1 %)
+FRAIS_EMPRUNT = 0.0002         # pari à la baisse : frais d'emprunt Kraken (0,02 % à l'ouverture + 0,02 % toutes les 4 h)
 RISQUE_BASE = 0.015           # perte max acceptée par trade au départ : 1,5 % du capital
 POSITION_BASE = 0.30           # taille max d'une position au départ : 30 % du capital
 MULT_MIN, MULT_MAX = 0.5, 2.0  # la mise grandit avec le portefeuille, jusqu'à x2 (et se réduit après des pertes)
@@ -176,12 +180,13 @@ def preparer(bougies):
     c = [b["c"] for b in bougies]
     n = len(bougies)
     # plus haut des 20 bougies précédentes et largeur de cette zone (calme ou agitée)
-    haut20, largeur = [None] * n, [None] * n
+    haut20, bas20, largeur = [None] * n, [None] * n, [None] * n
     for i in range(20, n):
         fen = bougies[i - 20:i]
         h = max(x["h"] for x in fen)
         l = min(x["l"] for x in fen)
         haut20[i] = h
+        bas20[i] = l
         largeur[i] = (h - l) / c[i - 1]
     calme = [False] * n
     for i in range(120, n):
@@ -190,7 +195,7 @@ def preparer(bougies):
     return {
         "b": bougies, "c": c,
         "e20": ema(c, 20), "e50": ema(c, 50), "e200": ema(c, 200),
-        "rsi": rsi(c), "atr": atr(bougies), "haut20": haut20, "calme": calme,
+        "rsi": rsi(c), "atr": atr(bougies), "haut20": haut20, "bas20": bas20, "calme": calme,
         "idx": {b["t"]: i for i, b in enumerate(bougies)},
     }
 
@@ -219,8 +224,22 @@ def signal_rebond(d, i):
             and d["c"][i] < d["e20"][i] - 2 * d["atr"][i])
 
 
+def signal_tendance_baisse(d, i):
+    """Miroir de « tendance » : baisse nette + fin d'un petit rebond (le RSI repasse sous 50)."""
+    baisse = d["e20"][i] < d["e50"][i] < d["e200"][i] and d["c"][i] < d["e50"][i]
+    rechute = d["rsi"][i - 1] > 50 >= d["rsi"][i] >= 30
+    return baisse and rechute
+
+
+def signal_cassure_baisse(d, i):
+    """Miroir de « cassure » : après une période calme, le prix casse par le bas."""
+    return (d["calme"][i - 1] and d["bas20"][i] is not None
+            and d["c"][i] < d["bas20"][i] and d["c"][i - 1] >= d["bas20"][i - 1]
+            and d["c"][i] < d["e200"][i])
+
+
 def signal(d, i):
-    """Renvoie le nom de la stratégie qui donne un signal d'achat, sinon None."""
+    """Renvoie le nom de la stratégie qui donne un signal, sinon None."""
     if i < CHAUFFE:
         return None
     if signal_tendance(d, i):
@@ -229,6 +248,10 @@ def signal(d, i):
         return "cassure"
     if signal_rebond(d, i):
         return "rebond"
+    if signal_tendance_baisse(d, i):
+        return "tendance_baisse"
+    if signal_cassure_baisse(d, i):
+        return "cassure_baisse"
     return None
 
 
@@ -237,12 +260,26 @@ def niveaux(d, i, strategie="tendance"):
     a = d["atr"][i]
     if strategie == "rebond":
         return entree - 2.5 * a, entree + 3 * a
+    if strategie in BAISSE:                 # à la baisse : stop au-dessus, objectif en dessous
+        return entree + STOP_ATR * a, entree - OBJECTIF_ATR * a
     return entree - STOP_ATR * a, entree + OBJECTIF_ATR * a
 
 
 def verifier_sortie(d, j, stop, objectif, age, strategie="tendance"):
     """Renvoie (prix_sortie, raison) si la position doit être fermée à la bougie j."""
     b = d["b"][j]
+    if strategie in BAISSE:
+        if b["h"] >= stop:                  # prudence : le stop passe avant l'objectif
+            return max(stop, b["o"]), "stop-loss"
+        if b["l"] <= objectif:
+            return min(objectif, b["o"]), "objectif"
+        if strategie == "tendance_baisse" and d["e20"][j] > d["e50"][j]:
+            return b["c"], "fin de baisse"
+        if strategie == "cassure_baisse" and age >= 6 and d["c"][j] > d["e20"][j]:
+            return b["c"], "cassure ratée"
+        if age >= DUREE_MAX:
+            return b["c"], "durée max"
+        return None
     if b["l"] <= stop:                      # prudence : le stop passe avant l'objectif
         return min(stop, b["o"]), "stop-loss"
     if b["h"] >= objectif:
@@ -277,7 +314,11 @@ def issues_signaux(donnees):
             for j in range(i + 1, n):
                 s = verifier_sortie(d, j, stop, obj, j - i, strat)
                 if s:
-                    r = s[0] / d["c"][i] - 1 - cout_aller_retour()
+                    if strat in BAISSE:
+                        r = (1 - s[0] / d["c"][i] - cout_aller_retour()
+                             - FRAIS_EMPRUNT * (j - i + 1))
+                    else:
+                        r = s[0] / d["c"][i] - 1 - cout_aller_retour()
                     issues.append({"actif": actif, "strategie": strat, "t_signal": d["b"][i]["t"],
                                    "t_fin": d["b"][j]["t"], "r": r})
                     break
@@ -318,7 +359,7 @@ def taille_position(capital, liquidites, prix, stop, est, mult_peur=1.0):
     position_max = min(0.5, position_max * mult_peur)
     if risque <= 0:
         return 0.0
-    distance = (prix - stop) / prix
+    distance = abs(prix - stop) / prix
     valeur = capital * risque / max(distance, 0.005)
     valeur = min(valeur, capital * position_max, liquidites / (1 + FRAIS + GLISSEMENT))
     return valeur if valeur >= 10 else 0.0
@@ -337,6 +378,26 @@ def etat_neuf(t0, donnees):
     }
 
 
+def est_baisse(pos):
+    return pos.get("strategie") in BAISSE
+
+
+def valeur_position(pos, prix):
+    """Ce que vaut la position au prix donné (avant frais de sortie)."""
+    if est_baisse(pos):
+        # mise bloquée en garantie + gain si le prix a baissé (perte s'il a monté)
+        mise = pos["quantite"] * pos["entree"]   # garantie bloquée (les frais d'entrée sont perdus)
+        return mise + pos["quantite"] * (pos["entree"] - prix) - pos.get("frais_emprunt", 0)
+    return pos["quantite"] * prix
+
+
+def latent(pos, prix):
+    """Gain ou perte en cours si on fermait maintenant, frais de sortie compris."""
+    if est_baisse(pos):
+        return valeur_position(pos, prix) - pos["quantite"] * prix * FRAIS - pos["cout"]
+    return pos["quantite"] * prix * (1 - FRAIS) - pos["cout"]
+
+
 def valeur_totale(etat, donnees, t):
     v = etat["liquidites"]
     for a, pos in etat["positions"].items():
@@ -344,7 +405,7 @@ def valeur_totale(etat, donnees, t):
         i = d["idx"].get(t) if d else None
         prix = d["c"][i] if i is not None else pos.get("dernier_prix", pos["entree"])
         pos["dernier_prix"] = prix
-        v += pos["quantite"] * prix
+        v += valeur_position(pos, prix)
     return v
 
 
@@ -370,11 +431,16 @@ def avancer(etat, donnees, issues):
                 continue
             pos = etat["positions"][a]
             pos["age"] += 1
+            if est_baisse(pos):
+                pos["frais_emprunt"] = pos.get("frais_emprunt", 0) + FRAIS_EMPRUNT * pos["quantite"] * pos["entree"]
             s = verifier_sortie(d, j, pos["stop"], pos["objectif"], pos["age"], pos["strategie"])
             if s:
-                prix = s[0] * (1 - GLISSEMENT)
-                brut = pos["quantite"] * prix
-                net = brut * (1 - FRAIS)
+                if est_baisse(pos):
+                    prix = s[0] * (1 + GLISSEMENT)          # on rachète un peu plus cher
+                    net = valeur_position(pos, prix) - pos["quantite"] * prix * FRAIS
+                else:
+                    prix = s[0] * (1 - GLISSEMENT)
+                    net = pos["quantite"] * prix * (1 - FRAIS)
                 etat["liquidites"] += net
                 res = net - pos["cout"]
                 etat["trades"].append({
@@ -406,8 +472,9 @@ def avancer(etat, donnees, issues):
                 valeur = taille_position(capital, etat["liquidites"], d["c"][i], stop, est,
                                          multiplicateur_peur(peur))
                 if valeur > 0:
-                    prix = d["c"][i] * (1 + GLISSEMENT)
-                    cout = valeur * (1 + FRAIS)
+                    baisse = strat in BAISSE
+                    prix = d["c"][i] * (1 - GLISSEMENT if baisse else 1 + GLISSEMENT)
+                    cout = valeur * (1 + FRAIS + (FRAIS_EMPRUNT if baisse else 0))
                     etat["liquidites"] -= cout
                     etat["positions"][a] = {
                         "t": t, "entree": prix, "quantite": valeur / prix, "cout": cout,
@@ -532,9 +599,9 @@ def ecrire_rapport(etat, donnees):
     pos = []
     for a, p in etat["positions"].items():
         prix = dernier_prix(donnees, a, p)
-        latent = p["quantite"] * prix * (1 - FRAIS) - p["cout"]
+        lat = latent(p, prix)
         pos.append(f"| {a} | {STRATEGIES[p['strategie']]} | {date(p['t'])} | {p['entree']:.4g} | {prix:.4g} | {p['stop']:.4g} | "
-                   f"{p['objectif']:.4g} | {100 * p['p']:.0f} % | {latent:+.2f} € |")
+                   f"{p['objectif']:.4g} | {100 * p['p']:.0f} % | {lat:+.2f} € |")
     bloc_pos = ("| Actif | Stratégie | Ouvert | Entrée | Prix actuel | Stop | Objectif | Proba. estimée | Latent |\n"
                 "|---|---|---|---|---|---|---|---|---|\n" + "\n".join(pos)) if pos else "_Aucune position ouverte._"
     dec = []
@@ -549,8 +616,7 @@ def ecrire_rapport(etat, donnees):
                       for v in stats_strategies(etat["trades"]).values())
 
     investi = sum(p["cout"] for p in etat["positions"].values())
-    latent_total = sum(p["quantite"] * dernier_prix(donnees, a, p) * (1 - FRAIS) - p["cout"]
-                       for a, p in etat["positions"].items())
+    latent_total = sum(latent(p, dernier_prix(donnees, a, p)) for a, p in etat["positions"].items())
     gains_realises = sum(x["resultat"] for x in etat["trades"])
     valeur = etat["liquidites"] + investi + latent_total
     mult, risque, pos_max = niveau_mise(valeur)
