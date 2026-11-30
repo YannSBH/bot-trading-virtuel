@@ -1,6 +1,6 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 30/11/2026 à 11h52** (heure de Saint-Barth) · 11 cryptos en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 30/11/2026 à 13h02** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 👛 Portefeuille
 
@@ -18,13 +18,14 @@
 | Gains encaissés (paris terminés) | **+0.00 €** |
 | Gains en cours (paris ouverts) | +0.00 € |
 | Niveau de mise actuel | x1.00 → jusqu'à 1.50 % de risque et 30 % du portefeuille par pari |
+| Humeur du marché | 19/100 (Peur extrême) → mises x1.25 |
 
 ## 📈 Comparaison
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **1000.00 €** | 1000.78 € |
-| Performance | **+0.00 %** | +0.08 % |
+| Valeur | **1000.00 €** | 996.39 € |
+| Performance | **+0.00 %** | -0.36 % |
 
 0 trades terminés · réussite 0 % · gain moyen +0.00 % par trade · chute max 0.0 %
 
@@ -36,12 +37,13 @@
 |---|---|---|---|
 | Tendance | 0 | 0 % | +0.00 € |
 | Cassure | 0 | 0 % | +0.00 € |
+| Rebond | 0 | 0 % | +0.00 € |
 
 ## Feu vert pour l'argent réel ?
 
-- ⬜ au moins 60 jours de test (0 j)
+- ⬜ au moins 60 jours de test (1 j)
 - ⬜ au moins 20 trades terminés (0)
-- ⬜ meilleur que « acheter et garder » (+0.0 % contre +0.1 %)
+- ✅ meilleur que « acheter et garder » (+0.0 % contre -0.4 %)
 - ⬜ en gain, frais compris
 - ✅ chute maximale sous 15 % (0.0 %)
 
