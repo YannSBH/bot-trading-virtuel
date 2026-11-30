@@ -29,12 +29,15 @@ small{color:var(--doux);font-size:12.5px}.sous{color:var(--doux);font-size:13px}
 .niveau{display:flex;align-items:center;gap:12px}.niveau .barre{flex:1;height:8px;background:var(--bord);border-radius:4px;overflow:hidden}.niveau .barre div{height:100%;background:var(--accent)}
 .verdict{font-weight:600;margin-top:8px}.vide{color:var(--doux);font-size:14px;margin:4px 0}
 
+.grille3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grille3 .carte{margin:0;padding:12px 10px}.grille3 .chiffre{font-size:16px}
+.humeur{height:8px;border-radius:4px;margin-top:12px;position:relative;background:linear-gradient(90deg,#f85149,#d29922 35%,#8b949e 50%,#56d364 65%,#3fb950)}
+.humeur div{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--texte)}
 .tag{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--bord);color:var(--doux);vertical-align:1px}
 details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6px}
 </style></head><body>
 
 <h1>📈 Bot de trading virtuel</h1>
-<div class="sous">11 cryptos en euros · mis à jour le 30/11/2026 à 13h02 · <b>aucun argent réel</b></div>
+<div class="sous">11 actifs (cryptos + or) · mis à jour le 30/11/2026 à 13h04 · <b>aucun argent réel</b></div>
 
 <h2>👛 Portefeuille</h2>
 <div class="carte hero">
@@ -58,6 +61,15 @@ details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6px
 <small>Jusqu'à 1,50 % de risque et 30 % du portefeuille par pari</small>
 </div>
 
+<h2>🌡️ Humeur du marché crypto</h2>
+<div class="carte">
+<div class="ligne" style="padding-top:0"><div><span class="chiffre">19</span><small> /100</small><br><b>Peur extrême</b></div>
+<div class="droite"><small>mises augmentées (x1,25)</small></div></div>
+<div class="humeur"><div style="left:19%"></div></div>
+<div class="axe"><span>Peur extrême</span><span>Neutre</span><span>Avidité extrême</span></div>
+<small>Indice Peur et Avidité (alternative.me). Le bot mise un peu plus quand tout le monde panique, un peu moins dans l’euphorie.</small>
+</div>
+
 <h2>📊 Évolution</h2>
 <div class="carte"><svg viewBox="0 0 600 240" preserveAspectRatio="none" class="graph" role="img" aria-label="Évolution du portefeuille">
 <defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1">
@@ -76,7 +88,7 @@ details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6px
 </div>
 
 <h2>🧩 Par stratégie</h2>
-<div class="grille" style="margin-bottom:10px"><div class="carte"><div class="etiq">Tendance</div>
+<div class="grille3" style="margin-bottom:10px"><div class="carte"><div class="etiq">Tendance</div>
 <div class="chiffre ">+0,00 €</div>
 <small>0 paris · réussite 0 %</small></div><div class="carte"><div class="etiq">Cassure</div>
 <div class="chiffre ">+0,00 €</div>
@@ -113,7 +125,7 @@ details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6px
 </svg>
 <div class="axe"><span>06/09 16h</span><span>1 249,76 € max · 676,11 € min</span><span>30/11 08h</span></div>
 <div class="legende"><span><i class="l-bot"></i>Bot</span><span><i class="l-bh"></i>Acheter et garder</span><span><i class="l-ref"></i>Départ 1 000,00 €</span></div>
-<div class="grille" style="margin-bottom:10px"><div class="carte"><div class="etiq">Tendance</div>
+<div class="grille3" style="margin-bottom:10px"><div class="carte"><div class="etiq">Tendance</div>
 <div class="chiffre neg">-25,18 €</div>
 <small>8 paris · réussite 50 %</small></div><div class="carte"><div class="etiq">Cassure</div>
 <div class="chiffre ">+0,00 €</div>
