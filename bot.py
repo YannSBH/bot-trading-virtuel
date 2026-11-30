@@ -25,6 +25,7 @@ PAIRES = {
     "BTC": "XBTEUR", "ETH": "ETHEUR", "SOL": "SOLEUR", "XRP": "XRPEUR",
     "ADA": "ADAEUR", "DOGE": "XDGEUR", "LINK": "LINKEUR", "AVAX": "AVAXEUR",
     "DOT": "DOTEUR", "LTC": "LTCEUR",
+    "OR": "PAXGEUR",   # Pax Gold : 1 jeton = 1 once d'or réelle, échangé sur Kraken
 }
 STRATEGIES = {"tendance": "Tendance", "cassure": "Cassure"}
 MAX_POSITIONS = 4              # 4 paris ouverts maximum en même temps
