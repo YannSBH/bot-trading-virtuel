@@ -1,0 +1,533 @@
+"""
+Bot de trading VIRTUEL - crypto, rythme moyen (bougies de 4 h).
+Aucun ordre réel : tout est simulé avec les vrais prix Kraken (publics, sans compte).
+
+Chaque exécution :
+  1. récupère les bougies 4 h de BTC, ETH, SOL (en euros) ;
+  2. traite les bougies fermées depuis la dernière exécution ;
+  3. ouvre / ferme des positions virtuelles selon la stratégie ;
+  4. écrit rapport.md, courbe.svg, journal.csv, etat.json ;
+  5. refait un test historique sur ~4 mois (backtest.md).
+"""
+
+import csv
+import json
+import math
+import os
+import sys
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+# ----------------------------------------------------------------------------
+# RÉGLAGES (tu peux les modifier)
+# ----------------------------------------------------------------------------
+PAIRES = {"BTC": "XBTEUR", "ETH": "ETHEUR", "SOL": "SOLEUR"}
+INTERVALLE_MIN = 240           # bougies de 4 h = rythme moyen
+CAPITAL_INITIAL = 1000.0       # euros virtuels
+FRAIS = 0.0026                 # frais Kraken "taker" par ordre (0,26 %)
+GLISSEMENT = 0.001             # écart de prix défavorable par ordre (0,1 %)
+RISQUE_BASE = 0.015           # perte max acceptée par trade au départ : 1,5 % du capital
+POSITION_BASE = 0.30           # taille max d'une position au départ : 30 % du capital
+MULT_MIN, MULT_MAX = 0.5, 2.0  # la mise grandit avec le portefeuille, jusqu'à x2 (et se réduit après des pertes)
+STOP_ATR = 2.0                 # stop-loss à 2 x la volatilité moyenne (ATR)
+OBJECTIF_ATR = 4.0             # objectif de gain à 4 x l'ATR (gain visé = 2 x risque)
+DUREE_MAX = 30                 # sortie forcée après 30 bougies (5 jours)
+MIN_HISTORIQUE = 8             # nb minimum de signaux passés pour oser estimer une probabilité
+ESPERANCE_MIN = 0.001          # on n'engage que si le gain moyen attendu > +0,1 % par trade
+CHAUFFE = 210                  # bougies nécessaires au calcul des moyennes (EMA 200)
+
+FUSEAU = timezone(timedelta(hours=-4))   # heure de Guadeloupe / Saint-Barth
+DOSSIER = os.path.dirname(os.path.abspath(__file__))
+F_ETAT = os.path.join(DOSSIER, "etat.json")
+F_RAPPORT = os.path.join(DOSSIER, "rapport.md")
+F_COURBE = os.path.join(DOSSIER, "courbe.svg")
+F_JOURNAL = os.path.join(DOSSIER, "journal.csv")
+F_BACKTEST = os.path.join(DOSSIER, "backtest.md")
+F_COURBE_BT = os.path.join(DOSSIER, "courbe_backtest.svg")
+
+
+# ----------------------------------------------------------------------------
+# DONNÉES
+# ----------------------------------------------------------------------------
+def telecharger(paire):
+    """Bougies 4 h Kraken (720 max ≈ 4 mois). Retire la bougie en cours."""
+    url = f"https://api.kraken.com/0/public/OHLC?pair={paire}&interval={INTERVALLE_MIN}"
+    req = urllib.request.Request(url, headers={"User-Agent": "bot-trading-virtuel"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.load(r)
+    if data.get("error"):
+        raise RuntimeError(f"Kraken {paire}: {data['error']}")
+    cle = [k for k in data["result"] if k != "last"][0]
+    lignes = data["result"][cle][:-1]   # la dernière bougie n'est pas fermée
+    return [
+        {"t": int(l[0]), "o": float(l[1]), "h": float(l[2]),
+         "l": float(l[3]), "c": float(l[4])}
+        for l in lignes
+    ]
+
+
+# ----------------------------------------------------------------------------
+# INDICATEURS
+# ----------------------------------------------------------------------------
+def ema(valeurs, n):
+    k = 2 / (n + 1)
+    out, m = [], None
+    for v in valeurs:
+        m = v if m is None else v * k + m * (1 - k)
+        out.append(m)
+    return out
+
+
+def rsi(closes, n=14):
+    out = [50.0] * len(closes)
+    gain = perte = 0.0
+    for i in range(1, len(closes)):
+        d = closes[i] - closes[i - 1]
+        g, p = max(d, 0), max(-d, 0)
+        if i <= n:
+            gain += g / n
+            perte += p / n
+        else:
+            gain = (gain * (n - 1) + g) / n
+            perte = (perte * (n - 1) + p) / n
+        if i >= n:
+            out[i] = 100.0 if perte == 0 else 100 - 100 / (1 + gain / perte)
+    return out
+
+
+def atr(bougies, n=14):
+    out, m = [], None
+    for i, b in enumerate(bougies):
+        tr = b["h"] - b["l"] if i == 0 else max(
+            b["h"] - b["l"],
+            abs(b["h"] - bougies[i - 1]["c"]),
+            abs(b["l"] - bougies[i - 1]["c"]))
+        m = tr if m is None else (m * (n - 1) + tr) / n
+        out.append(m)
+    return out
+
+
+def preparer(bougies):
+    c = [b["c"] for b in bougies]
+    return {
+        "b": bougies, "c": c,
+        "e20": ema(c, 20), "e50": ema(c, 50), "e200": ema(c, 200),
+        "rsi": rsi(c), "atr": atr(bougies),
+        "idx": {b["t"]: i for i, b in enumerate(bougies)},
+    }
+
+
+# ----------------------------------------------------------------------------
+# STRATÉGIE
+# ----------------------------------------------------------------------------
+def signal_achat(d, i):
+    """Tendance haussière nette + fin de repli (le RSI repasse au-dessus de 50)."""
+    if i < CHAUFFE:
+        return False
+    tendance = d["e20"][i] > d["e50"][i] > d["e200"][i] and d["c"][i] > d["e50"][i]
+    reprise = d["rsi"][i - 1] < 50 <= d["rsi"][i] <= 70
+    return tendance and reprise
+
+
+def niveaux(d, i):
+    entree = d["c"][i]
+    a = d["atr"][i]
+    return entree - STOP_ATR * a, entree + OBJECTIF_ATR * a
+
+
+def verifier_sortie(d, j, stop, objectif, age):
+    """Renvoie (prix_sortie, raison) si la position doit être fermée à la bougie j."""
+    b = d["b"][j]
+    if b["l"] <= stop:                      # prudence : le stop passe avant l'objectif
+        return min(stop, b["o"]), "stop-loss"
+    if b["h"] >= objectif:
+        return max(objectif, b["o"]), "objectif"
+    if d["e20"][j] < d["e50"][j]:
+        return b["c"], "fin de tendance"
+    if age >= DUREE_MAX:
+        return b["c"], "durée max"
+    return None
+
+
+def cout_aller_retour():
+    return 2 * (FRAIS + GLISSEMENT)
+
+
+def issues_signaux(donnees):
+    """Pour chaque signal historique : rendement net et date de résolution."""
+    issues = []
+    for actif, d in donnees.items():
+        n = len(d["b"])
+        for i in range(CHAUFFE, n - 1):
+            if not signal_achat(d, i):
+                continue
+            stop, obj = niveaux(d, i)
+            for j in range(i + 1, n):
+                s = verifier_sortie(d, j, stop, obj, j - i)
+                if s:
+                    r = s[0] / d["c"][i] - 1 - cout_aller_retour()
+                    issues.append({"actif": actif, "t_signal": d["b"][i]["t"],
+                                   "t_fin": d["b"][j]["t"], "r": r})
+                    break
+    return issues
+
+
+def estimer(issues, t_decision):
+    """Probabilité de gain et espérance, à partir des seuls signaux déjà terminés
+    avant la décision (aucune triche avec le futur)."""
+    passes = [x["r"] for x in issues if x["t_fin"] < t_decision]
+    n = len(passes)
+    if n < MIN_HISTORIQUE:
+        return {"n": n, "ok": False, "raison": "historique insuffisant"}
+    gains = [r for r in passes if r > 0]
+    pertes = [-r for r in passes if r <= 0]
+    p = (len(gains) + 1) / (n + 2)                       # lissage prudent
+    g = sum(gains) / len(gains) if gains else 0.0
+    l = sum(pertes) / len(pertes) if pertes else 0.001
+    esperance = p * g - (1 - p) * l
+    kelly = p - (1 - p) / (g / l) if g > 0 else -1
+    ok = esperance > ESPERANCE_MIN and kelly > 0
+    return {"n": n, "p": p, "g": g, "l": l, "esperance": esperance,
+            "kelly": kelly, "ok": ok,
+            "raison": "feu vert" if ok else "espérance négative"}
+
+
+def niveau_mise(capital):
+    """Plus le portefeuille grandit, plus le pourcentage misé augmente (et inversement)."""
+    mult = min(MULT_MAX, max(MULT_MIN, capital / CAPITAL_INITIAL))
+    return mult, RISQUE_BASE * mult, min(0.5, POSITION_BASE * mult)
+
+
+def taille_position(capital, liquidites, prix, stop, est):
+    """Mise = quart de Kelly, plafonnée par le niveau de mise du moment."""
+    _, risque_max, position_max = niveau_mise(capital)
+    risque = min(risque_max, est["kelly"] / 4)
+    if risque <= 0:
+        return 0.0
+    distance = (prix - stop) / prix
+    valeur = capital * risque / max(distance, 0.005)
+    valeur = min(valeur, capital * position_max, liquidites / (1 + FRAIS + GLISSEMENT))
+    return valeur if valeur >= 10 else 0.0
+
+
+# ----------------------------------------------------------------------------
+# MOTEUR (le même pour le direct et le test historique)
+# ----------------------------------------------------------------------------
+def etat_neuf(t0, donnees):
+    return {
+        "liquidites": CAPITAL_INITIAL, "positions": {}, "trades": [],
+        "courbe": [], "dernier_t": t0, "debut_t": t0,
+        "prix_debut": {a: d["c"][d["idx"][t0]] if t0 in d["idx"] else d["c"][-1]
+                       for a, d in donnees.items()},
+        "decisions": [],
+    }
+
+
+def valeur_totale(etat, donnees, t):
+    v = etat["liquidites"]
+    for a, pos in etat["positions"].items():
+        d = donnees[a]
+        i = d["idx"].get(t)
+        prix = d["c"][i] if i is not None else pos["entree"]
+        v += pos["quantite"] * prix
+    return v
+
+
+def acheter_et_garder(etat, donnees, t):
+    parts = []
+    for a, d in donnees.items():
+        i = d["idx"].get(t)
+        if i is not None and etat["prix_debut"].get(a):
+            parts.append(d["c"][i] / etat["prix_debut"][a])
+    return CAPITAL_INITIAL * (sum(parts) / len(parts)) if parts else CAPITAL_INITIAL
+
+
+def avancer(etat, donnees, issues):
+    """Traite toutes les bougies fermées après etat['dernier_t']."""
+    temps = sorted({b["t"] for d in donnees.values() for b in d["b"]
+                    if b["t"] > etat["dernier_t"]})
+    for t in temps:
+        # 1) sorties
+        for a in list(etat["positions"]):
+            d = donnees[a]
+            j = d["idx"].get(t)
+            if j is None:
+                continue
+            pos = etat["positions"][a]
+            pos["age"] += 1
+            s = verifier_sortie(d, j, pos["stop"], pos["objectif"], pos["age"])
+            if s:
+                prix = s[0] * (1 - GLISSEMENT)
+                brut = pos["quantite"] * prix
+                net = brut * (1 - FRAIS)
+                etat["liquidites"] += net
+                res = net - pos["cout"]
+                etat["trades"].append({
+                    "actif": a, "ouverture": pos["t"], "fermeture": t,
+                    "prix_entree": round(pos["entree"], 4), "prix_sortie": round(s[0], 4),
+                    "mise": round(pos["cout"], 2), "resultat": round(res, 2),
+                    "resultat_pct": round(100 * res / pos["cout"], 2), "raison": s[1],
+                })
+                del etat["positions"][a]
+        # 2) entrées
+        capital = valeur_totale(etat, donnees, t)
+        for a, d in donnees.items():
+            i = d["idx"].get(t)
+            if i is None or a in etat["positions"] or not signal_achat(d, i):
+                continue
+            est = estimer(issues, t)
+            decision = {"t": t, "actif": a, "n": est["n"], "raison": est["raison"]}
+            if est.get("p") is not None:
+                decision.update(p=round(est["p"], 3), esperance=round(est["esperance"], 4))
+            if est["ok"]:
+                stop, obj = niveaux(d, i)
+                valeur = taille_position(capital, etat["liquidites"], d["c"][i], stop, est)
+                if valeur > 0:
+                    prix = d["c"][i] * (1 + GLISSEMENT)
+                    cout = valeur * (1 + FRAIS)
+                    etat["liquidites"] -= cout
+                    etat["positions"][a] = {
+                        "t": t, "entree": prix, "quantite": valeur / prix, "cout": cout,
+                        "stop": stop, "objectif": obj, "age": 0,
+                        "p": est["p"], "esperance": est["esperance"],
+                    }
+                    decision["mise"] = round(cout, 2)
+                else:
+                    decision["raison"] = "mise trop faible"
+            etat["decisions"].append(decision)
+        etat["decisions"] = etat["decisions"][-50:]
+        # 3) suivi de la courbe
+        etat["courbe"].append([t, round(valeur_totale(etat, donnees, t), 2),
+                               round(acheter_et_garder(etat, donnees, t), 2)])
+        etat["dernier_t"] = t
+    return etat
+
+
+# ----------------------------------------------------------------------------
+# STATISTIQUES ET RAPPORTS
+# ----------------------------------------------------------------------------
+def date(t):
+    return datetime.fromtimestamp(t, FUSEAU).strftime("%d/%m %Hh")
+
+
+def stats(etat):
+    tr = etat["trades"]
+    courbe = etat["courbe"]
+    fin = courbe[-1][1] if courbe else CAPITAL_INITIAL
+    bh = courbe[-1][2] if courbe else CAPITAL_INITIAL
+    pic, dd = CAPITAL_INITIAL, 0.0
+    for _, v, _ in courbe:
+        pic = max(pic, v)
+        dd = max(dd, 1 - v / pic)
+    gagnants = [x for x in tr if x["resultat"] > 0]
+    jours = (etat["dernier_t"] - etat["debut_t"]) / 86400
+    return {
+        "valeur": fin, "perf": 100 * (fin / CAPITAL_INITIAL - 1),
+        "bh": bh, "perf_bh": 100 * (bh / CAPITAL_INITIAL - 1),
+        "nb": len(tr), "reussite": 100 * len(gagnants) / len(tr) if tr else 0,
+        "gain_moy": sum(x["resultat_pct"] for x in tr) / len(tr) if tr else 0,
+        "dd": 100 * dd, "jours": jours,
+    }
+
+
+def svg_courbe(courbe, titre):
+    L, H, m = 640, 260, 36
+    if len(courbe) < 2:
+        return f'<svg xmlns="http://www.w3.org/2000/svg" width="{L}" height="60"><text x="10" y="35" font-family="sans-serif" font-size="14">{titre} : pas encore assez de données</text></svg>'
+    vals = [v for _, a, b in courbe for v in (a, b)] + [CAPITAL_INITIAL]
+    lo, hi = min(vals), max(vals)
+    hi = hi if hi > lo else lo + 1
+    t0, t1 = courbe[0][0], courbe[-1][0]
+    X = lambda t: m + (L - 2 * m) * (t - t0) / max(t1 - t0, 1)
+    Y = lambda v: H - m - (H - 2 * m) * (v - lo) / (hi - lo)
+    pts = lambda k: " ".join(f"{X(r[0]):.1f},{Y(r[k]):.1f}" for r in courbe)
+    y0 = Y(CAPITAL_INITIAL)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{L}" height="{H}" viewBox="0 0 {L} {H}" font-family="sans-serif" font-size="12">
+<rect width="{L}" height="{H}" fill="#ffffff"/>
+<text x="{m}" y="20" font-size="14" font-weight="bold" fill="#222">{titre}</text>
+<line x1="{m}" y1="{y0:.1f}" x2="{L - m}" y2="{y0:.1f}" stroke="#bbb" stroke-dasharray="4 4"/>
+<text x="{L - m}" y="{y0 - 4:.1f}" text-anchor="end" fill="#888">{CAPITAL_INITIAL:.0f} €</text>
+<polyline points="{pts(2)}" fill="none" stroke="#9aa0a6" stroke-width="2"/>
+<polyline points="{pts(1)}" fill="none" stroke="#1a73e8" stroke-width="2.5"/>
+<text x="{m}" y="{H - 10}" fill="#1a73e8">━ Bot</text>
+<text x="{m + 70}" y="{H - 10}" fill="#9aa0a6">━ Acheter et garder</text>
+<text x="{L - m}" y="{H - 10}" text-anchor="end" fill="#888">{date(t0)} → {date(t1)}</text>
+<text x="4" y="{Y(hi) + 4:.1f}" fill="#888">{hi:.0f}</text>
+<text x="4" y="{Y(lo) + 4:.1f}" fill="#888">{lo:.0f}</text>
+</svg>'''
+
+
+def tableau_trades(trades, n=15):
+    if not trades:
+        return "_Aucun trade terminé pour l'instant._\n"
+    lignes = ["| Actif | Ouvert | Fermé | Mise | Résultat | Raison |",
+              "|---|---|---|---|---|---|"]
+    for x in reversed(trades[-n:]):
+        signe = "🟢" if x["resultat"] > 0 else "🔴"
+        lignes.append(f"| {x['actif']} | {date(x['ouverture'])} | {date(x['fermeture'])} | "
+                      f"{x['mise']:.0f} € | {signe} {x['resultat']:+.2f} € ({x['resultat_pct']:+.1f} %) | {x['raison']} |")
+    return "\n".join(lignes) + "\n"
+
+
+def verdict(s):
+    conditions = [
+        (s["jours"] >= 60, f"au moins 60 jours de test ({s['jours']:.0f} j)"),
+        (s["nb"] >= 20, f"au moins 20 trades terminés ({s['nb']})"),
+        (s["perf"] > s["perf_bh"], f"meilleur que « acheter et garder » ({s['perf']:+.1f} % contre {s['perf_bh']:+.1f} %)"),
+        (s["perf"] > 0, "en gain, frais compris"),
+        (s["dd"] < 15, f"chute maximale sous 15 % ({s['dd']:.1f} %)"),
+    ]
+    lignes = [f"- {'✅' if ok else '⬜'} {txt}" for ok, txt in conditions]
+    tout = all(ok for ok, _ in conditions)
+    conclusion = ("**Toutes les conditions sont remplies : on peut discuter d'un petit essai en réel.**"
+                  if tout else "**Pas encore d'argent réel** : toutes les cases doivent être cochées.")
+    return "\n".join(lignes) + "\n\n" + conclusion + "\n"
+
+
+def ecrire_rapport(etat, donnees):
+    s = stats(etat)
+    maj = datetime.now(FUSEAU).strftime("%d/%m/%Y à %Hh%M")
+    pos = []
+    for a, p in etat["positions"].items():
+        d = donnees[a]
+        prix = d["c"][-1]
+        latent = p["quantite"] * prix * (1 - FRAIS) - p["cout"]
+        pos.append(f"| {a} | {date(p['t'])} | {p['entree']:.2f} | {prix:.2f} | {p['stop']:.2f} | "
+                   f"{p['objectif']:.2f} | {100 * p['p']:.0f} % | {latent:+.2f} € |")
+    bloc_pos = ("| Actif | Ouvert | Entrée | Prix actuel | Stop | Objectif | Proba. estimée | Latent |\n"
+                "|---|---|---|---|---|---|---|---|\n" + "\n".join(pos)) if pos else "_Aucune position ouverte._"
+    dec = []
+    for x in reversed(etat["decisions"][-8:]):
+        p = f"{100 * x['p']:.0f} %" if "p" in x else "–"
+        e = f"{100 * x['esperance']:+.2f} %" if "esperance" in x else "–"
+        mise = f"{x['mise']:.0f} € engagés" if "mise" in x else "pas de mise"
+        dec.append(f"| {date(x['t'])} | {x['actif']} | {x['n']} | {p} | {e} | {x['raison']} — {mise} |")
+    bloc_dec = ("| Quand | Actif | Signaux passés | Proba. gain | Espérance | Décision |\n"
+                "|---|---|---|---|---|---|\n" + "\n".join(dec)) if dec else "_Aucun signal depuis le démarrage._"
+
+    investi = sum(p["cout"] for p in etat["positions"].values())
+    latent_total = sum(p["quantite"] * donnees[a]["c"][-1] * (1 - FRAIS) - p["cout"]
+                       for a, p in etat["positions"].items())
+    gains_realises = sum(x["resultat"] for x in etat["trades"])
+    valeur = etat["liquidites"] + investi + latent_total
+    mult, risque, pos_max = niveau_mise(valeur)
+
+    with open(F_RAPPORT, "w", encoding="utf-8") as f:
+        f.write(f"""# 🤖 Bot de trading virtuel
+
+**Mis à jour le {maj}** (heure de Saint-Barth) · Crypto BTC / ETH / SOL en euros · bougies de 4 h · **aucun argent réel**
+
+## 👛 Portefeuille
+
+| | |
+|---|---|
+| Capital de départ | {CAPITAL_INITIAL:.2f} € |
+| Disponible | {etat['liquidites']:.2f} € |
+| Engagé dans des paris en cours | {investi:.2f} € |
+| **Valeur totale** | **{valeur:.2f} € ({100 * (valeur / CAPITAL_INITIAL - 1):+.2f} %)** |
+
+## 💰 Gains accumulés
+
+| | |
+|---|---|
+| Gains encaissés (paris terminés) | **{gains_realises:+.2f} €** |
+| Gains en cours (paris ouverts) | {latent_total:+.2f} € |
+| Niveau de mise actuel | x{mult:.2f} → jusqu'à {100 * risque:.2f} % de risque et {100 * pos_max:.0f} % du portefeuille par pari |
+
+## 📈 Comparaison
+
+| | Bot | Acheter et garder |
+|---|---|---|
+| Valeur | **{s['valeur']:.2f} €** | {s['bh']:.2f} € |
+| Performance | **{s['perf']:+.2f} %** | {s['perf_bh']:+.2f} % |
+
+{s['nb']} trades terminés · réussite {s['reussite']:.0f} % · gain moyen {s['gain_moy']:+.2f} % par trade · chute max {s['dd']:.1f} %
+
+![Courbe](courbe.svg)
+
+## Feu vert pour l'argent réel ?
+
+{verdict(s)}
+## Positions ouvertes
+
+{bloc_pos}
+
+## Dernières décisions
+
+{bloc_dec}
+
+## Derniers trades
+
+{tableau_trades(etat['trades'])}
+---
+Test historique sur ~4 mois : voir [backtest.md](backtest.md) · Journal complet : [journal.csv](journal.csv)
+""")
+    with open(F_COURBE, "w", encoding="utf-8") as f:
+        f.write(svg_courbe(etat["courbe"], "Capital virtuel"))
+    with open(F_JOURNAL, "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["actif", "ouverture", "fermeture", "prix_entree", "prix_sortie",
+                    "mise", "resultat", "resultat_pct", "raison"])
+        for x in etat["trades"]:
+            w.writerow([x["actif"], date(x["ouverture"]), date(x["fermeture"]), x["prix_entree"],
+                        x["prix_sortie"], x["mise"], x["resultat"], x["resultat_pct"], x["raison"]])
+
+
+def ecrire_backtest(donnees, issues):
+    """Rejoue la stratégie sur tout l'historique disponible (~4 mois)."""
+    t_debut = max(d["b"][CHAUFFE]["t"] for d in donnees.values())
+    bt = avancer(etat_neuf(t_debut, donnees), donnees, issues)
+    s = stats(bt)
+    with open(F_BACKTEST, "w", encoding="utf-8") as f:
+        f.write(f"""# 🔁 Test historique (backtest)
+
+Rejoue la même stratégie sur les {s['jours']:.0f} derniers jours de prix, comme si le bot avait tourné.
+Les probabilités sont estimées uniquement avec le passé de chaque décision.
+
+| | Bot | Acheter et garder |
+|---|---|---|
+| Performance | **{s['perf']:+.2f} %** | {s['perf_bh']:+.2f} % |
+| Valeur finale | {s['valeur']:.2f} € | {s['bh']:.2f} € |
+
+{s['nb']} trades · réussite {s['reussite']:.0f} % · gain moyen {s['gain_moy']:+.2f} % par trade · chute max {s['dd']:.1f} %
+Signaux repérés au total (avant filtre de probabilité) : {len(issues)}
+
+![Courbe](courbe_backtest.svg)
+
+⚠️ Un bon test historique ne garantit rien : seul le test en direct sur plusieurs mois compte.
+
+## Trades simulés
+
+{tableau_trades(bt['trades'], 40)}""")
+    with open(F_COURBE_BT, "w", encoding="utf-8") as f:
+        f.write(svg_courbe(bt["courbe"], "Test historique"))
+    return s
+
+
+# ----------------------------------------------------------------------------
+# PROGRAMME PRINCIPAL
+# ----------------------------------------------------------------------------
+def main(source=telecharger):
+    donnees = {a: preparer(source(p)) for a, p in PAIRES.items()}
+    issues = issues_signaux(donnees)
+
+    if os.path.exists(F_ETAT):
+        with open(F_ETAT, encoding="utf-8") as f:
+            etat = json.load(f)
+    else:
+        t0 = min(d["b"][-1]["t"] for d in donnees.values())
+        etat = etat_neuf(t0, donnees)
+        print("Premier lancement : capital virtuel de", CAPITAL_INITIAL, "€")
+
+    etat = avancer(etat, donnees, issues)
+    with open(F_ETAT, "w", encoding="utf-8") as f:
+        json.dump(etat, f)
+    ecrire_rapport(etat, donnees)
+    s = ecrire_backtest(donnees, issues)
+    print(f"Direct : {valeur_totale(etat, donnees, etat['dernier_t']):.2f} € | "
+          f"positions : {list(etat['positions'])} | trades : {len(etat['trades'])}")
+    print(f"Backtest : {s['perf']:+.2f} % contre {s['perf_bh']:+.2f} % (acheter et garder), {s['nb']} trades")
+
+
+if __name__ == "__main__":
+    main()
