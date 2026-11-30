@@ -28,6 +28,25 @@ jobs:
         run: python bot.py
       - name: Créer le tableau de bord
         run: python dashboard.py
+      - name: Ajouter l'icône de l'appli
+        run: |
+          cp icone-192.png icone-512.png site/ || true
+          cat > site/manifest.webmanifest <<'FIN'
+          {
+            "name": "Bot Trading",
+            "short_name": "Bot Trading",
+            "start_url": ".",
+            "display": "standalone",
+            "background_color": "#0d1117",
+            "theme_color": "#0d1117",
+            "icons": [
+              {"src": "icone-192.png", "sizes": "192x192", "type": "image/png"},
+              {"src": "icone-512.png", "sizes": "512x512", "type": "image/png"}
+            ]
+          }
+          FIN
+          sed -i '/<link rel="icon" href="data:/d' site/index.html
+          sed -i 's#<title>#<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><title>#' site/index.html
       - name: Enregistrer les résultats
         run: |
           git config user.name "bot-trading"
