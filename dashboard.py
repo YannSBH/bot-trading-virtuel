@@ -81,8 +81,7 @@ def generer():
 
     s = bot.stats(etat)
     investi = sum(p["cout"] for p in etat["positions"].values())
-    latent = sum(p["quantite"] * bot.dernier_prix(donnees, a, p) * (1 - bot.FRAIS) - p["cout"]
-                 for a, p in etat["positions"].items())
+    latent = sum(bot.latent(p, bot.dernier_prix(donnees, a, p)) for a, p in etat["positions"].items())
     encaisse = sum(x["resultat"] for x in etat["trades"])
     valeur = etat["liquidites"] + investi + latent
     perf = 100 * (valeur / bot.CAPITAL_INITIAL - 1)
@@ -97,11 +96,11 @@ def generer():
     pos_html = []
     for a, p in etat["positions"].items():
         prix = bot.dernier_prix(donnees, a, p)
-        lat = p["quantite"] * prix * (1 - bot.FRAIS) - p["cout"]
-        prog = (prix - p["stop"]) / max(p["objectif"] - p["stop"], 1e-9)
+        lat = bot.latent(p, prix)
+        prog = (prix - p["stop"]) / (p["objectif"] - p["stop"] or 1e-9)   # 0 = stop, 1 = objectif
         prog = max(0, min(1, prog))
         pos_html.append(f"""<div class="carte pos-carte">
-<div class="ligne"><div><b>{a}</b> <span class="tag">{bot.STRATEGIES[p['strategie']]}</span> <small>depuis {bot.date(p['t'])}</small><br><small>mise {euros(p['cout'])} · proba. {100 * p['p']:.0f} %</small></div>
+<div class="ligne"><div><b>{a}</b> <span class="tag">{bot.STRATEGIES[p['strategie']]}</span> <small>{'pari à la baisse · ' if bot.est_baisse(p) else ''}depuis {bot.date(p['t'])}</small><br><small>mise {euros(p['cout'])} · proba. {100 * p['p']:.0f} %</small></div>
 <div class="droite {couleur(lat)}"><b>{euros(lat, True)}</b></div></div>
 <div class="jauge"><div style="width:{100 * prog:.0f}%"></div></div>
 <div class="axe"><span>stop {prix_fmt(p['stop'])}</span><span>actuel {prix_fmt(prix)}</span><span>objectif {prix_fmt(p['objectif'])}</span></div></div>""")
