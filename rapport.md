@@ -1,6 +1,6 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 29/11/2026 à 21h37** (heure de Saint-Barth) · 10 cryptos en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 30/11/2026 à 01h16** (heure de Saint-Barth) · 10 cryptos en euros · bougies de 4 h · **aucun argent réel**
 
 ## 👛 Portefeuille
 
@@ -23,8 +23,8 @@
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **1000.00 €** | 1000.00 € |
-| Performance | **+0.00 %** | +0.00 % |
+| Valeur | **1000.00 €** | 1007.51 € |
+| Performance | **+0.00 %** | +0.75 % |
 
 0 trades terminés · réussite 0 % · gain moyen +0.00 % par trade · chute max 0.0 %
 
@@ -41,7 +41,7 @@
 
 - ⬜ au moins 60 jours de test (0 j)
 - ⬜ au moins 20 trades terminés (0)
-- ⬜ meilleur que « acheter et garder » (+0.0 % contre +0.0 %)
+- ⬜ meilleur que « acheter et garder » (+0.0 % contre +0.8 %)
 - ⬜ en gain, frais compris
 - ✅ chute maximale sous 15 % (0.0 %)
 
