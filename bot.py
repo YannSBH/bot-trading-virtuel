@@ -3,9 +3,9 @@ Bot de trading VIRTUEL - crypto, rythme moyen (bougies de 4 h).
 Aucun ordre réel : tout est simulé avec les vrais prix Kraken (publics, sans compte).
 
 Chaque exécution :
-  1. récupère les bougies 4 h de BTC, ETH, SOL (en euros) ;
+  1. récupère les bougies 4 h de 10 cryptos (en euros) ;
   2. traite les bougies fermées depuis la dernière exécution ;
-  3. ouvre / ferme des positions virtuelles selon la stratégie ;
+  3. ouvre / ferme des positions virtuelles (stratégies « tendance » et « cassure ») ;
   4. écrit rapport.md, courbe.svg, journal.csv, etat.json ;
   5. refait un test historique sur ~4 mois (backtest.md).
 """
@@ -21,7 +21,14 @@ from datetime import datetime, timedelta, timezone
 # ----------------------------------------------------------------------------
 # RÉGLAGES (tu peux les modifier)
 # ----------------------------------------------------------------------------
-PAIRES = {"BTC": "XBTEUR", "ETH": "ETHEUR", "SOL": "SOLEUR"}
+PAIRES = {
+    "BTC": "XBTEUR", "ETH": "ETHEUR", "SOL": "SOLEUR", "XRP": "XRPEUR",
+    "ADA": "ADAEUR", "DOGE": "XDGEUR", "LINK": "LINKEUR", "AVAX": "AVAXEUR",
+    "DOT": "DOTEUR", "LTC": "LTCEUR",
+}
+STRATEGIES = {"tendance": "Tendance", "cassure": "Cassure"}
+MAX_POSITIONS = 4              # 4 paris ouverts maximum en même temps
+ETAT_VERSION = 2               # change de version = nouveau départ à 1 000 €
 INTERVALLE_MIN = 240           # bougies de 4 h = rythme moyen
 CAPITAL_INITIAL = 1000.0       # euros virtuels
 FRAIS = 0.0026                 # frais Kraken "taker" par ordre (0,26 %)
@@ -64,6 +71,22 @@ def telecharger(paire):
          "l": float(l[3]), "c": float(l[4])}
         for l in lignes
     ]
+
+
+def charger_donnees(source=None):
+    """Télécharge toutes les paires ; une paire en erreur est ignorée sans bloquer le bot."""
+    source = source or telecharger
+    donnees = {}
+    for a, p in PAIRES.items():
+        try:
+            b = source(p)
+            if len(b) > CHAUFFE + 10:
+                donnees[a] = preparer(b)
+        except Exception as e:
+            print(f"⚠️ {a} ignoré : {e}")
+    if not donnees:
+        raise RuntimeError("Aucun prix récupéré")
+    return donnees
 
 
 # ----------------------------------------------------------------------------
@@ -109,10 +132,23 @@ def atr(bougies, n=14):
 
 def preparer(bougies):
     c = [b["c"] for b in bougies]
+    n = len(bougies)
+    # plus haut des 20 bougies précédentes et largeur de cette zone (calme ou agitée)
+    haut20, largeur = [None] * n, [None] * n
+    for i in range(20, n):
+        fen = bougies[i - 20:i]
+        h = max(x["h"] for x in fen)
+        l = min(x["l"] for x in fen)
+        haut20[i] = h
+        largeur[i] = (h - l) / c[i - 1]
+    calme = [False] * n
+    for i in range(120, n):
+        hist = sorted(x for x in largeur[i - 100:i] if x is not None)
+        calme[i] = largeur[i] is not None and largeur[i] <= hist[len(hist) // 3]
     return {
         "b": bougies, "c": c,
         "e20": ema(c, 20), "e50": ema(c, 50), "e200": ema(c, 200),
-        "rsi": rsi(c), "atr": atr(bougies),
+        "rsi": rsi(c), "atr": atr(bougies), "haut20": haut20, "calme": calme,
         "idx": {b["t"]: i for i, b in enumerate(bougies)},
     }
 
@@ -120,13 +156,29 @@ def preparer(bougies):
 # ----------------------------------------------------------------------------
 # STRATÉGIE
 # ----------------------------------------------------------------------------
-def signal_achat(d, i):
+def signal_tendance(d, i):
     """Tendance haussière nette + fin de repli (le RSI repasse au-dessus de 50)."""
-    if i < CHAUFFE:
-        return False
     tendance = d["e20"][i] > d["e50"][i] > d["e200"][i] and d["c"][i] > d["e50"][i]
     reprise = d["rsi"][i - 1] < 50 <= d["rsi"][i] <= 70
     return tendance and reprise
+
+
+def signal_cassure(d, i):
+    """Après une période calme, le prix casse par le haut le plus haut des 20 dernières bougies."""
+    return (d["calme"][i - 1] and d["haut20"][i] is not None
+            and d["c"][i] > d["haut20"][i] and d["c"][i - 1] <= d["haut20"][i - 1]
+            and d["c"][i] > d["e200"][i])
+
+
+def signal(d, i):
+    """Renvoie le nom de la stratégie qui donne un signal d'achat, sinon None."""
+    if i < CHAUFFE:
+        return None
+    if signal_tendance(d, i):
+        return "tendance"
+    if signal_cassure(d, i):
+        return "cassure"
+    return None
 
 
 def niveaux(d, i):
@@ -135,15 +187,17 @@ def niveaux(d, i):
     return entree - STOP_ATR * a, entree + OBJECTIF_ATR * a
 
 
-def verifier_sortie(d, j, stop, objectif, age):
+def verifier_sortie(d, j, stop, objectif, age, strategie="tendance"):
     """Renvoie (prix_sortie, raison) si la position doit être fermée à la bougie j."""
     b = d["b"][j]
     if b["l"] <= stop:                      # prudence : le stop passe avant l'objectif
         return min(stop, b["o"]), "stop-loss"
     if b["h"] >= objectif:
         return max(objectif, b["o"]), "objectif"
-    if d["e20"][j] < d["e50"][j]:
+    if strategie == "tendance" and d["e20"][j] < d["e50"][j]:
         return b["c"], "fin de tendance"
+    if strategie == "cassure" and age >= 6 and d["c"][j] < d["e20"][j]:
+        return b["c"], "cassure ratée"
     if age >= DUREE_MAX:
         return b["c"], "durée max"
     return None
@@ -159,23 +213,24 @@ def issues_signaux(donnees):
     for actif, d in donnees.items():
         n = len(d["b"])
         for i in range(CHAUFFE, n - 1):
-            if not signal_achat(d, i):
+            strat = signal(d, i)
+            if not strat:
                 continue
             stop, obj = niveaux(d, i)
             for j in range(i + 1, n):
-                s = verifier_sortie(d, j, stop, obj, j - i)
+                s = verifier_sortie(d, j, stop, obj, j - i, strat)
                 if s:
                     r = s[0] / d["c"][i] - 1 - cout_aller_retour()
-                    issues.append({"actif": actif, "t_signal": d["b"][i]["t"],
+                    issues.append({"actif": actif, "strategie": strat, "t_signal": d["b"][i]["t"],
                                    "t_fin": d["b"][j]["t"], "r": r})
                     break
     return issues
 
 
-def estimer(issues, t_decision):
-    """Probabilité de gain et espérance, à partir des seuls signaux déjà terminés
-    avant la décision (aucune triche avec le futur)."""
-    passes = [x["r"] for x in issues if x["t_fin"] < t_decision]
+def estimer(issues, t_decision, strategie):
+    """Probabilité de gain et espérance de CETTE stratégie, à partir des seuls signaux
+    déjà terminés avant la décision (aucune triche avec le futur)."""
+    passes = [x["r"] for x in issues if x["t_fin"] < t_decision and x["strategie"] == strategie]
     n = len(passes)
     if n < MIN_HISTORIQUE:
         return {"n": n, "ok": False, "raison": "historique insuffisant"}
@@ -189,7 +244,7 @@ def estimer(issues, t_decision):
     ok = esperance > ESPERANCE_MIN and kelly > 0
     return {"n": n, "p": p, "g": g, "l": l, "esperance": esperance,
             "kelly": kelly, "ok": ok,
-            "raison": "feu vert" if ok else "espérance négative"}
+            "raison": "feu vert" if ok else "espérance négative" if esperance <= 0 else "gain attendu trop faible"}
 
 
 def niveau_mise(capital):
@@ -219,16 +274,17 @@ def etat_neuf(t0, donnees):
         "courbe": [], "dernier_t": t0, "debut_t": t0,
         "prix_debut": {a: d["c"][d["idx"][t0]] if t0 in d["idx"] else d["c"][-1]
                        for a, d in donnees.items()},
-        "decisions": [],
+        "decisions": [], "version": ETAT_VERSION,
     }
 
 
 def valeur_totale(etat, donnees, t):
     v = etat["liquidites"]
     for a, pos in etat["positions"].items():
-        d = donnees[a]
-        i = d["idx"].get(t)
-        prix = d["c"][i] if i is not None else pos["entree"]
+        d = donnees.get(a)
+        i = d["idx"].get(t) if d else None
+        prix = d["c"][i] if i is not None else pos.get("dernier_prix", pos["entree"])
+        pos["dernier_prix"] = prix
         v += pos["quantite"] * prix
     return v
 
@@ -249,13 +305,13 @@ def avancer(etat, donnees, issues):
     for t in temps:
         # 1) sorties
         for a in list(etat["positions"]):
-            d = donnees[a]
-            j = d["idx"].get(t)
+            d = donnees.get(a)
+            j = d["idx"].get(t) if d else None
             if j is None:
                 continue
             pos = etat["positions"][a]
             pos["age"] += 1
-            s = verifier_sortie(d, j, pos["stop"], pos["objectif"], pos["age"])
+            s = verifier_sortie(d, j, pos["stop"], pos["objectif"], pos["age"], pos["strategie"])
             if s:
                 prix = s[0] * (1 - GLISSEMENT)
                 brut = pos["quantite"] * prix
@@ -263,7 +319,7 @@ def avancer(etat, donnees, issues):
                 etat["liquidites"] += net
                 res = net - pos["cout"]
                 etat["trades"].append({
-                    "actif": a, "ouverture": pos["t"], "fermeture": t,
+                    "actif": a, "strategie": pos["strategie"], "ouverture": pos["t"], "fermeture": t,
                     "prix_entree": round(pos["entree"], 4), "prix_sortie": round(s[0], 4),
                     "mise": round(pos["cout"], 2), "resultat": round(res, 2),
                     "resultat_pct": round(100 * res / pos["cout"], 2), "raison": s[1],
@@ -273,13 +329,18 @@ def avancer(etat, donnees, issues):
         capital = valeur_totale(etat, donnees, t)
         for a, d in donnees.items():
             i = d["idx"].get(t)
-            if i is None or a in etat["positions"] or not signal_achat(d, i):
+            if i is None or a in etat["positions"]:
                 continue
-            est = estimer(issues, t)
-            decision = {"t": t, "actif": a, "n": est["n"], "raison": est["raison"]}
+            strat = signal(d, i)
+            if not strat:
+                continue
+            est = estimer(issues, t, strat)
+            decision = {"t": t, "actif": a, "strategie": strat, "n": est["n"], "raison": est["raison"]}
             if est.get("p") is not None:
                 decision.update(p=round(est["p"], 3), esperance=round(est["esperance"], 4))
-            if est["ok"]:
+            if est["ok"] and len(etat["positions"]) >= MAX_POSITIONS:
+                decision["raison"] = "déjà 4 paris ouverts"
+            elif est["ok"]:
                 stop, obj = niveaux(d, i)
                 valeur = taille_position(capital, etat["liquidites"], d["c"][i], stop, est)
                 if valeur > 0:
@@ -288,7 +349,7 @@ def avancer(etat, donnees, issues):
                     etat["liquidites"] -= cout
                     etat["positions"][a] = {
                         "t": t, "entree": prix, "quantite": valeur / prix, "cout": cout,
-                        "stop": stop, "objectif": obj, "age": 0,
+                        "stop": stop, "objectif": obj, "age": 0, "strategie": strat,
                         "p": est["p"], "esperance": est["esperance"],
                     }
                     decision["mise"] = round(cout, 2)
@@ -308,6 +369,25 @@ def avancer(etat, donnees, issues):
 # ----------------------------------------------------------------------------
 def date(t):
     return datetime.fromtimestamp(t, FUSEAU).strftime("%d/%m %Hh")
+
+
+def stats_strategies(trades):
+    """Résultats séparés par stratégie."""
+    out = {}
+    for k, nom in STRATEGIES.items():
+        tr = [x for x in trades if x.get("strategie") == k]
+        out[k] = {
+            "nom": nom, "nb": len(tr),
+            "reussite": 100 * sum(x["resultat"] > 0 for x in tr) / len(tr) if tr else 0,
+            "gains": sum(x["resultat"] for x in tr),
+            "gain_moy": sum(x["resultat_pct"] for x in tr) / len(tr) if tr else 0,
+        }
+    return out
+
+
+def dernier_prix(donnees, a, pos):
+    d = donnees.get(a)
+    return d["c"][-1] if d else pos.get("dernier_prix", pos["entree"])
 
 
 def stats(etat):
@@ -360,11 +440,11 @@ def svg_courbe(courbe, titre):
 def tableau_trades(trades, n=15):
     if not trades:
         return "_Aucun trade terminé pour l'instant._\n"
-    lignes = ["| Actif | Ouvert | Fermé | Mise | Résultat | Raison |",
-              "|---|---|---|---|---|---|"]
+    lignes = ["| Actif | Stratégie | Ouvert | Fermé | Mise | Résultat | Raison |",
+              "|---|---|---|---|---|---|---|"]
     for x in reversed(trades[-n:]):
         signe = "🟢" if x["resultat"] > 0 else "🔴"
-        lignes.append(f"| {x['actif']} | {date(x['ouverture'])} | {date(x['fermeture'])} | "
+        lignes.append(f"| {x['actif']} | {STRATEGIES.get(x.get('strategie'), '–')} | {date(x['ouverture'])} | {date(x['fermeture'])} | "
                       f"{x['mise']:.0f} € | {signe} {x['resultat']:+.2f} € ({x['resultat_pct']:+.1f} %) | {x['raison']} |")
     return "\n".join(lignes) + "\n"
 
@@ -389,24 +469,25 @@ def ecrire_rapport(etat, donnees):
     maj = datetime.now(FUSEAU).strftime("%d/%m/%Y à %Hh%M")
     pos = []
     for a, p in etat["positions"].items():
-        d = donnees[a]
-        prix = d["c"][-1]
+        prix = dernier_prix(donnees, a, p)
         latent = p["quantite"] * prix * (1 - FRAIS) - p["cout"]
-        pos.append(f"| {a} | {date(p['t'])} | {p['entree']:.2f} | {prix:.2f} | {p['stop']:.2f} | "
-                   f"{p['objectif']:.2f} | {100 * p['p']:.0f} % | {latent:+.2f} € |")
-    bloc_pos = ("| Actif | Ouvert | Entrée | Prix actuel | Stop | Objectif | Proba. estimée | Latent |\n"
-                "|---|---|---|---|---|---|---|---|\n" + "\n".join(pos)) if pos else "_Aucune position ouverte._"
+        pos.append(f"| {a} | {STRATEGIES[p['strategie']]} | {date(p['t'])} | {p['entree']:.4g} | {prix:.4g} | {p['stop']:.4g} | "
+                   f"{p['objectif']:.4g} | {100 * p['p']:.0f} % | {latent:+.2f} € |")
+    bloc_pos = ("| Actif | Stratégie | Ouvert | Entrée | Prix actuel | Stop | Objectif | Proba. estimée | Latent |\n"
+                "|---|---|---|---|---|---|---|---|---|\n" + "\n".join(pos)) if pos else "_Aucune position ouverte._"
     dec = []
     for x in reversed(etat["decisions"][-8:]):
         p = f"{100 * x['p']:.0f} %" if "p" in x else "–"
         e = f"{100 * x['esperance']:+.2f} %" if "esperance" in x else "–"
         mise = f"{x['mise']:.0f} € engagés" if "mise" in x else "pas de mise"
-        dec.append(f"| {date(x['t'])} | {x['actif']} | {x['n']} | {p} | {e} | {x['raison']} — {mise} |")
-    bloc_dec = ("| Quand | Actif | Signaux passés | Proba. gain | Espérance | Décision |\n"
-                "|---|---|---|---|---|---|\n" + "\n".join(dec)) if dec else "_Aucun signal depuis le démarrage._"
+        dec.append(f"| {date(x['t'])} | {x['actif']} | {STRATEGIES.get(x.get('strategie'), '–')} | {x['n']} | {p} | {e} | {x['raison']} — {mise} |")
+    bloc_dec = ("| Quand | Actif | Stratégie | Signaux passés | Proba. gain | Espérance | Décision |\n"
+                "|---|---|---|---|---|---|---|\n" + "\n".join(dec)) if dec else "_Aucun signal depuis le démarrage._"
+    strat = "\n".join(f"| {v['nom']} | {v['nb']} | {v['reussite']:.0f} % | {v['gains']:+.2f} € |"
+                      for v in stats_strategies(etat["trades"]).values())
 
     investi = sum(p["cout"] for p in etat["positions"].values())
-    latent_total = sum(p["quantite"] * donnees[a]["c"][-1] * (1 - FRAIS) - p["cout"]
+    latent_total = sum(p["quantite"] * dernier_prix(donnees, a, p) * (1 - FRAIS) - p["cout"]
                        for a, p in etat["positions"].items())
     gains_realises = sum(x["resultat"] for x in etat["trades"])
     valeur = etat["liquidites"] + investi + latent_total
@@ -415,7 +496,7 @@ def ecrire_rapport(etat, donnees):
     with open(F_RAPPORT, "w", encoding="utf-8") as f:
         f.write(f"""# 🤖 Bot de trading virtuel
 
-**Mis à jour le {maj}** (heure de Saint-Barth) · Crypto BTC / ETH / SOL en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le {maj}** (heure de Saint-Barth) · {len(donnees)} cryptos en euros · bougies de 4 h · **aucun argent réel**
 
 ## 👛 Portefeuille
 
@@ -445,6 +526,12 @@ def ecrire_rapport(etat, donnees):
 
 ![Courbe](courbe.svg)
 
+## 🧩 Par stratégie
+
+| Stratégie | Paris terminés | Réussite | Gains |
+|---|---|---|---|
+{strat}
+
 ## Feu vert pour l'argent réel ?
 
 {verdict(s)}
@@ -466,10 +553,10 @@ Test historique sur ~4 mois : voir [backtest.md](backtest.md) · Journal complet
         f.write(svg_courbe(etat["courbe"], "Capital virtuel"))
     with open(F_JOURNAL, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["actif", "ouverture", "fermeture", "prix_entree", "prix_sortie",
+        w.writerow(["actif", "strategie", "ouverture", "fermeture", "prix_entree", "prix_sortie",
                     "mise", "resultat", "resultat_pct", "raison"])
         for x in etat["trades"]:
-            w.writerow([x["actif"], date(x["ouverture"]), date(x["fermeture"]), x["prix_entree"],
+            w.writerow([x["actif"], x.get("strategie", ""), date(x["ouverture"]), date(x["fermeture"]), x["prix_entree"],
                         x["prix_sortie"], x["mise"], x["resultat"], x["resultat_pct"], x["raison"]])
 
 
@@ -492,6 +579,11 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 {s['nb']} trades · réussite {s['reussite']:.0f} % · gain moyen {s['gain_moy']:+.2f} % par trade · chute max {s['dd']:.1f} %
 Signaux repérés au total (avant filtre de probabilité) : {len(issues)}
 
+| Stratégie | Paris | Réussite | Gains |
+|---|---|---|---|
+""" + "\n".join(f"| {v['nom']} | {v['nb']} | {v['reussite']:.0f} % | {v['gains']:+.2f} € |"
+                for v in stats_strategies(bt["trades"]).values()) + f"""
+
 ![Courbe](courbe_backtest.svg)
 
 ⚠️ Un bon test historique ne garantit rien : seul le test en direct sur plusieurs mois compte.
@@ -508,13 +600,17 @@ Signaux repérés au total (avant filtre de probabilité) : {len(issues)}
 # PROGRAMME PRINCIPAL
 # ----------------------------------------------------------------------------
 def main(source=telecharger):
-    donnees = {a: preparer(source(p)) for a, p in PAIRES.items()}
+    donnees = charger_donnees(source)
     issues = issues_signaux(donnees)
 
+    etat = None
     if os.path.exists(F_ETAT):
         with open(F_ETAT, encoding="utf-8") as f:
             etat = json.load(f)
-    else:
+        if etat.get("version") != ETAT_VERSION:
+            print("Nouvelle version du bot : nouveau départ à", CAPITAL_INITIAL, "€")
+            etat = None
+    if etat is None:
         t0 = min(d["b"][-1]["t"] for d in donnees.values())
         etat = etat_neuf(t0, donnees)
         print("Premier lancement : capital virtuel de", CAPITAL_INITIAL, "€")
