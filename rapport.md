@@ -1,6 +1,6 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 29/11/2026 à 20h31** (heure de Saint-Barth) · Crypto BTC / ETH / SOL en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 29/11/2026 à 21h14** (heure de Saint-Barth) · Crypto BTC / ETH / SOL en euros · bougies de 4 h · **aucun argent réel**
 
 ## 👛 Portefeuille
 
