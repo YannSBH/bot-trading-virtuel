@@ -70,7 +70,7 @@ def blocs_strat(trades):
         out.append(f"""<div class="carte"><div class="etiq">{v['nom']}</div>
 <div class="chiffre {couleur(v['gains'])}">{euros(v['gains'], True)}</div>
 <small>{v['nb']} paris · réussite {v['reussite']:.0f} %</small></div>""")
-    return '<div class="grille" style="margin-bottom:10px">' + "".join(out) + "</div>"
+    return '<div class="grille3" style="margin-bottom:10px">' + "".join(out) + "</div>"
 
 
 def generer():
@@ -87,6 +87,11 @@ def generer():
     valeur = etat["liquidites"] + investi + latent
     perf = 100 * (valeur / bot.CAPITAL_INITIAL - 1)
     mult, risque, pos_max = bot.niveau_mise(valeur)
+    fng = bot.indice_peur(etat["dernier_t"])
+    mp = bot.multiplicateur_peur(fng)
+    effet = ("mises augmentées (x1,25)" if mp > 1 else "mises réduites (x0,75)" if mp < 1
+             else "mises normales")
+    pos_curseur = fng if fng is not None else 50
 
     # Positions ouvertes
     pos_html = []
@@ -108,6 +113,8 @@ def generer():
         engage = "mise" in x
         detail = (f"proba. {100 * x['p']:.0f} % · espérance {pct(100 * x['esperance'])}"
                   if "p" in x else f"{x['n']} signaux passés")
+        if x.get("peur") is not None:
+            detail += f" · humeur {x['peur']}"
         dec.append(f"""<div class="ligne"><div><b>{x['actif']}</b> <span class="tag">{bot.STRATEGIES.get(x.get('strategie'), '')}</span> <small>{bot.date(x['t'])}</small><br><small>{detail}</small></div>
 <div class="droite"><span class="badge {'ok' if engage else ''}">{euros(x['mise']) + ' misés' if engage else html.escape(x['raison'])}</span></div></div>""")
     decisions = "".join(dec) or '<p class="vide">Aucun signal analysé pour l\'instant.</p>'
@@ -161,12 +168,15 @@ small{{color:var(--doux);font-size:12.5px}}.sous{{color:var(--doux);font-size:13
 .niveau{{display:flex;align-items:center;gap:12px}}.niveau .barre{{flex:1;height:8px;background:var(--bord);border-radius:4px;overflow:hidden}}.niveau .barre div{{height:100%;background:var(--accent)}}
 .verdict{{font-weight:600;margin-top:8px}}.vide{{color:var(--doux);font-size:14px;margin:4px 0}}
 
+.grille3{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}}.grille3 .carte{{margin:0;padding:12px 10px}}.grille3 .chiffre{{font-size:16px}}
+.humeur{{height:8px;border-radius:4px;margin-top:12px;position:relative;background:linear-gradient(90deg,#f85149,#d29922 35%,#8b949e 50%,#56d364 65%,#3fb950)}}
+.humeur div{{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--texte)}}
 .tag{{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--bord);color:var(--doux);vertical-align:1px}}
 details summary{{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6px}}
 </style></head><body>
 
 <h1>📈 Bot de trading virtuel</h1>
-<div class="sous">{len(donnees)} cryptos en euros · mis à jour le {maj} · <b>aucun argent réel</b></div>
+<div class="sous">{len(donnees)} actifs (cryptos + or) · mis à jour le {maj} · <b>aucun argent réel</b></div>
 
 <h2>👛 Portefeuille</h2>
 <div class="carte hero">
@@ -188,6 +198,15 @@ details summary{{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6p
 <div class="etiq">Niveau de mise (grandit avec le portefeuille)</div>
 <div class="niveau"><b>x{mult:.2f}</b><div class="barre"><div style="width:{100 * (mult - bot.MULT_MIN) / (bot.MULT_MAX - bot.MULT_MIN):.0f}%"></div></div><small>max x{bot.MULT_MAX:.0f}</small></div>
 <small>Jusqu'à {pct(100 * risque, False)} de risque et {100 * pos_max:.0f} % du portefeuille par pari</small>
+</div>
+
+<h2>🌡️ Humeur du marché crypto</h2>
+<div class="carte">
+<div class="ligne" style="padding-top:0"><div><span class="chiffre">{fng if fng is not None else '–'}</span><small> /100</small><br><b>{bot.libelle_peur(fng)}</b></div>
+<div class="droite"><small>{effet}</small></div></div>
+<div class="humeur"><div style="left:{pos_curseur}%"></div></div>
+<div class="axe"><span>Peur extrême</span><span>Neutre</span><span>Avidité extrême</span></div>
+<small>Indice Peur et Avidité (alternative.me). Le bot mise un peu plus quand tout le monde panique, un peu moins dans l’euphorie.</small>
 </div>
 
 <h2>📊 Évolution</h2>
