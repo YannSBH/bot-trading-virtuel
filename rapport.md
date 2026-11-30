@@ -1,6 +1,6 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 29/11/2026 à 21h14** (heure de Saint-Barth) · Crypto BTC / ETH / SOL en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 29/11/2026 à 21h37** (heure de Saint-Barth) · 10 cryptos en euros · bougies de 4 h · **aucun argent réel**
 
 ## 👛 Portefeuille
 
@@ -29,6 +29,13 @@
 0 trades terminés · réussite 0 % · gain moyen +0.00 % par trade · chute max 0.0 %
 
 ![Courbe](courbe.svg)
+
+## 🧩 Par stratégie
+
+| Stratégie | Paris terminés | Réussite | Gains |
+|---|---|---|---|
+| Tendance | 0 | 0 % | +0.00 € |
+| Cassure | 0 | 0 % | +0.00 € |
 
 ## Feu vert pour l'argent réel ?
 
