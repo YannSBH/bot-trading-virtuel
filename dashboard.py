@@ -73,11 +73,57 @@ def blocs_strat(trades):
     return '<div class="grille3" style="margin-bottom:10px">' + "".join(out) + "</div>"
 
 
+def bloc_positions(etat, donnees):
+    pos_html = []
+    for a, p in etat["positions"].items():
+        prix = bot.dernier_prix(donnees, a, p)
+        lat = bot.latent(p, prix)
+        prog = (prix - p["stop"]) / (p["objectif"] - p["stop"] or 1e-9)   # 0 = stop, 1 = objectif
+        prog = max(0, min(1, prog))
+        proba = f" · proba. {100 * p['p']:.0f} %" if p.get("p") is not None else ""
+        pos_html.append(f"""<div class="carte pos-carte">
+<div class="ligne"><div><b>{a}</b> <span class="tag">{bot.STRATEGIES[p['strategie']]}</span> <small>{'pari à la baisse · ' if bot.est_baisse(p) else ''}depuis {bot.date(p['t'])}</small><br><small>mise {euros(p['cout'])}{proba}</small></div>
+<div class="droite {couleur(lat)}"><b>{euros(lat, True)}</b></div></div>
+<div class="jauge"><div style="width:{100 * prog:.0f}%"></div></div>
+<div class="axe"><span>stop {prix_fmt(p['stop'])}</span><span>actuel {prix_fmt(prix)}</span><span>objectif {prix_fmt(p['objectif'])}</span></div></div>""")
+    return "".join(pos_html) or '<p class="vide">Aucun pari en cours.</p>'
+
+
+def bloc_decisions(etat, n=8):
+    dec = []
+    for x in reversed(etat["decisions"][-n:]):
+        engage = "mise" in x
+        detail = (f"proba. {100 * x['p']:.0f} % · espérance {pct(100 * x['esperance'])}"
+                  if "p" in x else f"{x['n']} signaux passés")
+        if x.get("peur") is not None:
+            detail += f" · humeur {x['peur']}"
+        dec.append(f"""<div class="ligne"><div><b>{x['actif']}</b> <span class="tag">{bot.STRATEGIES.get(x.get('strategie'), '')}</span> <small>{bot.date(x['t'])}</small><br><small>{detail}</small></div>
+<div class="droite"><span class="badge {'ok' if engage else ''}">{euros(x['mise']) + ' misés' if engage else html.escape(x['raison'])}</span></div></div>""")
+    return "".join(dec) or '<p class="vide">Aucun signal analysé pour l\'instant.</p>'
+
+
+def bloc_radar(donnees):
+    lignes = []
+    for x in bot.radar(donnees):
+        coul = "pos" if x["tendance"] == "hausse" else "neg" if x["tendance"] == "baisse" else ""
+        fleche = "↗" if x["tendance"] == "hausse" else "↘" if x["tendance"] == "baisse" else "→"
+        lignes.append(f"""<div class="ligne"><div><b>{x['actif']}</b> <small class="{couleur(x['var24h'])}">{pct(x['var24h'])} 24 h</small><br><small>{html.escape(x['piste'])}</small></div>
+<div class="droite"><span class="{coul}">{fleche} {x['tendance']}</span><br><small>RSI {x['rsi']:.0f}</small>
+<div class="proche"><div style="width:{x['proche']}%"></div></div></div></div>""")
+    return "".join(lignes)
+
+
 def generer():
     donnees = bot.charger_donnees()
     issues = bot.issues_signaux(donnees)
     with open(bot.F_ETAT, encoding="utf-8") as f:
         etat = json.load(f)
+    etat_aud = None
+    if os.path.exists(bot.F_ETAT_AUDACIEUX):
+        with open(bot.F_ETAT_AUDACIEUX, encoding="utf-8") as f:
+            etat_aud = json.load(f)
+    sa = bot.stats(etat_aud) if etat_aud else None
+    analyse = bot.analyse_auto(donnees, etat, etat_aud)
 
     s = bot.stats(etat)
     investi = sum(p["cout"] for p in etat["positions"].values())
@@ -92,32 +138,8 @@ def generer():
              else "mises normales")
     pos_curseur = fng if fng is not None else 50
 
-    # Positions ouvertes
-    pos_html = []
-    for a, p in etat["positions"].items():
-        prix = bot.dernier_prix(donnees, a, p)
-        lat = bot.latent(p, prix)
-        prog = (prix - p["stop"]) / (p["objectif"] - p["stop"] or 1e-9)   # 0 = stop, 1 = objectif
-        prog = max(0, min(1, prog))
-        pos_html.append(f"""<div class="carte pos-carte">
-<div class="ligne"><div><b>{a}</b> <span class="tag">{bot.STRATEGIES[p['strategie']]}</span> <small>{'pari à la baisse · ' if bot.est_baisse(p) else ''}depuis {bot.date(p['t'])}</small><br><small>mise {euros(p['cout'])} · proba. {100 * p['p']:.0f} %</small></div>
-<div class="droite {couleur(lat)}"><b>{euros(lat, True)}</b></div></div>
-<div class="jauge"><div style="width:{100 * prog:.0f}%"></div></div>
-<div class="axe"><span>stop {prix_fmt(p['stop'])}</span><span>actuel {prix_fmt(prix)}</span><span>objectif {prix_fmt(p['objectif'])}</span></div></div>""")
-    positions = "".join(pos_html) or '<p class="vide">Aucun pari en cours : le bot attend une opportunité favorable.</p>'
-
-    # Décisions
-    dec = []
-    for x in reversed(etat["decisions"][-8:]):
-        engage = "mise" in x
-        detail = (f"proba. {100 * x['p']:.0f} % · espérance {pct(100 * x['esperance'])}"
-                  if "p" in x else f"{x['n']} signaux passés")
-        if x.get("peur") is not None:
-            detail += f" · humeur {x['peur']}"
-        dec.append(f"""<div class="ligne"><div><b>{x['actif']}</b> <span class="tag">{bot.STRATEGIES.get(x.get('strategie'), '')}</span> <small>{bot.date(x['t'])}</small><br><small>{detail}</small></div>
-<div class="droite"><span class="badge {'ok' if engage else ''}">{euros(x['mise']) + ' misés' if engage else html.escape(x['raison'])}</span></div></div>""")
-    decisions = "".join(dec) or '<p class="vide">Aucun signal analysé pour l\'instant.</p>'
-
+    positions = bloc_positions(etat, donnees)
+    decisions = bloc_decisions(etat)
     # Feu vert
     conditions = [
         (s["jours"] >= 60, "60 jours de test", f"{s['jours']:.0f} j"),
@@ -134,6 +156,8 @@ def generer():
     t_debut = max(d["b"][bot.CHAUFFE]["t"] for d in donnees.values())
     bt = bot.avancer(bot.etat_neuf(t_debut, donnees), donnees, issues)
     sb = bot.stats(bt)
+    bt_aud = bot.avancer(bot.etat_neuf(t_debut, donnees), donnees, issues, audacieux=True)
+    sba = bot.stats(bt_aud)
 
     maj = datetime.now(bot.FUSEAU).strftime("%d/%m/%Y à %Hh%M")
     page = f"""<!doctype html>
@@ -170,6 +194,9 @@ small{{color:var(--doux);font-size:12.5px}}.sous{{color:var(--doux);font-size:13
 .grille3{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}}.grille3 .carte{{margin:0;padding:12px 10px}}.grille3 .chiffre{{font-size:16px}}
 .humeur{{height:8px;border-radius:4px;margin-top:12px;position:relative;background:linear-gradient(90deg,#f85149,#d29922 35%,#8b949e 50%,#56d364 65%,#3fb950)}}
 .humeur div{{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--texte)}}
+.analyse{{font-size:15px;line-height:1.55}}
+.vs{{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}}.vs .carte{{margin:0;padding:12px 10px;text-align:center}}.vs .chiffre{{font-size:17px}}
+.proche{{width:70px;height:4px;background:var(--bord);border-radius:2px;margin:4px 0 0 auto;overflow:hidden}}.proche div{{height:100%;background:var(--accent)}}
 .tag{{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--bord);color:var(--doux);vertical-align:1px}}
 details summary{{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6px}}
 </style></head><body>
@@ -177,7 +204,22 @@ details summary{{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6p
 <h1>📈 Bot de trading virtuel</h1>
 <div class="sous">{len(donnees)} actifs (cryptos + or) · mis à jour le {maj} · <b>aucun argent réel</b></div>
 
-<h2>👛 Portefeuille</h2>
+<h2>🧠 Analyse du bot</h2>
+<div class="carte analyse">{html.escape(analyse)}</div>
+
+<h2>⚔️ Prudent contre Audacieux</h2>
+<div class="vs">
+<div class="carte"><div class="etiq">🛡️ Prudent</div><div class="chiffre {couleur(s['perf'])}">{pct(s['perf'])}</div><small>{s['nb']} paris</small></div>
+<div class="carte"><div class="etiq">🔥 Audacieux</div><div class="chiffre {couleur(sa['perf'] if sa else 0)}">{pct(sa['perf']) if sa else '–'}</div><small>{sa['nb'] if sa else 0} paris</small></div>
+<div class="carte"><div class="etiq">Acheter et garder</div><div class="chiffre {couleur(s['perf_bh'])}">{pct(s['perf_bh'])}</div><small>référence</small></div>
+</div>
+<small>Prudent ne parie que si les probabilités sont favorables. Audacieux parie sur tous les signaux (mise fixe de {100 * bot.MISE_AUDACIEUX:.0f} %). Les chiffres trancheront.</small>
+
+<h2>📡 Radar</h2>
+<div class="carte liste">{bloc_radar(donnees)}</div>
+<small>La barre bleue indique à quel point chaque actif est proche d'un signal.</small>
+
+<h2>🛡️ Portefeuille Prudent</h2>
 <div class="carte hero">
 <div class="etiq">Valeur totale</div>
 <div class="valeur">{euros(valeur)}</div>
@@ -228,7 +270,22 @@ details summary{{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6p
 <h2>🧾 Derniers paris terminés</h2>
 <div class="carte liste">{lignes_trades(etat['trades'], 15)}</div>
 
-<h2>🚦 Feu vert pour l'argent réel ?</h2>
+<h2>🔥 Portefeuille Audacieux</h2>
+<div class="carte hero">
+<div class="etiq">Valeur totale</div>
+<div class="valeur">{euros(sa['valeur']) if sa else '–'}</div>
+<div class="{couleur(sa['perf'] if sa else 0)}"><b>{pct(sa['perf']) if sa else ''}</b> <small>depuis le départ · {sa['nb'] if sa else 0} paris terminés · réussite {sa['reussite'] if sa else 0:.0f} %</small></div>
+</div>
+{graphique(etat_aud['courbe'], 'a') if etat_aud else ''}
+{blocs_strat(etat_aud['trades']) if etat_aud else ''}
+<h2>🎯 Paris en cours (Audacieux)</h2>
+{bloc_positions(etat_aud, donnees) if etat_aud else ''}
+<h2>🧠 Dernières décisions (Audacieux)</h2>
+<div class="carte liste">{bloc_decisions(etat_aud) if etat_aud else ''}</div>
+<h2>🧾 Derniers paris terminés (Audacieux)</h2>
+<div class="carte liste">{lignes_trades(etat_aud['trades'], 15) if etat_aud else ''}</div>
+
+<h2>🚦 Feu vert pour l'argent réel ? (Prudent)</h2>
 <div class="carte">{feu}
 <div class="verdict {'pos' if ok_total else ''}">{'Toutes les conditions sont remplies : on peut discuter d’un petit essai réel.' if ok_total else 'Pas encore d’argent réel : toutes les cases doivent être cochées.'}</div></div>
 
@@ -242,6 +299,12 @@ details summary{{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6p
 {blocs_strat(bt['trades'])}
 <small>{sb['nb']} paris · réussite {sb['reussite']:.0f} % · chute max {pct(sb['dd'], False)}. Un bon test historique ne garantit rien : seul le test en direct compte.</small>
 <details><summary>Voir les paris simulés</summary><div class="liste">{lignes_trades(bt['trades'], 40)}</div></details>
+</div>
+<div class="carte">
+<div class="etiq">🔥 Audacieux sur la même période</div>
+<div class="chiffre {couleur(sba['perf'])}">{pct(sba['perf'])}</div>
+<small>{sba['nb']} paris · réussite {sba['reussite']:.0f} % · chute max {pct(sba['dd'], False)}</small>
+{blocs_strat(bt_aud['trades'])}
 </div>
 
 </body></html>"""

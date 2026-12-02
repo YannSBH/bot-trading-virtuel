@@ -33,7 +33,7 @@ STRATEGIES = {"tendance": "Tendance", "cassure": "Cassure", "rebond": "Rebond",
               "tendance_baisse": "Tendance ↓", "cassure_baisse": "Cassure ↓"}
 BAISSE = {"tendance_baisse", "cassure_baisse"}   # paris à la baisse (vente à découvert)
 MAX_POSITIONS = 4              # 4 paris ouverts maximum en même temps
-ETAT_VERSION = 2               # change de version = nouveau départ à 1 000 €
+ETAT_VERSION = 3               # change de version = nouveau départ à 1 000 €
 INTERVALLE_MIN = 240           # bougies de 4 h = rythme moyen
 CAPITAL_INITIAL = 1000.0       # euros virtuels
 FRAIS = 0.0026                 # frais Kraken "taker" par ordre (0,26 %)
@@ -50,9 +50,14 @@ MIN_HISTORIQUE = 8             # nb minimum de signaux passés pour oser estimer
 ESPERANCE_MIN = 0.001          # on n'engage que si le gain moyen attendu > +0,1 % par trade
 CHAUFFE = 210                  # bougies nécessaires au calcul des moyennes (EMA 200)
 
+# Portefeuille « Audacieux » : parie sur TOUS les signaux, sans filtre de probabilité
+MISE_AUDACIEUX = 0.10          # mise fixe : 10 % du portefeuille par pari
+MAX_POSITIONS_AUDACIEUX = 8    # 8 paris ouverts maximum en même temps
+
 FUSEAU = timezone(timedelta(hours=-4))   # heure de Guadeloupe / Saint-Barth
 DOSSIER = os.path.dirname(os.path.abspath(__file__))
 F_ETAT = os.path.join(DOSSIER, "etat.json")
+F_ETAT_AUDACIEUX = os.path.join(DOSSIER, "etat_audacieux.json")
 F_RAPPORT = os.path.join(DOSSIER, "rapport.md")
 F_COURBE = os.path.join(DOSSIER, "courbe.svg")
 F_JOURNAL = os.path.join(DOSSIER, "journal.csv")
@@ -418,8 +423,10 @@ def acheter_et_garder(etat, donnees, t):
     return CAPITAL_INITIAL * (sum(parts) / len(parts)) if parts else CAPITAL_INITIAL
 
 
-def avancer(etat, donnees, issues):
-    """Traite toutes les bougies fermées après etat['dernier_t']."""
+def avancer(etat, donnees, issues, audacieux=False):
+    """Traite toutes les bougies fermées après etat['dernier_t'].
+    audacieux=True : parie sur tous les signaux, mise fixe, sans filtre de probabilité."""
+    max_pos = MAX_POSITIONS_AUDACIEUX if audacieux else MAX_POSITIONS
     temps = sorted({b["t"] for d in donnees.values() for b in d["b"]
                     if b["t"] > etat["dernier_t"]})
     for t in temps:
@@ -465,12 +472,19 @@ def avancer(etat, donnees, issues):
                         "peur": peur}
             if est.get("p") is not None:
                 decision.update(p=round(est["p"], 3), esperance=round(est["esperance"], 4))
-            if est["ok"] and len(etat["positions"]) >= MAX_POSITIONS:
-                decision["raison"] = "déjà 4 paris ouverts"
-            elif est["ok"]:
+            feu_vert = est["ok"] or audacieux
+            if audacieux:
+                decision["raison"] = "audacieux : on parie"
+            if feu_vert and len(etat["positions"]) >= max_pos:
+                decision["raison"] = f"déjà {max_pos} paris ouverts"
+            elif feu_vert:
                 stop, obj = niveaux(d, i, strat)
-                valeur = taille_position(capital, etat["liquidites"], d["c"][i], stop, est,
-                                         multiplicateur_peur(peur))
+                if audacieux:
+                    valeur = min(capital * MISE_AUDACIEUX, etat["liquidites"] / (1 + FRAIS + GLISSEMENT))
+                    valeur = valeur if valeur >= 10 else 0.0
+                else:
+                    valeur = taille_position(capital, etat["liquidites"], d["c"][i], stop, est,
+                                             multiplicateur_peur(peur))
                 if valeur > 0:
                     baisse = strat in BAISSE
                     prix = d["c"][i] * (1 - GLISSEMENT if baisse else 1 + GLISSEMENT)
@@ -479,7 +493,7 @@ def avancer(etat, donnees, issues):
                     etat["positions"][a] = {
                         "t": t, "entree": prix, "quantite": valeur / prix, "cout": cout,
                         "stop": stop, "objectif": obj, "age": 0, "strategie": strat,
-                        "p": est["p"], "esperance": est["esperance"],
+                        "p": est.get("p"), "esperance": est.get("esperance"),
                     }
                     decision["mise"] = round(cout, 2)
                 else:
@@ -491,6 +505,96 @@ def avancer(etat, donnees, issues):
                                round(acheter_et_garder(etat, donnees, t), 2)])
         etat["dernier_t"] = t
     return etat
+
+
+# ----------------------------------------------------------------------------
+# RADAR ET ANALYSE AUTOMATIQUE
+# ----------------------------------------------------------------------------
+def variation(d, n):
+    """Variation en % sur les n dernières bougies."""
+    c = d["c"]
+    return 100 * (c[-1] / c[-1 - n] - 1) if len(c) > n else 0.0
+
+
+def radar(donnees):
+    """Pour chaque actif : tendance, force (RSI), et à quel point il est proche d'un signal."""
+    out = []
+    for a, d in donnees.items():
+        i = len(d["c"]) - 1
+        e20, e50, e200, r = d["e20"][i], d["e50"][i], d["e200"][i], d["rsi"][i]
+        if e20 > e50 > e200:
+            tendance = "hausse"
+        elif e20 < e50 < e200:
+            tendance = "baisse"
+        else:
+            tendance = "indécise"
+        # proximité : 0 = rien en vue, 100 = signal imminent
+        if tendance == "hausse":
+            proche = max(0, 100 - 6 * abs(r - 50))
+            piste = ("Tendance : attend un petit repli puis une reprise" if r >= 50
+                     else "Tendance : en repli, signal si le RSI repasse au-dessus de 50")
+        elif tendance == "baisse":
+            proche = max(0, 100 - 6 * abs(r - 50))
+            piste = ("Tendance ↓ : attend un petit rebond puis une rechute" if r <= 50
+                     else "Tendance ↓ : en rebond, signal si le RSI repasse sous 50")
+        elif r < 32:
+            proche = max(0, 100 - 8 * (r - 25)) if r >= 25 else 90
+            piste = "Rebond : forte chute, signal au premier signe de reprise"
+        elif d["calme"][i]:
+            h, l, c = d["haut20"][i], d["bas20"][i], d["c"][i]
+            ecart = min(abs(h - c), abs(c - l)) / c * 100
+            proche = max(0, 100 - 25 * ecart)
+            piste = "Cassure : marché calme, signal s'il sort de sa zone"
+        else:
+            proche = 0
+            piste = "Rien en vue : marché hésitant"
+        out.append({"actif": a, "prix": d["c"][-1], "var24h": variation(d, 6), "tendance": tendance,
+                    "rsi": r, "proche": round(proche), "piste": piste})
+    return sorted(out, key=lambda x: -x["proche"])
+
+
+def analyse_auto(donnees, etat, etat_aud):
+    """Petit commentaire en français, régénéré à chaque passage."""
+    rad = radar(donnees)
+    v24 = sum(x["var24h"] for x in rad) / len(rad)
+    v7 = sum(variation(d, 42) for d in donnees.values()) / len(donnees)
+    nh = sum(x["tendance"] == "hausse" for x in rad)
+    nb = sum(x["tendance"] == "baisse" for x in rad)
+    phrases = []
+    sens = "monte" if v24 > 0.5 else "baisse" if v24 < -0.5 else "stagne"
+    phrases.append(f"Sur 24 h, le marché {sens} ({v24:+.1f} % en moyenne), {v7:+.1f} % sur 7 jours.")
+    if nh > len(rad) / 2:
+        phrases.append(f"{nh} actifs sur {len(rad)} sont en tendance haussière : terrain favorable aux paris à la hausse.")
+    elif nb > len(rad) / 2:
+        phrases.append(f"{nb} actifs sur {len(rad)} sont en tendance baissière : terrain favorable aux paris à la baisse.")
+    else:
+        phrases.append(f"Pas de direction claire ({nh} en hausse, {nb} en baisse, {len(rad) - nh - nb} indécis) : "
+                       "les signaux sont rares, c'est normal.")
+    fng = indice_peur(etat["dernier_t"])
+    if fng is not None:
+        conseil = (" Historiquement, ces périodes de panique précèdent souvent des rebonds." if fng <= 25
+                   else " L'euphorie précède souvent des corrections : prudence." if fng >= 75 else "")
+        phrases.append(f"Humeur du marché : {fng}/100 ({libelle_peur(fng).lower()}).{conseil}")
+    for nom, e in (("Prudent", etat), ("Audacieux", etat_aud)):
+        if e is None:
+            continue
+        recents = [x for x in e["decisions"] if x["t"] > e["dernier_t"] - 86400]
+        mises = [x for x in recents if "mise" in x]
+        if mises:
+            phrases.append(f"{nom} : {len(mises)} pari(s) ouvert(s) ces dernières 24 h "
+                           f"({', '.join(x['actif'] + ' ' + STRATEGIES[x['strategie']] for x in mises[:3])}).")
+        elif recents:
+            phrases.append(f"{nom} : {len(recents)} signal(aux) analysé(s) en 24 h, aucun pari.")
+    s, sa = stats(etat), (stats(etat_aud) if etat_aud else None)
+    if sa and (s["nb"] + sa["nb"]) > 0:
+        meilleur = "Audacieux" if sa["perf"] > s["perf"] else "Prudent" if s["perf"] > sa["perf"] else "personne"
+        phrases.append(f"Score : Prudent {s['perf']:+.1f} %, Audacieux {sa['perf']:+.1f} %, "
+                       f"acheter et garder {s['perf_bh']:+.1f} %. En tête : {meilleur}.")
+    top = rad[0]
+    if top["proche"] >= 40:
+        phrases.append(f"À surveiller : {top['actif']} ({top['piste'].split(' :')[0]}).")
+    import re
+    return re.sub(r"(\d)\.(\d)", r"\1,\2", " ".join(phrases))   # décimales à la française
 
 
 # ----------------------------------------------------------------------------
@@ -593,7 +697,7 @@ def verdict(s):
     return "\n".join(lignes) + "\n\n" + conclusion + "\n"
 
 
-def ecrire_rapport(etat, donnees):
+def ecrire_rapport(etat, donnees, etat_aud=None):
     s = stats(etat)
     maj = datetime.now(FUSEAU).strftime("%d/%m/%Y à %Hh%M")
     pos = []
@@ -601,7 +705,7 @@ def ecrire_rapport(etat, donnees):
         prix = dernier_prix(donnees, a, p)
         lat = latent(p, prix)
         pos.append(f"| {a} | {STRATEGIES[p['strategie']]} | {date(p['t'])} | {p['entree']:.4g} | {prix:.4g} | {p['stop']:.4g} | "
-                   f"{p['objectif']:.4g} | {100 * p['p']:.0f} % | {lat:+.2f} € |")
+                   f"{p['objectif']:.4g} | {f"{100 * p['p']:.0f} %" if p.get('p') is not None else '–'} | {lat:+.2f} € |")
     bloc_pos = ("| Actif | Stratégie | Ouvert | Entrée | Prix actuel | Stop | Objectif | Proba. estimée | Latent |\n"
                 "|---|---|---|---|---|---|---|---|---|\n" + "\n".join(pos)) if pos else "_Aucune position ouverte._"
     dec = []
@@ -627,7 +731,15 @@ def ecrire_rapport(etat, donnees):
 
 **Mis à jour le {maj}** (heure de Saint-Barth) · {len(donnees)} actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
-## 👛 Portefeuille
+## 🧠 Analyse du bot
+
+{analyse_auto(donnees, etat, etat_aud)}
+
+## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
+
+{f"Valeur : **{stats(etat_aud)['valeur']:.2f} €** ({stats(etat_aud)['perf']:+.2f} %) · {stats(etat_aud)['nb']} paris terminés · {len(etat_aud['positions'])} en cours" if etat_aud else "–"}
+
+## 👛 Portefeuille Prudent
 
 | | |
 |---|---|
@@ -729,6 +841,15 @@ Signaux repérés au total (avant filtre de probabilité) : {len(issues)}
 # ----------------------------------------------------------------------------
 # PROGRAMME PRINCIPAL
 # ----------------------------------------------------------------------------
+def charger_etat_audacieux(donnees):
+    if os.path.exists(F_ETAT_AUDACIEUX):
+        with open(F_ETAT_AUDACIEUX, encoding="utf-8") as f:
+            return json.load(f)
+    t0 = min(d["b"][-1]["t"] for d in donnees.values())
+    print("Premier lancement du portefeuille Audacieux :", CAPITAL_INITIAL, "€")
+    return etat_neuf(t0, donnees)
+
+
 def main(source=None):
     donnees = charger_donnees(source)
     issues = issues_signaux(donnees)
@@ -748,7 +869,16 @@ def main(source=None):
     etat = avancer(etat, donnees, issues)
     with open(F_ETAT, "w", encoding="utf-8") as f:
         json.dump(etat, f)
-    ecrire_rapport(etat, donnees)
+
+    # Portefeuille Audacieux (démarre à 1 000 €, en même temps que le Prudent s'il redémarre)
+    etat_aud = charger_etat_audacieux(donnees)
+    if etat_aud.get("debut_t") != etat["debut_t"] and len(etat["courbe"]) <= 1:
+        etat_aud = etat_neuf(etat["debut_t"], donnees)   # départ commun pour une comparaison juste
+    etat_aud = avancer(etat_aud, donnees, issues, audacieux=True)
+    with open(F_ETAT_AUDACIEUX, "w", encoding="utf-8") as f:
+        json.dump(etat_aud, f)
+
+    ecrire_rapport(etat, donnees, etat_aud)
     s = ecrire_backtest(donnees, issues)
     print(f"Direct : {valeur_totale(etat, donnees, etat['dernier_t']):.2f} € | "
           f"positions : {list(etat['positions'])} | trades : {len(etat['trades'])}")
