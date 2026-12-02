@@ -1,8 +1,16 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 01/12/2026 à 17h56** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 01/12/2026 à 20h35** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
-## 👛 Portefeuille
+## 🧠 Analyse du bot
+
+Sur 24 h, le marché stagne (-0,3 % en moyenne), +3,0 % sur 7 jours. Pas de direction claire (0 en hausse, 4 en baisse, 7 indécis) : les signaux sont rares, c'est normal. Humeur du marché : 12/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. À surveiller : LINK (Cassure).
+
+## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
+
+Valeur : **1000.00 €** (+0.00 %) · 0 paris terminés · 0 en cours
+
+## 👛 Portefeuille Prudent
 
 | | |
 |---|---|
@@ -24,8 +32,8 @@
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **1000.00 €** | 1032.70 € |
-| Performance | **+0.00 %** | +3.27 % |
+| Valeur | **1000.00 €** | 1000.00 € |
+| Performance | **+0.00 %** | +0.00 % |
 
 0 trades terminés · réussite 0 % · gain moyen +0.00 % par trade · chute max 0.0 %
 
@@ -43,9 +51,9 @@
 
 ## Feu vert pour l'argent réel ?
 
-- ⬜ au moins 60 jours de test (2 j)
+- ⬜ au moins 60 jours de test (0 j)
 - ⬜ au moins 20 trades terminés (0)
-- ⬜ meilleur que « acheter et garder » (+0.0 % contre +3.3 %)
+- ⬜ meilleur que « acheter et garder » (+0.0 % contre +0.0 %)
 - ⬜ en gain, frais compris
 - ✅ chute maximale sous 15 % (0.0 %)
 
