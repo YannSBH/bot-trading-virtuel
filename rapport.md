@@ -1,10 +1,10 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 02/12/2026 à 02h06** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 02/12/2026 à 06h31** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché baisse (-1,9 % en moyenne), +3,7 % sur 7 jours. Pas de direction claire (0 en hausse, 4 en baisse, 7 indécis) : les signaux sont rares, c'est normal. Humeur du marché : 12/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. À surveiller : ETH (Tendance ↓).
+Sur 24 h, le marché baisse (-1,0 % en moyenne), +4,6 % sur 7 jours. Pas de direction claire (0 en hausse, 4 en baisse, 7 indécis) : les signaux sont rares, c'est normal. Humeur du marché : 12/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. À surveiller : LTC (Cassure).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
@@ -32,8 +32,8 @@ Valeur : **1000.00 €** (+0.00 %) · 0 paris terminés · 0 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **1000.00 €** | 1000.80 € |
-| Performance | **+0.00 %** | +0.08 % |
+| Valeur | **1000.00 €** | 1001.15 € |
+| Performance | **+0.00 %** | +0.11 % |
 
 0 trades terminés · réussite 0 % · gain moyen +0.00 % par trade · chute max 0.0 %
 
