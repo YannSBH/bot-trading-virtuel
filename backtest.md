@@ -5,18 +5,18 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Performance | **-1.27 %** | -24.17 % |
-| Valeur finale | 987.29 € | 758.30 € |
+| Performance | **-3.71 %** | -23.79 % |
+| Valeur finale | 962.89 € | 762.09 € |
 
-38 trades · réussite 45 % · gain moyen +0.05 % par trade · chute max 9.8 %
-Signaux repérés au total (avant filtre de probabilité) : 360
+36 trades · réussite 42 % · gain moyen -0.38 % par trade · chute max 11.6 %
+Signaux repérés au total (avant filtre de probabilité) : 358
 
 | Stratégie | Paris | Réussite | Gains |
 |---|---|---|---|
 | Tendance | 11 | 36 % | -26.94 € |
 | Cassure | 0 | 0 % | +0.00 € |
-| Rebond | 8 | 25 % | -22.35 € |
-| Tendance ↓ | 19 | 58 % | +45.42 € |
+| Rebond | 8 | 25 % | -22.09 € |
+| Tendance ↓ | 17 | 53 % | +25.65 € |
 | Cassure ↓ | 0 | 0 % | +0.00 € |
 
 ![Courbe](courbe_backtest.svg)
@@ -27,25 +27,23 @@ Signaux repérés au total (avant filtre de probabilité) : 360
 
 | Actif | Stratégie | Ouvert | Fermé | Mise | Résultat | Raison |
 |---|---|---|---|---|---|---|
-| XRP | Tendance ↓ | 29/11 16h | 01/12 04h | 381 € | 🔴 -10.68 € (-2.8 %) | fin de baisse |
-| DOGE | Tendance ↓ | 28/11 20h | 29/11 12h | 394 € | 🔴 -16.77 € (-4.3 %) | stop-loss |
-| BTC | Tendance ↓ | 23/11 20h | 28/11 20h | 302 € | 🟢 +1.80 € (+0.6 %) | durée max |
-| DOT | Tendance ↓ | 23/11 16h | 28/11 16h | 344 € | 🟢 +13.18 € (+3.8 %) | durée max |
-| ETH | Tendance ↓ | 23/11 16h | 28/11 16h | 353 € | 🟢 +9.26 € (+2.6 %) | durée max |
-| ETH | Tendance ↓ | 22/11 12h | 23/11 08h | 393 € | 🔴 -22.90 € (-5.8 %) | stop-loss |
-| XRP | Tendance ↓ | 18/11 08h | 20/11 20h | 264 € | 🟢 +22.82 € (+8.7 %) | objectif |
-| SOL | Tendance ↓ | 18/11 08h | 20/11 20h | 350 € | 🟢 +31.64 € (+9.0 %) | objectif |
-| OR | Tendance ↓ | 15/11 20h | 18/11 12h | 347 € | 🟢 +6.51 € (+1.9 %) | objectif |
-| BTC | Rebond | 13/11 04h | 14/11 08h | 136 € | 🔴 -6.28 € (-4.6 %) | stop-loss |
-| OR | Rebond | 12/11 12h | 14/11 08h | 269 € | 🔴 -6.31 € (-2.4 %) | stop-loss |
-| LTC | Tendance ↓ | 11/11 12h | 14/11 08h | 267 € | 🟢 +15.83 € (+5.9 %) | objectif |
-| ADA | Tendance ↓ | 11/11 12h | 14/11 08h | 267 € | 🟢 +19.52 € (+7.3 %) | objectif |
-| BTC | Tendance ↓ | 11/11 16h | 12/11 20h | 131 € | 🟢 +5.29 € (+4.0 %) | objectif |
-| ETH | Rebond | 10/11 12h | 12/11 12h | 272 € | 🔴 -2.89 € (-1.1 %) | pas de rebond |
-| AVAX | Tendance ↓ | 10/11 04h | 11/11 04h | 246 € | 🔴 -15.89 € (-6.5 %) | stop-loss |
-| ETH | Rebond | 08/11 20h | 10/11 08h | 280 € | 🔴 -12.79 € (-4.6 %) | stop-loss |
-| DOT | Tendance ↓ | 04/11 12h | 08/11 16h | 120 € | 🟢 +10.05 € (+8.4 %) | objectif |
-| SOL | Tendance ↓ | 04/11 12h | 08/11 16h | 136 € | 🟢 +9.85 € (+7.2 %) | objectif |
+| XRP | Tendance ↓ | 29/11 16h | 01/12 04h | 366 € | 🔴 -10.26 € (-2.8 %) | fin de baisse |
+| DOGE | Tendance ↓ | 28/11 20h | 29/11 12h | 378 € | 🔴 -16.10 € (-4.3 %) | stop-loss |
+| BTC | Tendance ↓ | 23/11 20h | 28/11 20h | 310 € | 🟢 +1.84 € (+0.6 %) | durée max |
+| DOT | Tendance ↓ | 23/11 16h | 28/11 16h | 331 € | 🟢 +12.67 € (+3.8 %) | durée max |
+| ETH | Tendance ↓ | 23/11 16h | 28/11 16h | 339 € | 🟢 +8.90 € (+2.6 %) | durée max |
+| ETH | Tendance ↓ | 22/11 12h | 23/11 08h | 377 € | 🔴 -21.99 € (-5.8 %) | stop-loss |
+| XRP | Tendance ↓ | 18/11 08h | 20/11 20h | 272 € | 🟢 +23.57 € (+8.7 %) | objectif |
+| SOL | Tendance ↓ | 18/11 08h | 20/11 20h | 336 € | 🟢 +30.34 € (+9.0 %) | objectif |
+| OR | Tendance ↓ | 15/11 20h | 18/11 12h | 333 € | 🟢 +6.24 € (+1.9 %) | objectif |
+| BTC | Rebond | 13/11 04h | 14/11 08h | 150 € | 🔴 -6.91 € (-4.6 %) | stop-loss |
+| OR | Rebond | 12/11 12h | 14/11 08h | 258 € | 🔴 -6.06 € (-2.4 %) | stop-loss |
+| LTC | Tendance ↓ | 11/11 12h | 14/11 08h | 256 € | 🟢 +15.20 € (+5.9 %) | objectif |
+| ADA | Tendance ↓ | 11/11 12h | 14/11 08h | 256 € | 🟢 +18.74 € (+7.3 %) | objectif |
+| BTC | Tendance ↓ | 11/11 16h | 12/11 20h | 144 € | 🟢 +5.83 € (+4.0 %) | objectif |
+| ETH | Rebond | 10/11 12h | 12/11 12h | 261 € | 🔴 -2.77 € (-1.1 %) | pas de rebond |
+| AVAX | Tendance ↓ | 10/11 04h | 11/11 04h | 236 € | 🔴 -15.24 € (-6.5 %) | stop-loss |
+| ETH | Rebond | 08/11 20h | 10/11 08h | 269 € | 🔴 -12.27 € (-4.6 %) | stop-loss |
 | LINK | Tendance ↓ | 31/10 00h | 05/11 00h | 255 € | 🔴 -5.57 € (-2.2 %) | durée max |
 | ETH | Tendance ↓ | 02/11 00h | 04/11 08h | 147 € | 🔴 -5.11 € (-3.5 %) | stop-loss |
 | BTC | Tendance ↓ | 02/11 00h | 04/11 08h | 290 € | 🔴 -8.33 € (-2.9 %) | stop-loss |
