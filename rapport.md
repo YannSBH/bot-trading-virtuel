@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 02/12/2026 à 22h15** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 03/12/2026 à 02h19** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché baisse (-1,5 % en moyenne), +0,1 % sur 7 jours. Pas de direction claire (0 en hausse, 5 en baisse, 6 indécis) : les signaux sont rares, c'est normal. Humeur du marché : 12/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 3 pari(s) ouvert(s) ces dernières 24 h (BTC Tendance ↓, AVAX Tendance ↓, ETH Tendance ↓). Audacieux : 5 pari(s) ouvert(s) ces dernières 24 h (BTC Tendance ↓, AVAX Tendance ↓, ETH Tendance ↓). À surveiller : DOT (Tendance ↓).
+Sur 24 h, le marché baisse (-0,7 % en moyenne), -0,4 % sur 7 jours. Pas de direction claire (0 en hausse, 5 en baisse, 6 indécis) : les signaux sont rares, c'est normal. Humeur du marché : 13/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 3 pari(s) ouvert(s) ces dernières 24 h (BTC Tendance ↓, AVAX Tendance ↓, ETH Tendance ↓). Audacieux : 5 pari(s) ouvert(s) ces dernières 24 h (BTC Tendance ↓, AVAX Tendance ↓, ETH Tendance ↓). À surveiller : ETH (Tendance ↓).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **1000.82 €** (+0.08 %) · 0 paris terminés · 5 en cours
+Valeur : **996.54 €** (-0.35 %) · 0 paris terminés · 5 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -17,25 +17,25 @@ Valeur : **1000.82 €** (+0.08 %) · 0 paris terminés · 5 en cours
 | Capital de départ | 1000.00 € |
 | Disponible | 0.20 € |
 | Engagé dans des paris en cours | 999.80 € |
-| **Valeur totale** | **1003.84 € (+0.38 %)** |
+| **Valeur totale** | **993.23 € (-0.68 %)** |
 
 ## 💰 Gains accumulés
 
 | | |
 |---|---|
 | Gains encaissés (paris terminés) | **+0.00 €** |
-| Gains en cours (paris ouverts) | +3.84 € |
-| Niveau de mise actuel | x1.00 → jusqu'à 1.51 % de risque et 30 % du portefeuille par pari |
-| Humeur du marché | 12/100 (Peur extrême) → mises x1.25 |
+| Gains en cours (paris ouverts) | -6.77 € |
+| Niveau de mise actuel | x0.99 → jusqu'à 1.49 % de risque et 30 % du portefeuille par pari |
+| Humeur du marché | 13/100 (Peur extrême) → mises x1.25 |
 
 ## 📈 Comparaison
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **1006.41 €** | 985.12 € |
-| Performance | **+0.64 %** | -1.49 % |
+| Valeur | **995.82 €** | 993.63 € |
+| Performance | **-0.42 %** | -0.64 % |
 
-0 trades terminés · réussite 0 % · gain moyen +0.00 % par trade · chute max 0.6 %
+0 trades terminés · réussite 0 % · gain moyen +0.00 % par trade · chute max 1.1 %
 
 ![Courbe](courbe.svg)
 
@@ -53,9 +53,9 @@ Valeur : **1000.82 €** (+0.08 %) · 0 paris terminés · 5 en cours
 
 - ⬜ au moins 60 jours de test (1 j)
 - ⬜ au moins 20 trades terminés (0)
-- ✅ meilleur que « acheter et garder » (+0.6 % contre -1.5 %)
-- ✅ en gain, frais compris
-- ✅ chute maximale sous 15 % (0.6 %)
+- ✅ meilleur que « acheter et garder » (-0.4 % contre -0.6 %)
+- ⬜ en gain, frais compris
+- ✅ chute maximale sous 15 % (1.1 %)
 
 **Pas encore d'argent réel** : toutes les cases doivent être cochées.
 
@@ -63,9 +63,9 @@ Valeur : **1000.82 €** (+0.08 %) · 0 paris terminés · 5 en cours
 
 | Actif | Stratégie | Ouvert | Entrée | Prix actuel | Stop | Objectif | Proba. estimée | Latent |
 |---|---|---|---|---|---|---|---|---|
-| BTC | Tendance ↓ | 02/12 08h | 5.489e+04 | 5.429e+04 | 5.676e+04 | 5.133e+04 | 45 % | +1.99 € |
-| AVAX | Tendance ↓ | 02/12 08h | 5.964 | 5.875 | 6.178 | 5.554 | 45 % | +3.44 € |
-| ETH | Tendance ↓ | 02/12 16h | 1516 | 1517 | 1574 | 1403 | 43 % | -1.58 € |
+| BTC | Tendance ↓ | 02/12 08h | 5.489e+04 | 5.48e+04 | 5.676e+04 | 5.133e+04 | 45 % | -1.63 € |
+| AVAX | Tendance ↓ | 02/12 08h | 5.964 | 5.938 | 6.178 | 5.554 | 45 % | -0.61 € |
+| ETH | Tendance ↓ | 02/12 16h | 1516 | 1535 | 1574 | 1403 | 43 % | -4.54 € |
 
 ## Dernières décisions
 
