@@ -1,1 +1,4 @@
 actif,strategie,ouverture,fermeture,prix_entree,prix_sortie,mise,resultat,resultat_pct,raison
+BTC,tendance_baisse,02/12 08h,03/12 04h,54894.5505,51333.0708,376.05,21.64,5.75,objectif
+AVAX,tendance_baisse,02/12 08h,03/12 04h,5.964,5.5536,376.05,23.12,6.15,objectif
+ETH,tendance_baisse,02/12 16h,03/12 04h,1515.6229,1402.844,247.7,16.72,6.75,objectif
