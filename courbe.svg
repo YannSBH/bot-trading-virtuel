@@ -3,11 +3,11 @@
 <text x="36" y="20" font-size="14" font-weight="bold" fill="#222">Capital virtuel</text>
 <line x1="36" y1="121.0" x2="604" y2="121.0" stroke="#bbb" stroke-dasharray="4 4"/>
 <text x="604" y="117.0" text-anchor="end" fill="#888">1000 €</text>
-<polyline points="36.0,119.9 92.8,119.4 149.6,118.2 206.4,123.1 263.2,115.7 320.0,141.6 376.8,129.8 433.6,183.3 490.4,224.0 547.2,163.8 604.0,210.6" fill="none" stroke="#9aa0a6" stroke-width="2"/>
-<polyline points="36.0,121.0 92.8,121.0 149.6,121.0 206.4,124.9 263.2,129.1 320.0,112.1 376.8,126.8 433.6,57.0 490.4,36.0 547.2,36.0 604.0,37.6" fill="none" stroke="#1a73e8" stroke-width="2.5"/>
+<polyline points="36.0,119.9 87.6,119.4 139.3,118.2 190.9,123.1 242.5,115.7 294.2,141.6 345.8,129.8 397.5,183.3 449.1,224.0 500.7,163.8 552.4,210.6 604.0,184.1" fill="none" stroke="#9aa0a6" stroke-width="2"/>
+<polyline points="36.0,121.0 87.6,121.0 139.3,121.0 190.9,124.9 242.5,129.1 294.2,112.1 345.8,126.8 397.5,57.0 449.1,36.0 500.7,36.0 552.4,37.6 604.0,43.7" fill="none" stroke="#1a73e8" stroke-width="2.5"/>
 <text x="36" y="250" fill="#1a73e8">━ Bot</text>
 <text x="106" y="250" fill="#9aa0a6">━ Acheter et garder</text>
-<text x="604" y="250" text-anchor="end" fill="#888">01/12 20h → 03/12 12h</text>
+<text x="604" y="250" text-anchor="end" fill="#888">01/12 20h → 03/12 16h</text>
 <text x="4" y="40.0" fill="#888">1061</text>
 <text x="4" y="228.0" fill="#888">926</text>
 </svg>
