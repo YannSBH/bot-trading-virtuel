@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260" font-family="sans-serif" font-size="12">
 <rect width="640" height="260" fill="#ffffff"/>
 <text x="36" y="20" font-size="14" font-weight="bold" fill="#222">Capital virtuel</text>
-<line x1="36" y1="132.1" x2="604" y2="132.1" stroke="#bbb" stroke-dasharray="4 4"/>
-<text x="604" y="128.1" text-anchor="end" fill="#888">1000 €</text>
-<polyline points="36.0,131.1 76.6,130.7 117.1,129.5 157.7,134.0 198.3,127.4 238.9,150.4 279.4,139.9 320.0,187.6 360.6,224.0 401.1,170.3 441.7,212.1 482.3,188.4 522.9,198.9 563.4,222.1 604.0,223.1" fill="none" stroke="#9aa0a6" stroke-width="2"/>
-<polyline points="36.0,132.1 76.6,132.1 117.1,132.1 157.7,135.6 198.3,139.3 238.9,124.2 279.4,137.2 320.0,74.9 360.6,56.2 401.1,56.2 441.7,57.6 482.3,63.1 522.9,55.8 563.4,41.2 604.0,36.0" fill="none" stroke="#1a73e8" stroke-width="2.5"/>
+<line x1="36" y1="128.1" x2="604" y2="128.1" stroke="#bbb" stroke-dasharray="4 4"/>
+<text x="604" y="124.1" text-anchor="end" fill="#888">1000 €</text>
+<polyline points="36.0,127.1 73.9,126.8 111.7,125.7 149.6,129.8 187.5,123.7 225.3,145.0 263.2,135.3 301.1,179.2 338.9,212.7 376.8,163.2 414.7,201.7 452.5,179.9 490.4,189.6 528.3,210.9 566.1,211.9 604.0,224.0" fill="none" stroke="#9aa0a6" stroke-width="2"/>
+<polyline points="36.0,128.1 73.9,128.1 111.7,128.1 149.6,131.3 187.5,134.8 225.3,120.8 263.2,132.8 301.1,75.5 338.9,58.2 376.8,58.2 414.7,59.5 452.5,64.5 490.4,57.9 528.3,44.4 566.1,39.6 604.0,36.0" fill="none" stroke="#1a73e8" stroke-width="2.5"/>
 <text x="36" y="250" fill="#1a73e8">━ Bot</text>
 <text x="106" y="250" fill="#9aa0a6">━ Acheter et garder</text>
-<text x="604" y="250" text-anchor="end" fill="#888">01/12 20h → 04/12 04h</text>
-<text x="4" y="40.0" fill="#888">1078</text>
-<text x="4" y="228.0" fill="#888">926</text>
+<text x="604" y="250" text-anchor="end" fill="#888">01/12 20h → 04/12 08h</text>
+<text x="4" y="40.0" fill="#888">1081</text>
+<text x="4" y="228.0" fill="#888">916</text>
 </svg>
