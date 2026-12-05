@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 05/12/2026 à 12h48** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 05/12/2026 à 16h49** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché baisse (-14,8 % en moyenne), -20,7 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 9/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds.
+Sur 24 h, le marché baisse (-11,0 % en moyenne), -18,4 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 9/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 8 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 8 pari(s) ouvert(s) ces dernières 24 h (BTC Rebond, ETH Rebond, SOL Rebond).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **1000.00 €** (+0.00 %) · 0 paris terminés · 0 en cours
+Valeur : **998.40 €** (-0.16 %) · 0 paris terminés · 8 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -32,8 +32,8 @@ Valeur : **1000.00 €** (+0.00 %) · 0 paris terminés · 0 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **1000.00 €** | 960.42 € |
-| Performance | **+0.00 %** | -3.96 % |
+| Valeur | **1000.00 €** | 985.97 € |
+| Performance | **+0.00 %** | -1.40 % |
 
 0 trades terminés · réussite 0 % · gain moyen +0.00 % par trade · chute max 0.0 %
 
@@ -53,7 +53,7 @@ Valeur : **1000.00 €** (+0.00 %) · 0 paris terminés · 0 en cours
 
 - ⬜ au moins 60 jours de test (0 j)
 - ⬜ au moins 20 trades terminés (0)
-- ✅ meilleur que « acheter et garder » (+0.0 % contre -4.0 %)
+- ✅ meilleur que « acheter et garder » (+0.0 % contre -1.4 %)
 - ⬜ en gain, frais compris
 - ✅ chute maximale sous 15 % (0.0 %)
 
@@ -65,7 +65,16 @@ _Aucune position ouverte._
 
 ## Dernières décisions
 
-_Aucun signal depuis le démarrage._
+| Quand | Actif | Stratégie | Signaux passés | Proba. gain | Espérance | Décision |
+|---|---|---|---|---|---|---|
+| 05/12 12h | LTC | Rebond | 52 | 59 % | +0.06 % | gain attendu trop faible — pas de mise |
+| 05/12 12h | DOT | Rebond | 52 | 59 % | +0.06 % | gain attendu trop faible — pas de mise |
+| 05/12 12h | AVAX | Rebond | 52 | 59 % | +0.06 % | gain attendu trop faible — pas de mise |
+| 05/12 12h | LINK | Rebond | 52 | 59 % | +0.06 % | gain attendu trop faible — pas de mise |
+| 05/12 12h | DOGE | Rebond | 52 | 59 % | +0.06 % | gain attendu trop faible — pas de mise |
+| 05/12 12h | SOL | Rebond | 52 | 59 % | +0.06 % | gain attendu trop faible — pas de mise |
+| 05/12 12h | ETH | Rebond | 52 | 59 % | +0.06 % | gain attendu trop faible — pas de mise |
+| 05/12 12h | BTC | Rebond | 52 | 59 % | +0.06 % | gain attendu trop faible — pas de mise |
 
 ## Derniers trades
 
