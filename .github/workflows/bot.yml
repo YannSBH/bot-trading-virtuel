@@ -47,6 +47,14 @@ jobs:
           FIN
           sed -i '/<link rel="icon" href="data:/d' site/index.html
           sed -i 's#<title>#<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><title>#' site/index.html
+      - name: Bot Binance (même bot, prix Binance)
+        continue-on-error: true      # si Binance ne répond pas, le bot Kraken continue normalement
+        run: |
+          python binance/bot_binance.py
+          python binance/dashboard_binance.py
+          cp icone-192.png icone-512.png site/binance/ || true
+          sed -i 's#<title>#<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><title>#' site/binance/index.html
+          sed -i 's#<h1>📈 Bot de trading virtuel</h1>#<h1>📈 Bot de trading virtuel</h1><div class="sous"><a href="binance/" style="color:var(--accent)">🟡 Voir le bot Binance →</a></div>#' site/index.html
       - name: Enregistrer les résultats
         run: |
           git config user.name "bot-trading"
