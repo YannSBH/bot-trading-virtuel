@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 05/12/2026 à 01h00** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 05/12/2026 à 04h50** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché baisse (-13,9 % en moyenne), -18,4 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 9/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 1 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 1 pari(s) ouvert(s) ces dernières 24 h (LTC Rebond). Score : Prudent +10,1 %, Audacieux +0,4 %, acheter et garder -18,4 %. En tête : Prudent.
+Sur 24 h, le marché baisse (-10,5 % en moyenne), -16,4 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 9/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 9 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 8 pari(s) ouvert(s) ces dernières 24 h (LTC Rebond, BTC Rebond, SOL Rebond). Score : Prudent +10,1 %, Audacieux +0,2 %, acheter et garder -16,9 %. En tête : Prudent.
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **1004.42 €** (+0.44 %) · 12 paris terminés · 1 en cours
+Valeur : **1001.99 €** (+0.20 %) · 12 paris terminés · 8 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -32,8 +32,8 @@ Valeur : **1004.42 €** (+0.44 %) · 12 paris terminés · 1 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **1101.27 €** | 815.76 € |
-| Performance | **+10.13 %** | -18.42 % |
+| Valeur | **1101.27 €** | 830.78 € |
+| Performance | **+10.13 %** | -16.92 % |
 
 4 trades terminés · réussite 100 % · gain moyen +7.95 % par trade · chute max 1.1 %
 
@@ -53,7 +53,7 @@ Valeur : **1004.42 €** (+0.44 %) · 12 paris terminés · 1 en cours
 
 - ⬜ au moins 60 jours de test (3 j)
 - ⬜ au moins 20 trades terminés (4)
-- ✅ meilleur que « acheter et garder » (+10.1 % contre -18.4 %)
+- ✅ meilleur que « acheter et garder » (+10.1 % contre -16.9 %)
 - ✅ en gain, frais compris
 - ✅ chute maximale sous 15 % (1.1 %)
 
@@ -67,14 +67,14 @@ _Aucune position ouverte._
 
 | Quand | Actif | Stratégie | Signaux passés | Proba. gain | Espérance | Décision |
 |---|---|---|---|---|---|---|
-| 04/12 20h | LTC | Rebond | 61 | 56 % | -0.34 % | espérance négative — pas de mise |
-| 03/12 12h | DOT | Tendance ↓ | 132 | 48 % | +0.64 % | feu vert — 303 € engagés |
-| 03/12 08h | BTC | Rebond | 60 | 56 % | -0.21 % | espérance négative — pas de mise |
-| 03/12 04h | OR | Cassure | 27 | 7 % | -3.09 % | espérance négative — pas de mise |
-| 03/12 04h | DOGE | Cassure ↓ | 65 | 28 % | -1.20 % | espérance négative — pas de mise |
-| 03/12 04h | ADA | Cassure ↓ | 65 | 28 % | -1.20 % | espérance négative — pas de mise |
-| 03/12 00h | LTC | Cassure ↓ | 65 | 28 % | -1.20 % | espérance négative — pas de mise |
-| 03/12 00h | DOT | Tendance ↓ | 122 | 44 % | +0.18 % | mise trop faible — pas de mise |
+| 05/12 00h | LTC | Rebond | 61 | 56 % | -0.34 % | espérance négative — pas de mise |
+| 05/12 00h | DOT | Rebond | 61 | 56 % | -0.34 % | espérance négative — pas de mise |
+| 05/12 00h | LINK | Rebond | 61 | 56 % | -0.34 % | espérance négative — pas de mise |
+| 05/12 00h | DOGE | Rebond | 61 | 56 % | -0.34 % | espérance négative — pas de mise |
+| 05/12 00h | ADA | Rebond | 61 | 56 % | -0.34 % | espérance négative — pas de mise |
+| 05/12 00h | XRP | Rebond | 61 | 56 % | -0.34 % | espérance négative — pas de mise |
+| 05/12 00h | SOL | Rebond | 61 | 56 % | -0.34 % | espérance négative — pas de mise |
+| 05/12 00h | BTC | Rebond | 61 | 56 % | -0.34 % | espérance négative — pas de mise |
 
 ## Derniers trades
 
