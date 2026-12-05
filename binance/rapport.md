@@ -1,10 +1,10 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 05/12/2026 à 08h59** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 05/12/2026 à 12h48** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché baisse (-12,4 % en moyenne), -17,6 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 9/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds.
+Sur 24 h, le marché baisse (-14,8 % en moyenne), -20,7 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 9/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds.
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
@@ -32,8 +32,8 @@ Valeur : **1000.00 €** (+0.00 %) · 0 paris terminés · 0 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **1000.00 €** | 1000.00 € |
-| Performance | **+0.00 %** | +0.00 % |
+| Valeur | **1000.00 €** | 960.42 € |
+| Performance | **+0.00 %** | -3.96 % |
 
 0 trades terminés · réussite 0 % · gain moyen +0.00 % par trade · chute max 0.0 %
 
@@ -53,7 +53,7 @@ Valeur : **1000.00 €** (+0.00 %) · 0 paris terminés · 0 en cours
 
 - ⬜ au moins 60 jours de test (0 j)
 - ⬜ au moins 20 trades terminés (0)
-- ⬜ meilleur que « acheter et garder » (+0.0 % contre +0.0 %)
+- ✅ meilleur que « acheter et garder » (+0.0 % contre -4.0 %)
 - ⬜ en gain, frais compris
 - ✅ chute maximale sous 15 % (0.0 %)
 
