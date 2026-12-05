@@ -5,18 +5,18 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Performance | **+9.08 %** | -27.56 % |
-| Valeur finale | 1090.80 € | 724.40 € |
+| Performance | **+10.56 %** | -33.68 % |
+| Valeur finale | 1105.58 € | 663.15 € |
 
-41 trades · réussite 49 % · gain moyen +0.45 % par trade · chute max 9.9 %
-Signaux repérés au total (avant filtre de probabilité) : 372
+42 trades · réussite 50 % · gain moyen +0.76 % par trade · chute max 9.9 %
+Signaux repérés au total (avant filtre de probabilité) : 377
 
 | Stratégie | Paris | Réussite | Gains |
 |---|---|---|---|
 | Tendance | 13 | 46 % | +1.44 € |
 | Cassure | 0 | 0 % | +0.00 € |
 | Rebond | 8 | 25 % | -22.10 € |
-| Tendance ↓ | 20 | 60 % | +86.11 € |
+| Tendance ↓ | 21 | 62 % | +126.20 € |
 | Cassure ↓ | 0 | 0 % | +0.00 € |
 
 ![Courbe](courbe_backtest.svg)
@@ -27,6 +27,7 @@ Signaux repérés au total (avant filtre de probabilité) : 372
 
 | Actif | Stratégie | Ouvert | Fermé | Mise | Résultat | Raison |
 |---|---|---|---|---|---|---|
+| DOT | Tendance ↓ | 03/12 12h | 04/12 16h | 305 € | 🟢 +40.09 € (+13.2 %) | objectif |
 | AVAX | Tendance ↓ | 01/12 16h | 03/12 04h | 374 € | 🟢 +25.12 € (+6.7 %) | objectif |
 | ETH | Tendance ↓ | 30/11 00h | 03/12 04h | 243 € | 🟢 +15.61 € (+6.4 %) | objectif |
 | BTC | Tendance ↓ | 30/11 00h | 03/12 04h | 384 € | 🟢 +20.95 € (+5.5 %) | objectif |
@@ -66,4 +67,3 @@ Signaux repérés au total (avant filtre de probabilité) : 372
 | BTC | Tendance | 29/09 12h | 02/10 00h | 299 € | 🟢 +9.91 € (+3.3 %) | objectif |
 | ADA | Tendance | 24/09 08h | 29/09 08h | 132 € | 🔴 -3.25 € (-2.5 %) | durée max |
 | XRP | Tendance | 24/09 08h | 29/09 08h | 266 € | 🔴 -0.41 € (-0.2 %) | durée max |
-| SOL | Tendance | 24/09 08h | 29/09 08h | 301 € | 🟢 +3.51 € (+1.2 %) | durée max |
