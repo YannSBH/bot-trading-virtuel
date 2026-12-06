@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260" font-family="sans-serif" font-size="12">
 <rect width="640" height="260" fill="#ffffff"/>
 <text x="36" y="20" font-size="14" font-weight="bold" fill="#222">Capital virtuel</text>
-<line x1="36" y1="115.1" x2="604" y2="115.1" stroke="#bbb" stroke-dasharray="4 4"/>
-<text x="604" y="111.1" text-anchor="end" fill="#888">1000 €</text>
-<polyline points="36.0,224.0 149.6,153.7 263.2,127.1 376.8,70.8 490.4,64.0 604.0,36.0" fill="none" stroke="#9aa0a6" stroke-width="2"/>
-<polyline points="36.0,115.1 149.6,115.1 263.2,115.1 376.8,115.1 490.4,115.1 604.0,115.1" fill="none" stroke="#1a73e8" stroke-width="2.5"/>
+<line x1="36" y1="148.5" x2="604" y2="148.5" stroke="#bbb" stroke-dasharray="4 4"/>
+<text x="604" y="144.5" text-anchor="end" fill="#888">1000 €</text>
+<polyline points="36.0,224.0 130.7,175.2 225.3,156.8 320.0,117.7 414.7,113.0 509.3,93.6 604.0,36.0" fill="none" stroke="#9aa0a6" stroke-width="2"/>
+<polyline points="36.0,148.5 130.7,148.5 225.3,148.5 320.0,148.5 414.7,148.5 509.3,148.5 604.0,148.5" fill="none" stroke="#1a73e8" stroke-width="2.5"/>
 <text x="36" y="250" fill="#1a73e8">━ Bot</text>
 <text x="106" y="250" fill="#9aa0a6">━ Acheter et garder</text>
-<text x="604" y="250" text-anchor="end" fill="#888">05/12 08h → 06/12 04h</text>
-<text x="4" y="40.0" fill="#888">1029</text>
+<text x="604" y="250" text-anchor="end" fill="#888">05/12 08h → 06/12 08h</text>
+<text x="4" y="40.0" fill="#888">1059</text>
 <text x="4" y="228.0" fill="#888">960</text>
 </svg>

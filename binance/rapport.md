@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 06/12/2026 à 08h56** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 06/12/2026 à 12h47** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché monte (+2,9 % en moyenne), -14,4 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 8/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 10 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 8 pari(s) ouvert(s) ces dernières 24 h (BTC Rebond, ETH Rebond, SOL Rebond). À surveiller : OR (Cassure).
+Sur 24 h, le marché monte (+10,3 % en moyenne), -13,5 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 8/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 10 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 8 pari(s) ouvert(s) ces dernières 24 h (BTC Rebond, ETH Rebond, SOL Rebond). Score : Prudent +0,0 %, Audacieux +6,5 %, acheter et garder +5,9 %. En tête : Audacieux. À surveiller : OR (Cassure).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **1039.60 €** (+3.96 %) · 0 paris terminés · 8 en cours
+Valeur : **1064.61 €** (+6.46 %) · 2 paris terminés · 6 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -32,8 +32,8 @@ Valeur : **1039.60 €** (+3.96 %) · 0 paris terminés · 8 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **1000.00 €** | 1028.77 € |
-| Performance | **+0.00 %** | +2.88 % |
+| Valeur | **1000.00 €** | 1058.93 € |
+| Performance | **+0.00 %** | +5.89 % |
 
 0 trades terminés · réussite 0 % · gain moyen +0.00 % par trade · chute max 0.0 %
 
@@ -53,7 +53,7 @@ Valeur : **1039.60 €** (+3.96 %) · 0 paris terminés · 8 en cours
 
 - ⬜ au moins 60 jours de test (1 j)
 - ⬜ au moins 20 trades terminés (0)
-- ⬜ meilleur que « acheter et garder » (+0.0 % contre +2.9 %)
+- ⬜ meilleur que « acheter et garder » (+0.0 % contre +5.9 %)
 - ⬜ en gain, frais compris
 - ✅ chute maximale sous 15 % (0.0 %)
 
