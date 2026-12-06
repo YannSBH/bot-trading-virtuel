@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 05/12/2026 à 21h04** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 06/12/2026 à 01h02** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché baisse (-2,4 % en moyenne), -17,8 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 9/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 9 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 8 pari(s) ouvert(s) ces dernières 24 h (BTC Rebond, ETH Rebond, SOL Rebond). À surveiller : OR (Cassure).
+Sur 24 h, le marché monte (+1,2 % en moyenne), -15,9 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 8/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 10 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 8 pari(s) ouvert(s) ces dernières 24 h (BTC Rebond, ETH Rebond, SOL Rebond). À surveiller : OR (Cassure).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **1006.58 €** (+0.66 %) · 0 paris terminés · 8 en cours
+Valeur : **1027.77 €** (+2.78 %) · 0 paris terminés · 8 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -26,14 +26,14 @@ Valeur : **1006.58 €** (+0.66 %) · 0 paris terminés · 8 en cours
 | Gains encaissés (paris terminés) | **+0.00 €** |
 | Gains en cours (paris ouverts) | +0.00 € |
 | Niveau de mise actuel | x1.00 → jusqu'à 1.50 % de risque et 30 % du portefeuille par pari |
-| Humeur du marché | 9/100 (Peur extrême) → mises x1.25 |
+| Humeur du marché | 8/100 (Peur extrême) → mises x1.25 |
 
 ## 📈 Comparaison
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **1000.00 €** | 995.64 € |
-| Performance | **+0.00 %** | -0.44 % |
+| Valeur | **1000.00 €** | 1016.13 € |
+| Performance | **+0.00 %** | +1.61 % |
 
 0 trades terminés · réussite 0 % · gain moyen +0.00 % par trade · chute max 0.0 %
 
@@ -51,9 +51,9 @@ Valeur : **1006.58 €** (+0.66 %) · 0 paris terminés · 8 en cours
 
 ## Feu vert pour l'argent réel ?
 
-- ⬜ au moins 60 jours de test (0 j)
+- ⬜ au moins 60 jours de test (1 j)
 - ⬜ au moins 20 trades terminés (0)
-- ✅ meilleur que « acheter et garder » (+0.0 % contre -0.4 %)
+- ⬜ meilleur que « acheter et garder » (+0.0 % contre +1.6 %)
 - ⬜ en gain, frais compris
 - ✅ chute maximale sous 15 % (0.0 %)
 
@@ -67,6 +67,7 @@ _Aucune position ouverte._
 
 | Quand | Actif | Stratégie | Signaux passés | Proba. gain | Espérance | Décision |
 |---|---|---|---|---|---|---|
+| 05/12 20h | LTC | Rebond | 51 | 60 % | +0.06 % | gain attendu trop faible — pas de mise |
 | 05/12 16h | LTC | Rebond | 51 | 60 % | +0.06 % | gain attendu trop faible — pas de mise |
 | 05/12 12h | LTC | Rebond | 52 | 59 % | +0.06 % | gain attendu trop faible — pas de mise |
 | 05/12 12h | DOT | Rebond | 52 | 59 % | +0.06 % | gain attendu trop faible — pas de mise |
@@ -74,7 +75,6 @@ _Aucune position ouverte._
 | 05/12 12h | LINK | Rebond | 52 | 59 % | +0.06 % | gain attendu trop faible — pas de mise |
 | 05/12 12h | DOGE | Rebond | 52 | 59 % | +0.06 % | gain attendu trop faible — pas de mise |
 | 05/12 12h | SOL | Rebond | 52 | 59 % | +0.06 % | gain attendu trop faible — pas de mise |
-| 05/12 12h | ETH | Rebond | 52 | 59 % | +0.06 % | gain attendu trop faible — pas de mise |
 
 ## Derniers trades
 
