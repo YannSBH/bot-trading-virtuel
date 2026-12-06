@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 06/12/2026 à 12h47** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 06/12/2026 à 16h49** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché monte (+10,2 % en moyenne), -13,6 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 8/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 10 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 1 signal(aux) analysé(s) en 24 h, aucun pari. Score : Prudent +10,1 %, Audacieux +3,3 %, acheter et garder -14,1 %. En tête : Prudent. À surveiller : OR (Cassure).
+Sur 24 h, le marché monte (+7,0 % en moyenne), -13,7 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 8/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 3 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 1 pari(s) ouvert(s) ces dernières 24 h (OR Cassure). Score : Prudent +10,1 %, Audacieux +3,1 %, acheter et garder -14,1 %. En tête : Prudent. À surveiller : OR (Cassure).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **1033.05 €** (+3.31 %) · 14 paris terminés · 6 en cours
+Valeur : **1031.25 €** (+3.12 %) · 15 paris terminés · 6 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -32,7 +32,7 @@ Valeur : **1033.05 €** (+3.31 %) · 14 paris terminés · 6 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **1101.27 €** | 858.88 € |
+| Valeur | **1101.27 €** | 858.86 € |
 | Performance | **+10.13 %** | -14.11 % |
 
 4 trades terminés · réussite 100 % · gain moyen +7.95 % par trade · chute max 1.1 %
@@ -67,6 +67,7 @@ _Aucune position ouverte._
 
 | Quand | Actif | Stratégie | Signaux passés | Proba. gain | Espérance | Décision |
 |---|---|---|---|---|---|---|
+| 06/12 12h | OR | Cassure | 28 | 7 % | -3.07 % | espérance négative — pas de mise |
 | 05/12 20h | LTC | Rebond | 61 | 56 % | -0.34 % | espérance négative — pas de mise |
 | 05/12 16h | LTC | Rebond | 61 | 56 % | -0.34 % | espérance négative — pas de mise |
 | 05/12 12h | LTC | Rebond | 61 | 56 % | -0.34 % | espérance négative — pas de mise |
@@ -74,7 +75,6 @@ _Aucune position ouverte._
 | 05/12 12h | LINK | Rebond | 61 | 56 % | -0.34 % | espérance négative — pas de mise |
 | 05/12 12h | DOGE | Rebond | 61 | 56 % | -0.34 % | espérance négative — pas de mise |
 | 05/12 12h | XRP | Rebond | 61 | 56 % | -0.34 % | espérance négative — pas de mise |
-| 05/12 12h | SOL | Rebond | 61 | 56 % | -0.34 % | espérance négative — pas de mise |
 
 ## Derniers trades
 

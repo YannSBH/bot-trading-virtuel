@@ -5,11 +5,11 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Performance | **+14.10 %** | -16.04 % |
-| Valeur finale | 1140.96 € | 839.61 € |
+| Performance | **+14.10 %** | -16.01 % |
+| Valeur finale | 1140.96 € | 839.89 € |
 
 59 trades · réussite 51 % · gain moyen +0.84 % par trade · chute max 12.8 %
-Signaux repérés au total (avant filtre de probabilité) : 559
+Signaux repérés au total (avant filtre de probabilité) : 560
 
 | Stratégie | Paris | Réussite | Gains |
 |---|---|---|---|
