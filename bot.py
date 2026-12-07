@@ -31,6 +31,7 @@ PAIRES = {
 }
 STRATEGIES = {"tendance": "Tendance", "cassure": "Cassure", "rebond": "Rebond",
               "tendance_baisse": "Tendance ↓", "cassure_baisse": "Cassure ↓"}
+TYPE_ACTIFS = "cryptos + or"    # texte affiché dans le rapport et le tableau de bord
 BAISSE = {"tendance_baisse", "cassure_baisse"}   # paris à la baisse (vente à découvert)
 MAX_POSITIONS = 4              # 4 paris ouverts maximum en même temps
 ETAT_VERSION = 3               # change de version = nouveau départ à 1 000 €
@@ -729,7 +730,7 @@ def ecrire_rapport(etat, donnees, etat_aud=None):
     with open(F_RAPPORT, "w", encoding="utf-8") as f:
         f.write(f"""# 🤖 Bot de trading virtuel
 
-**Mis à jour le {maj}** (heure de Saint-Barth) · {len(donnees)} actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le {maj}** (heure de Saint-Barth) · {len(donnees)} actifs ({TYPE_ACTIFS}) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 

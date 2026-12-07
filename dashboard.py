@@ -202,7 +202,7 @@ details summary{{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6p
 </style></head><body>
 
 <h1>📈 Bot de trading virtuel</h1>
-<div class="sous">{len(donnees)} actifs (cryptos + or) · mis à jour le {maj} · <b>aucun argent réel</b></div>
+<div class="sous">{len(donnees)} actifs ({bot.TYPE_ACTIFS}) · mis à jour le {maj} · <b>aucun argent réel</b></div>
 
 <h2>🧠 Analyse du bot</h2>
 <div class="carte analyse">{html.escape(analyse)}</div>

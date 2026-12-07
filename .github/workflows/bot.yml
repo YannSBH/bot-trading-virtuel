@@ -55,6 +55,14 @@ jobs:
           cp icone-192.png icone-512.png site/binance/ || true
           sed -i 's#<title>#<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><title>#' site/binance/index.html
           sed -i 's#<h1>📈 Bot de trading virtuel</h1>#<h1>📈 Bot de trading virtuel</h1><div class="sous"><a href="binance/" style="color:var(--accent)">🟡 Voir le bot Binance →</a></div>#' site/index.html
+      - name: Bot Actions (même bot, actions et indices US via Kraken xStocks)
+        continue-on-error: true      # si les prix actions ne répondent pas, le bot crypto continue normalement
+        run: |
+          python actions/bot_actions.py
+          python actions/dashboard_actions.py
+          cp icone-192.png icone-512.png site/actions/ || true
+          sed -i 's#<title>#<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><title>#' site/actions/index.html
+          sed -i 's#<h1>📈 Bot de trading virtuel</h1>#&<div class="sous"><a href="actions/" style="color:var(--accent)">📊 Voir le bot Actions →</a></div>#' site/index.html
       - name: Enregistrer les résultats
         run: |
           git config user.name "bot-trading"
