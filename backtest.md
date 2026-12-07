@@ -5,8 +5,8 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder | Mixte (50 % gardé) |
 |---|---|---|---|
-| Performance | **+13.11 %** | -30.85 % | -8.87 % |
-| Valeur finale | 1131.11 € | 691.54 € | 911.32 € |
+| Performance | **+13.21 %** | -31.45 % | -9.12 % |
+| Valeur finale | 1132.10 € | 685.52 € | 908.81 € |
 
 29 trades · réussite 55 % · gain moyen +1.88 % par trade · chute max 9.5 %
 Signaux repérés au total (avant filtre de probabilité) : 316
