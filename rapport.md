@@ -1,10 +1,10 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 06/12/2026 à 21h35** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 06/12/2026 à 21h50** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché monte (+5,6 % en moyenne), -13,3 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 8/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 2 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 1 pari(s) ouvert(s) ces dernières 24 h (OR Cassure). Score : Prudent +10,1 %, Audacieux +3,1 %, acheter et garder -14,5 %. En tête : Prudent. À surveiller : ADA (Tendance ↓).
+Sur 24 h, le marché monte (+5,6 % en moyenne), -13,3 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 8/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 2 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 1 pari(s) ouvert(s) ces dernières 24 h (OR Cassure). Score : Prudent +10,1 %, Audacieux +3,1 %, acheter et garder -14,5 %, Mixte -2,2 %. En tête : Prudent. À surveiller : ADA (Tendance ↓).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
@@ -51,11 +51,11 @@ Valeur : **1030.79 €** (+3.08 %) · 15 paris terminés · 6 en cours
 
 ## Feu vert pour l'argent réel ?
 
-- ⬜ au moins 60 jours de test (5 j)
-- ⬜ au moins 20 trades terminés (4)
-- ✅ meilleur que « acheter et garder » (+10.1 % contre -14.5 %)
-- ✅ en gain, frais compris
-- ✅ chute maximale sous 15 % (1.1 %)
+- ⬜ 90 jours de test en direct (5 j)
+- ⬜ 30 paris terminés (4)
+- ✅ Bat « acheter et garder » (+10.1 % / -14.5 %)
+- ✅ En gain, frais compris (+10.1 %)
+- ✅ Chute max sous 15 % (1.1 %)
 
 **Pas encore d'argent réel** : toutes les cases doivent être cochées.
 

@@ -33,14 +33,14 @@ small{color:var(--doux);font-size:12.5px}.sous{color:var(--doux);font-size:13px}
 .humeur{height:8px;border-radius:4px;margin-top:12px;position:relative;background:linear-gradient(90deg,#f85149,#d29922 35%,#8b949e 50%,#56d364 65%,#3fb950)}
 .humeur div{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--texte)}
 .analyse{font-size:15px;line-height:1.55}
-.vs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.vs .carte{margin:0;padding:12px 10px;text-align:center}.vs .chiffre{font-size:17px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vs .carte{margin:0;padding:12px 10px;text-align:center}.vs .chiffre{font-size:17px}
 .proche{width:70px;height:4px;background:var(--bord);border-radius:2px;margin:4px 0 0 auto;overflow:hidden}.proche div{height:100%;background:var(--accent)}
 .tag{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--bord);color:var(--doux);vertical-align:1px}
 details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6px}
 </style></head><body>
 
 <h1>📊 Bot de trading virtuel · Actions</h1><div class="sous"><a href="../" style="color:var(--accent)">← Voir le bot crypto</a></div>
-<div class="sous">9 actifs (actions + indices US) · mis à jour le 06/12/2026 à 21h36 · <b>aucun argent réel</b></div>
+<div class="sous">9 actifs (actions + indices US) · mis à jour le 06/12/2026 à 21h51 · <b>aucun argent réel</b></div>
 
 <h2>🧠 Analyse du bot</h2>
 <div class="carte analyse">Sur 24 h, le marché monte (+1,1 % en moyenne), -0,9 % sur 7 jours. Pas de direction claire (3 en hausse, 2 en baisse, 4 indécis) : les signaux sont rares, c&#x27;est normal. À surveiller : NASDAQ (Tendance).</div>
@@ -50,8 +50,9 @@ details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6px
 <div class="carte"><div class="etiq">🛡️ Prudent</div><div class="chiffre ">+0,00 %</div><small>0 paris</small></div>
 <div class="carte"><div class="etiq">🔥 Audacieux</div><div class="chiffre ">+0,00 %</div><small>0 paris</small></div>
 <div class="carte"><div class="etiq">Acheter et garder</div><div class="chiffre ">+0,00 %</div><small>référence</small></div>
+<div class="carte"><div class="etiq">🧺 Mixte</div><div class="chiffre ">+0,00 %</div><small>50 % gardé + bot</small></div>
 </div>
-<small>Prudent ne parie que si les probabilités sont favorables. Audacieux parie sur tous les signaux (mise fixe de 10 %). Les chiffres trancheront.</small>
+<small>Mixte : 50 % acheté et gardé (pour ne pas rater les remontées) et le reste confié au bot Prudent (qui gagne surtout dans les baisses). Prudent ne parie que si les probabilités sont favorables. Audacieux parie sur tous les signaux (mise fixe de 10 %). Les chiffres trancheront.</small>
 
 <h2>📡 Radar</h2>
 <div class="carte liste"><div class="ligne"><div><b>NASDAQ</b> <small class="pos">+0,76 % 24 h</small><br><small>Tendance : attend un petit repli puis une reprise</small></div>
@@ -153,7 +154,7 @@ details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6px
 <div class="carte liste"><p class="vide">Aucun pari terminé pour l'instant.</p></div>
 
 <h2>🚦 Feu vert pour l'argent réel ? (Prudent)</h2>
-<div class="carte"><div class="ligne"><div>⬜ 60 jours de test</div><div class="droite"><small>0 j</small></div></div><div class="ligne"><div>⬜ 20 paris terminés</div><div class="droite"><small>0</small></div></div><div class="ligne"><div>⬜ Bat « acheter et garder »</div><div class="droite"><small>+0,00 % / +0,00 %</small></div></div><div class="ligne"><div>⬜ En gain, frais compris</div><div class="droite"><small>+0,00 %</small></div></div><div class="ligne"><div>✅ Chute max sous 15 %</div><div class="droite"><small>0,00 %</small></div></div>
+<div class="carte"><div class="ligne"><div>⬜ 90 jours de test en direct</div><div class="droite"><small>0 j</small></div></div><div class="ligne"><div>⬜ 30 paris terminés</div><div class="droite"><small>0</small></div></div><div class="ligne"><div>⬜ Bat « acheter et garder »</div><div class="droite"><small>+0.0 % / +0.0 %</small></div></div><div class="ligne"><div>⬜ En gain, frais compris</div><div class="droite"><small>+0.0 %</small></div></div><div class="ligne"><div>✅ Chute max sous 15 %</div><div class="droite"><small>0.0 %</small></div></div><div class="ligne"><div>⬜ Direct cohérent avec le test historique</div><div class="droite"><small>+0.00 % / -0.64 % par pari</small></div></div>
 <div class="verdict ">Pas encore d’argent réel : toutes les cases doivent être cochées.</div></div>
 
 <h2>🔁 Test historique (85 derniers jours)</h2>
@@ -161,6 +162,7 @@ details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6px
 <div class="grille" style="margin-bottom:10px">
 <div><div class="etiq">Bot</div><div class="chiffre neg">-7,53 %</div></div>
 <div><div class="etiq">Acheter et garder</div><div class="chiffre neg">-0,24 %</div></div>
+<div><div class="etiq">🧺 Mixte</div><div class="chiffre neg">-3,88 %</div></div>
 </div>
 <svg viewBox="0 0 600 240" preserveAspectRatio="none" class="graph" role="img" aria-label="Évolution du portefeuille">
 <defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1">

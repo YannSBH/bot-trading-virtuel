@@ -3,10 +3,10 @@
 Rejoue la même stratégie sur les 85 derniers jours de prix, comme si le bot avait tourné.
 Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
-| | Bot | Acheter et garder |
-|---|---|---|
-| Performance | **-7.53 %** | -0.24 % |
-| Valeur finale | 924.70 € | 997.61 € |
+| | Bot | Acheter et garder | Mixte (50 % gardé) |
+|---|---|---|---|
+| Performance | **-7.53 %** | -0.24 % | -3.88 % |
+| Valeur finale | 924.70 € | 997.61 € | 961.15 € |
 
 40 trades · réussite 42 % · gain moyen -0.64 % par trade · chute max 10.3 %
 Signaux repérés au total (avant filtre de probabilité) : 312

@@ -1,6 +1,6 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 06/12/2026 à 21h36** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 06/12/2026 à 21h51** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
@@ -51,11 +51,11 @@ Valeur : **1000.00 €** (+0.00 %) · 0 paris terminés · 0 en cours
 
 ## Feu vert pour l'argent réel ?
 
-- ⬜ au moins 60 jours de test (0 j)
-- ⬜ au moins 20 trades terminés (0)
-- ⬜ meilleur que « acheter et garder » (+0.0 % contre +0.0 %)
-- ⬜ en gain, frais compris
-- ✅ chute maximale sous 15 % (0.0 %)
+- ⬜ 90 jours de test en direct (0 j)
+- ⬜ 30 paris terminés (0)
+- ⬜ Bat « acheter et garder » (+0.0 % / +0.0 %)
+- ⬜ En gain, frais compris (+0.0 %)
+- ✅ Chute max sous 15 % (0.0 %)
 
 **Pas encore d'argent réel** : toutes les cases doivent être cochées.
 
