@@ -33,6 +33,7 @@ STRATEGIES = {"tendance": "Tendance", "cassure": "Cassure", "rebond": "Rebond",
               "tendance_baisse": "Tendance ↓", "cassure_baisse": "Cassure ↓"}
 TYPE_ACTIFS = "cryptos + or"    # texte affiché dans le rapport et le tableau de bord
 BAISSE = {"tendance_baisse", "cassure_baisse"}   # paris à la baisse (vente à découvert)
+STRATEGIES_ACTIVES = set(STRATEGIES)   # stratégies autorisées (toutes par défaut)
 MAX_POSITIONS = 4              # 4 paris ouverts maximum en même temps
 ETAT_VERSION = 3               # change de version = nouveau départ à 1 000 €
 INTERVALLE_MIN = 240           # bougies de 4 h = rythme moyen
@@ -245,19 +246,15 @@ def signal_cassure_baisse(d, i):
 
 
 def signal(d, i):
-    """Renvoie le nom de la stratégie qui donne un signal, sinon None."""
+    """Renvoie le nom de la stratégie qui donne un signal, sinon None
+    (seulement parmi les stratégies autorisées dans STRATEGIES_ACTIVES)."""
     if i < CHAUFFE:
         return None
-    if signal_tendance(d, i):
-        return "tendance"
-    if signal_cassure(d, i):
-        return "cassure"
-    if signal_rebond(d, i):
-        return "rebond"
-    if signal_tendance_baisse(d, i):
-        return "tendance_baisse"
-    if signal_cassure_baisse(d, i):
-        return "cassure_baisse"
+    for nom, test in (("tendance", signal_tendance), ("cassure", signal_cassure),
+                      ("rebond", signal_rebond), ("tendance_baisse", signal_tendance_baisse),
+                      ("cassure_baisse", signal_cassure_baisse)):
+        if nom in STRATEGIES_ACTIVES and test(d, i):
+            return nom
     return None
 
 
@@ -683,14 +680,31 @@ def tableau_trades(trades, n=15):
     return "\n".join(lignes) + "\n"
 
 
-def verdict(s):
-    conditions = [
-        (s["jours"] >= 60, f"au moins 60 jours de test ({s['jours']:.0f} j)"),
-        (s["nb"] >= 20, f"au moins 20 trades terminés ({s['nb']})"),
-        (s["perf"] > s["perf_bh"], f"meilleur que « acheter et garder » ({s['perf']:+.1f} % contre {s['perf_bh']:+.1f} %)"),
-        (s["perf"] > 0, "en gain, frais compris"),
-        (s["dd"] < 15, f"chute maximale sous 15 % ({s['dd']:.1f} %)"),
+# Critères pour passer en argent réel (les mêmes dans le rapport et sur le tableau de bord)
+REEL_JOURS = 90                # au moins 3 mois de test en direct
+REEL_TRADES = 30               # au moins 30 paris terminés
+REEL_CHUTE_MAX = 15            # jamais plus de 15 % de perte depuis le plus haut
+
+
+def conditions_reel(s, sb=None):
+    """Liste de (ok, critère, valeur). sb = stats du test historique, pour vérifier
+    que le direct ressemble au test (sinon le bot est peut-être « sur-ajusté » au passé)."""
+    c = [
+        (s["jours"] >= REEL_JOURS, f"{REEL_JOURS} jours de test en direct", f"{s['jours']:.0f} j"),
+        (s["nb"] >= REEL_TRADES, f"{REEL_TRADES} paris terminés", str(s["nb"])),
+        (s["perf"] > s["perf_bh"], "Bat « acheter et garder »", f"{s['perf']:+.1f} % / {s['perf_bh']:+.1f} %"),
+        (s["perf"] > 0, "En gain, frais compris", f"{s['perf']:+.1f} %"),
+        (s["dd"] < REEL_CHUTE_MAX, f"Chute max sous {REEL_CHUTE_MAX} %", f"{s['dd']:.1f} %"),
     ]
+    if sb is not None:
+        ok = sb["gain_moy"] > 0 and s["nb"] > 0 and s["gain_moy"] >= sb["gain_moy"] / 2
+        c.append((ok, "Direct cohérent avec le test historique",
+                  f"{s['gain_moy']:+.2f} % / {sb['gain_moy']:+.2f} % par pari"))
+    return c
+
+
+def verdict(s):
+    conditions = [(ok, f"{txt} ({val})") for ok, txt, val in conditions_reel(s)]
     lignes = [f"- {'✅' if ok else '⬜'} {txt}" for ok, txt in conditions]
     tout = all(ok for ok, _ in conditions)
     conclusion = ("**Toutes les conditions sont remplies : on peut discuter d'un petit essai en réel.**"

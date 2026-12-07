@@ -1,0 +1,34 @@
+name: Calibrage des réglages
+
+on:
+  workflow_dispatch:          # bouton "Run workflow" : choisir crypto ou actions
+    inputs:
+      marche:
+        description: "Marché à calibrer"
+        type: choice
+        options: [actions, crypto]
+        default: actions
+
+permissions:
+  contents: write
+
+concurrency: bot-trading      # attend la fin du bot pour ne pas se marcher dessus
+
+jobs:
+  calibrer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tester toutes les combinaisons de réglages
+        run: python outils/calibrer.py ${{ inputs.marche }}
+      - name: Enregistrer le résultat
+        run: |
+          git config user.name "bot-trading"
+          git config user.email "bot-trading@users.noreply.github.com"
+          git add outils/
+          git diff --cached --quiet || git commit -m "Calibrage ${{ inputs.marche }} $(date -u +'%d/%m %Hh')"
+          git pull --rebase -q && git push

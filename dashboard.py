@@ -140,24 +140,18 @@ def generer():
 
     positions = bloc_positions(etat, donnees)
     decisions = bloc_decisions(etat)
-    # Feu vert
-    conditions = [
-        (s["jours"] >= 60, "60 jours de test", f"{s['jours']:.0f} j"),
-        (s["nb"] >= 20, "20 paris terminés", str(s["nb"])),
-        (s["perf"] > s["perf_bh"], "Bat « acheter et garder »", f"{pct(s['perf'])} / {pct(s['perf_bh'])}"),
-        (s["perf"] > 0, "En gain, frais compris", pct(s["perf"])),
-        (s["dd"] < 15, "Chute max sous 15 %", pct(s["dd"], False)),
-    ]
-    ok_total = all(c[0] for c in conditions)
-    feu = "".join(f'<div class="ligne"><div>{"✅" if ok else "⬜"} {txt}</div><div class="droite"><small>{val}</small></div></div>'
-                  for ok, txt, val in conditions)
-
     # Backtest
     t_debut = max(d["b"][bot.CHAUFFE]["t"] for d in donnees.values())
     bt = bot.avancer(bot.etat_neuf(t_debut, donnees), donnees, issues)
     sb = bot.stats(bt)
     bt_aud = bot.avancer(bot.etat_neuf(t_debut, donnees), donnees, issues, audacieux=True)
     sba = bot.stats(bt_aud)
+
+    # Feu vert pour l'argent réel
+    conditions = bot.conditions_reel(s, sb)
+    ok_total = all(c[0] for c in conditions)
+    feu = "".join(f'<div class="ligne"><div>{"✅" if ok else "⬜"} {txt}</div><div class="droite"><small>{val}</small></div></div>'
+                  for ok, txt, val in conditions)
 
     maj = datetime.now(bot.FUSEAU).strftime("%d/%m/%Y à %Hh%M")
     page = f"""<!doctype html>
