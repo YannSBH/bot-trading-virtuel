@@ -63,6 +63,11 @@ jobs:
           cp icone-192.png icone-512.png site/actions/ || true
           sed -i 's#<title>#<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><title>#' site/actions/index.html
           sed -i 's#<h1>📈 Bot de trading virtuel</h1>#&<div class="sous"><a href="actions/" style="color:var(--accent)">📊 Voir le bot Actions →</a></div>#' site/index.html
+      - name: Traqueur des meilleurs traders Hyperliquid (virtuel)
+        continue-on-error: true      # si Hyperliquid ne répond pas, le reste continue
+        run: |
+          python traqueur/traqueur.py
+          sed -i 's#<h1>📈 Bot de trading virtuel</h1>#&<div class="sous"><a href="traqueur/" style="color:var(--accent)">🕵️ Voir le Traqueur des meilleurs traders →</a></div>#' site/index.html
       - name: Enregistrer les résultats
         run: |
           git config user.name "bot-trading"
