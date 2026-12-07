@@ -1,10 +1,10 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 07/12/2026 à 01h20** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 07/12/2026 à 05h31** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché monte (+0,5 % en moyenne), -1,6 % sur 7 jours. Pas de direction claire (3 en hausse, 2 en baisse, 4 indécis) : les signaux sont rares, c'est normal. À surveiller : TESLA (Tendance).
+Sur 24 h, le marché stagne (+0,4 % en moyenne), -2,1 % sur 7 jours. Pas de direction claire (4 en hausse, 2 en baisse, 3 indécis) : les signaux sont rares, c'est normal. À surveiller : META (Tendance).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
@@ -32,8 +32,8 @@ Valeur : **1000.00 €** (+0.00 %) · 0 paris terminés · 0 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **1000.00 €** | 996.52 € |
-| Performance | **+0.00 %** | -0.35 % |
+| Valeur | **1000.00 €** | 995.35 € |
+| Performance | **+0.00 %** | -0.46 % |
 
 0 trades terminés · réussite 0 % · gain moyen +0.00 % par trade · chute max 0.0 %
 
@@ -53,7 +53,7 @@ Valeur : **1000.00 €** (+0.00 %) · 0 paris terminés · 0 en cours
 
 - ⬜ 90 jours de test en direct (0 j)
 - ⬜ 30 paris terminés (0)
-- ✅ Bat « acheter et garder » (+0.0 % / -0.3 %)
+- ✅ Bat « acheter et garder » (+0.0 % / -0.5 %)
 - ⬜ En gain, frais compris (+0.0 %)
 - ✅ Chute max sous 15 % (0.0 %)
 

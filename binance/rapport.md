@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 07/12/2026 à 01h19** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 07/12/2026 à 05h31** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché monte (+4,2 % en moyenne), -13,4 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 6/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Score : Prudent +0,0 %, Audacieux +6,8 %, acheter et garder +5,9 %, Mixte +3,0 %. En tête : Audacieux. À surveiller : ETH (Tendance ↓).
+Sur 24 h, le marché monte (+4,8 % en moyenne), -12,4 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 6/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Score : Prudent +0,0 %, Audacieux +7,0 %, acheter et garder +6,8 %, Mixte +3,4 %. En tête : Audacieux. À surveiller : AVAX (Tendance ↓).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **1067.88 €** (+6.79 %) · 4 paris terminés · 4 en cours
+Valeur : **1069.58 €** (+6.96 %) · 5 paris terminés · 3 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -32,8 +32,8 @@ Valeur : **1067.88 €** (+6.79 %) · 4 paris terminés · 4 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **1000.00 €** | 1059.13 € |
-| Performance | **+0.00 %** | +5.91 % |
+| Valeur | **1000.00 €** | 1067.71 € |
+| Performance | **+0.00 %** | +6.77 % |
 
 0 trades terminés · réussite 0 % · gain moyen +0.00 % par trade · chute max 0.0 %
 
@@ -53,7 +53,7 @@ Valeur : **1067.88 €** (+6.79 %) · 4 paris terminés · 4 en cours
 
 - ⬜ 90 jours de test en direct (2 j)
 - ⬜ 30 paris terminés (0)
-- ⬜ Bat « acheter et garder » (+0.0 % / +5.9 %)
+- ⬜ Bat « acheter et garder » (+0.0 % / +6.8 %)
 - ⬜ En gain, frais compris (+0.0 %)
 - ✅ Chute max sous 15 % (0.0 %)
 
