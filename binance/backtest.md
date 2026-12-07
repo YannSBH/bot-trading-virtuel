@@ -5,18 +5,18 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder | Mixte (50 % gardé) |
 |---|---|---|---|
-| Performance | **+17.77 %** | -16.72 % | +0.53 % |
-| Valeur finale | 1177.69 € | 832.82 € | 1005.25 € |
+| Performance | **+18.21 %** | -17.37 % | +0.42 % |
+| Valeur finale | 1182.07 € | 826.31 € | 1004.19 € |
 
 37 trades · réussite 46 % · gain moyen +1.08 % par trade · chute max 12.7 %
-Signaux repérés au total (avant filtre de probabilité) : 499
+Signaux repérés au total (avant filtre de probabilité) : 501
 
 | Stratégie | Paris | Réussite | Gains |
 |---|---|---|---|
 | Tendance | 0 | 0 % | +0.00 € |
 | Cassure | 21 | 29 % | -59.43 € |
 | Rebond | 0 | 0 % | +0.00 € |
-| Tendance ↓ | 16 | 69 % | +236.69 € |
+| Tendance ↓ | 16 | 69 % | +236.68 € |
 | Cassure ↓ | 0 | 0 % | +0.00 € |
 
 ![Courbe](courbe_backtest.svg)
@@ -38,7 +38,7 @@ Signaux repérés au total (avant filtre de probabilité) : 499
 | XRP | Tendance ↓ | 17/11 20h | 20/11 20h | 367 € | 🟢 +34.58 € (+9.4 %) | objectif |
 | LINK | Tendance ↓ | 19/11 08h | 20/11 12h | 377 € | 🟢 +27.09 € (+7.2 %) | objectif |
 | OR | Tendance ↓ | 15/11 20h | 18/11 12h | 370 € | 🟢 +9.33 € (+2.5 %) | objectif |
-| AVAX | Tendance ↓ | 13/11 16h | 14/11 16h | 346 € | 🟢 +31.95 € (+9.2 %) | objectif |
+| AVAX | Tendance ↓ | 13/11 16h | 14/11 16h | 346 € | 🟢 +31.94 € (+9.2 %) | objectif |
 | LINK | Tendance ↓ | 01/11 12h | 08/11 16h | 268 € | 🟢 +21.32 € (+8.0 %) | objectif |
 | LTC | Tendance ↓ | 01/11 04h | 05/11 08h | 266 € | 🟢 +15.70 € (+5.9 %) | objectif |
 | BTC | Tendance ↓ | 02/11 00h | 04/11 08h | 139 € | 🔴 -4.55 € (-3.3 %) | stop-loss |
