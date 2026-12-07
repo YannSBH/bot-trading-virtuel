@@ -33,7 +33,8 @@ STRATEGIES = {"tendance": "Tendance", "cassure": "Cassure", "rebond": "Rebond",
               "tendance_baisse": "Tendance ↓", "cassure_baisse": "Cassure ↓"}
 TYPE_ACTIFS = "cryptos + or"    # texte affiché dans le rapport et le tableau de bord
 BAISSE = {"tendance_baisse", "cassure_baisse"}   # paris à la baisse (vente à découvert)
-STRATEGIES_ACTIVES = set(STRATEGIES)   # stratégies autorisées (toutes par défaut)
+STRATEGIES_ACTIVES = set(STRATEGIES) - {"rebond"}   # « rebond » retiré : perdant au calibrage du 06/12/2026
+PART_GARDEE = 0.5              # portefeuille « Mixte » : 50 % acheté et gardé + 50 % confié au bot
 MAX_POSITIONS = 4              # 4 paris ouverts maximum en même temps
 ETAT_VERSION = 3               # change de version = nouveau départ à 1 000 €
 INTERVALLE_MIN = 240           # bougies de 4 h = rythme moyen
@@ -46,7 +47,7 @@ POSITION_BASE = 0.30           # taille max d'une position au départ : 30 % du 
 MULT_MIN, MULT_MAX = 0.5, 2.0  # la mise grandit avec le portefeuille, jusqu'à x2 (et se réduit après des pertes)
 STOP_ATR = 2.0                 # stop-loss à 2 x la volatilité moyenne (ATR)
 OBJECTIF_ATR = 4.0             # objectif de gain à 4 x l'ATR (gain visé = 2 x risque)
-DUREE_MAX = 30                 # sortie forcée après 30 bougies (5 jours)
+DUREE_MAX = 60                 # sortie forcée après 60 bougies (10 jours) — calibrage du 06/12/2026
 DUREE_REBOND = 12              # un rebond doit arriver en 12 bougies (2 jours) maximum
 MIN_HISTORIQUE = 8             # nb minimum de signaux passés pour oser estimer une probabilité
 ESPERANCE_MIN = 0.001          # on n'engage que si le gain moyen attendu > +0,1 % par trade
@@ -535,7 +536,7 @@ def radar(donnees):
             proche = max(0, 100 - 6 * abs(r - 50))
             piste = ("Tendance ↓ : attend un petit rebond puis une rechute" if r <= 50
                      else "Tendance ↓ : en rebond, signal si le RSI repasse sous 50")
-        elif r < 32:
+        elif r < 32 and "rebond" in STRATEGIES_ACTIVES:
             proche = max(0, 100 - 8 * (r - 25)) if r >= 25 else 90
             piste = "Rebond : forte chute, signal au premier signe de reprise"
         elif d["calme"][i]:
@@ -587,7 +588,7 @@ def analyse_auto(donnees, etat, etat_aud):
     if sa and (s["nb"] + sa["nb"]) > 0:
         meilleur = "Audacieux" if sa["perf"] > s["perf"] else "Prudent" if s["perf"] > sa["perf"] else "personne"
         phrases.append(f"Score : Prudent {s['perf']:+.1f} %, Audacieux {sa['perf']:+.1f} %, "
-                       f"acheter et garder {s['perf_bh']:+.1f} %. En tête : {meilleur}.")
+                       f"acheter et garder {s['perf_bh']:+.1f} %, Mixte {s['perf_mixte']:+.1f} %. En tête : {meilleur}.")
     top = rad[0]
     if top["proche"] >= 40:
         phrases.append(f"À surveiller : {top['actif']} ({top['piste'].split(' :')[0]}).")
@@ -638,6 +639,8 @@ def stats(etat):
         "nb": len(tr), "reussite": 100 * len(gagnants) / len(tr) if tr else 0,
         "gain_moy": sum(x["resultat_pct"] for x in tr) / len(tr) if tr else 0,
         "dd": 100 * dd, "jours": jours,
+        # Mixte : une part achetée et gardée (profite des hausses), le reste confié au bot
+        "perf_mixte": 100 * ((PART_GARDEE * bh + (1 - PART_GARDEE) * fin) / CAPITAL_INITIAL - 1),
     }
 
 
@@ -828,10 +831,10 @@ def ecrire_backtest(donnees, issues):
 Rejoue la même stratégie sur les {s['jours']:.0f} derniers jours de prix, comme si le bot avait tourné.
 Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
-| | Bot | Acheter et garder |
-|---|---|---|
-| Performance | **{s['perf']:+.2f} %** | {s['perf_bh']:+.2f} % |
-| Valeur finale | {s['valeur']:.2f} € | {s['bh']:.2f} € |
+| | Bot | Acheter et garder | Mixte ({100 * PART_GARDEE:.0f} % gardé) |
+|---|---|---|---|
+| Performance | **{s['perf']:+.2f} %** | {s['perf_bh']:+.2f} % | {s['perf_mixte']:+.2f} % |
+| Valeur finale | {s['valeur']:.2f} € | {s['bh']:.2f} € | {CAPITAL_INITIAL * (1 + s['perf_mixte'] / 100):.2f} € |
 
 {s['nb']} trades · réussite {s['reussite']:.0f} % · gain moyen {s['gain_moy']:+.2f} % par trade · chute max {s['dd']:.1f} %
 Signaux repérés au total (avant filtre de probabilité) : {len(issues)}

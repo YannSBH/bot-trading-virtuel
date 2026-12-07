@@ -189,7 +189,7 @@ small{{color:var(--doux);font-size:12.5px}}.sous{{color:var(--doux);font-size:13
 .humeur{{height:8px;border-radius:4px;margin-top:12px;position:relative;background:linear-gradient(90deg,#f85149,#d29922 35%,#8b949e 50%,#56d364 65%,#3fb950)}}
 .humeur div{{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--texte)}}
 .analyse{{font-size:15px;line-height:1.55}}
-.vs{{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}}.vs .carte{{margin:0;padding:12px 10px;text-align:center}}.vs .chiffre{{font-size:17px}}
+.vs{{display:grid;grid-template-columns:1fr 1fr;gap:8px}}.vs .carte{{margin:0;padding:12px 10px;text-align:center}}.vs .chiffre{{font-size:17px}}
 .proche{{width:70px;height:4px;background:var(--bord);border-radius:2px;margin:4px 0 0 auto;overflow:hidden}}.proche div{{height:100%;background:var(--accent)}}
 .tag{{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--bord);color:var(--doux);vertical-align:1px}}
 details summary{{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6px}}
@@ -206,8 +206,9 @@ details summary{{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6p
 <div class="carte"><div class="etiq">🛡️ Prudent</div><div class="chiffre {couleur(s['perf'])}">{pct(s['perf'])}</div><small>{s['nb']} paris</small></div>
 <div class="carte"><div class="etiq">🔥 Audacieux</div><div class="chiffre {couleur(sa['perf'] if sa else 0)}">{pct(sa['perf']) if sa else '–'}</div><small>{sa['nb'] if sa else 0} paris</small></div>
 <div class="carte"><div class="etiq">Acheter et garder</div><div class="chiffre {couleur(s['perf_bh'])}">{pct(s['perf_bh'])}</div><small>référence</small></div>
+<div class="carte"><div class="etiq">🧺 Mixte</div><div class="chiffre {couleur(s['perf_mixte'])}">{pct(s['perf_mixte'])}</div><small>{100 * bot.PART_GARDEE:.0f} % gardé + bot</small></div>
 </div>
-<small>Prudent ne parie que si les probabilités sont favorables. Audacieux parie sur tous les signaux (mise fixe de {100 * bot.MISE_AUDACIEUX:.0f} %). Les chiffres trancheront.</small>
+<small>Mixte : {100 * bot.PART_GARDEE:.0f} % acheté et gardé (pour ne pas rater les remontées) et le reste confié au bot Prudent (qui gagne surtout dans les baisses). Prudent ne parie que si les probabilités sont favorables. Audacieux parie sur tous les signaux (mise fixe de {100 * bot.MISE_AUDACIEUX:.0f} %). Les chiffres trancheront.</small>
 
 <h2>📡 Radar</h2>
 <div class="carte liste">{bloc_radar(donnees)}</div>
@@ -288,6 +289,7 @@ details summary{{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6p
 <div class="grille" style="margin-bottom:10px">
 <div><div class="etiq">Bot</div><div class="chiffre {couleur(sb['perf'])}">{pct(sb['perf'])}</div></div>
 <div><div class="etiq">Acheter et garder</div><div class="chiffre {couleur(sb['perf_bh'])}">{pct(sb['perf_bh'])}</div></div>
+<div><div class="etiq">🧺 Mixte</div><div class="chiffre {couleur(sb['perf_mixte'])}">{pct(sb['perf_mixte'])}</div></div>
 </div>
 {graphique(bt['courbe'], 'b')}
 {blocs_strat(bt['trades'])}

@@ -82,6 +82,9 @@ def configurer():
     """Branche le bot sur les actions et sur les fichiers de ce dossier."""
     bot.PAIRES = PAIRES_ACTIONS
     bot.TYPE_ACTIFS = "actions + indices US"
+    # Réglages d'origine gardés : aucun réglage n'a été robuste sur les actions au calibrage
+    bot.DUREE_MAX = 30
+    bot.STRATEGIES_ACTIVES = set(bot.STRATEGIES)
     bot.FRAIS = FRAIS_ACTIONS
     bot.FRAIS_EMPRUNT = FRAIS_EMPRUNT_ACTIONS
     bot.telecharger = telecharger_actions
