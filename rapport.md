@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 08/12/2026 à 13h09** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 08/12/2026 à 16h54** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché baisse (-2,0 % en moyenne), -16,9 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 7/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 3 pari(s) ouvert(s) ces dernières 24 h (XRP Tendance ↓, AVAX Tendance ↓, LTC Tendance ↓). Audacieux : 3 pari(s) ouvert(s) ces dernières 24 h (XRP Tendance ↓, AVAX Tendance ↓, LTC Tendance ↓). Score : Prudent +11,0 %, Audacieux +3,8 %, acheter et garder -15,6 %, Mixte -2,3 %. En tête : Prudent. À surveiller : OR (Cassure).
+Sur 24 h, le marché stagne (+0,2 % en moyenne), -15,7 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 7/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 3 pari(s) ouvert(s) ces dernières 24 h (XRP Tendance ↓, AVAX Tendance ↓, LTC Tendance ↓). Audacieux : 3 pari(s) ouvert(s) ces dernières 24 h (XRP Tendance ↓, AVAX Tendance ↓, LTC Tendance ↓). Score : Prudent +9,5 %, Audacieux +3,3 %, acheter et garder -14,5 %, Mixte -2,5 %. En tête : Prudent. À surveiller : XRP (Tendance ↓).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **1038.16 €** (+3.82 %) · 21 paris terminés · 4 en cours
+Valeur : **1033.12 €** (+3.31 %) · 21 paris terminés · 4 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -17,25 +17,25 @@ Valeur : **1038.16 €** (+3.82 %) · 21 paris terminés · 4 en cours
 | Capital de départ | 1000.00 € |
 | Disponible | 0.03 € |
 | Engagé dans des paris en cours | 1101.25 € |
-| **Valeur totale** | **1107.40 € (+10.74 %)** |
+| **Valeur totale** | **1091.82 € (+9.18 %)** |
 
 ## 💰 Gains accumulés
 
 | | |
 |---|---|
 | Gains encaissés (paris terminés) | **+101.27 €** |
-| Gains en cours (paris ouverts) | +6.13 € |
-| Niveau de mise actuel | x1.11 → jusqu'à 1.66 % de risque et 33 % du portefeuille par pari |
+| Gains en cours (paris ouverts) | -9.46 € |
+| Niveau de mise actuel | x1.09 → jusqu'à 1.64 % de risque et 33 % du portefeuille par pari |
 | Humeur du marché | 7/100 (Peur extrême) → mises x1.25 |
 
 ## 📈 Comparaison
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **1110.23 €** | 843.94 € |
-| Performance | **+11.02 %** | -15.61 % |
+| Valeur | **1094.68 €** | 854.50 € |
+| Performance | **+9.47 %** | -14.55 % |
 
-4 trades terminés · réussite 100 % · gain moyen +7.95 % par trade · chute max 1.1 %
+4 trades terminés · réussite 100 % · gain moyen +7.95 % par trade · chute max 1.4 %
 
 ![Courbe](courbe.svg)
 
@@ -53,9 +53,9 @@ Valeur : **1038.16 €** (+3.82 %) · 21 paris terminés · 4 en cours
 
 - ⬜ 90 jours de test en direct (7 j)
 - ⬜ 30 paris terminés (4)
-- ✅ Bat « acheter et garder » (+11.0 % / -15.6 %)
-- ✅ En gain, frais compris (+11.0 %)
-- ✅ Chute max sous 15 % (1.1 %)
+- ✅ Bat « acheter et garder » (+9.5 % / -14.5 %)
+- ✅ En gain, frais compris (+9.5 %)
+- ✅ Chute max sous 15 % (1.4 %)
 
 **Pas encore d'argent réel** : toutes les cases doivent être cochées.
 
@@ -63,10 +63,10 @@ Valeur : **1038.16 €** (+3.82 %) · 21 paris terminés · 4 en cours
 
 | Actif | Stratégie | Ouvert | Entrée | Prix actuel | Stop | Objectif | Proba. estimée | Latent |
 |---|---|---|---|---|---|---|---|---|
-| ETH | Tendance ↓ | 07/12 04h | 1360 | 1299 | 1465 | 1153 | 54 % | +11.26 € |
-| XRP | Tendance ↓ | 08/12 08h | 0.7204 | 0.7211 | 0.7649 | 0.6336 | 53 % | -2.45 € |
-| AVAX | Tendance ↓ | 08/12 08h | 5.191 | 5.196 | 5.508 | 4.571 | 53 % | -2.47 € |
-| LTC | Tendance ↓ | 08/12 08h | 32.27 | 32.3 | 34.29 | 28.33 | 53 % | -0.20 € |
+| ETH | Tendance ↓ | 07/12 04h | 1360 | 1320 | 1465 | 1153 | 54 % | +6.71 € |
+| XRP | Tendance ↓ | 08/12 08h | 0.7204 | 0.732 | 0.7649 | 0.6336 | 53 % | -8.32 € |
+| AVAX | Tendance ↓ | 08/12 08h | 5.191 | 5.262 | 5.508 | 4.571 | 53 % | -7.48 € |
+| LTC | Tendance ↓ | 08/12 08h | 32.27 | 32.46 | 34.29 | 28.33 | 53 % | -0.36 € |
 
 ## Dernières décisions
 
