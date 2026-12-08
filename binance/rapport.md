@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 07/12/2026 à 21h10** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 08/12/2026 à 01h06** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché stagne (-0,2 % en moyenne), -15,2 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 6/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 1 pari(s) ouvert(s) ces dernières 24 h (ETH Tendance ↓). Audacieux : 1 pari(s) ouvert(s) ces dernières 24 h (ETH Tendance ↓). Score : Prudent +0,5 %, Audacieux +6,8 %, acheter et garder +4,9 %, Mixte +2,7 %. En tête : Audacieux. À surveiller : ADA (Tendance ↓).
+Sur 24 h, le marché baisse (-1,0 % en moyenne), -16,6 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 7/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 1 pari(s) ouvert(s) ces dernières 24 h (ETH Tendance ↓). Audacieux : 1 pari(s) ouvert(s) ces dernières 24 h (ETH Tendance ↓). Score : Prudent +0,6 %, Audacieux +6,8 %, acheter et garder +4,8 %, Mixte +2,7 %. En tête : Audacieux. À surveiller : LTC (Tendance ↓).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **1067.53 €** (+6.75 %) · 8 paris terminés · 1 en cours
+Valeur : **1067.81 €** (+6.78 %) · 8 paris terminés · 1 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -17,23 +17,23 @@ Valeur : **1067.53 €** (+6.75 %) · 8 paris terminés · 1 en cours
 | Capital de départ | 1000.00 € |
 | Disponible | 755.29 € |
 | Engagé dans des paris en cours | 244.71 € |
-| **Valeur totale** | **1005.23 € (+0.52 %)** |
+| **Valeur totale** | **1005.87 € (+0.59 %)** |
 
 ## 💰 Gains accumulés
 
 | | |
 |---|---|
 | Gains encaissés (paris terminés) | **+0.00 €** |
-| Gains en cours (paris ouverts) | +5.23 € |
+| Gains en cours (paris ouverts) | +5.87 € |
 | Niveau de mise actuel | x1.01 → jusqu'à 1.51 % de risque et 30 % du portefeuille par pari |
-| Humeur du marché | 6/100 (Peur extrême) → mises x1.25 |
+| Humeur du marché | 7/100 (Peur extrême) → mises x1.25 |
 
 ## 📈 Comparaison
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **1005.47 €** | 1049.14 € |
-| Performance | **+0.55 %** | +4.91 % |
+| Valeur | **1006.11 €** | 1048.20 € |
+| Performance | **+0.61 %** | +4.82 % |
 
 0 trades terminés · réussite 0 % · gain moyen +0.00 % par trade · chute max 0.1 %
 
@@ -51,10 +51,10 @@ Valeur : **1067.53 €** (+6.75 %) · 8 paris terminés · 1 en cours
 
 ## Feu vert pour l'argent réel ?
 
-- ⬜ 90 jours de test en direct (2 j)
+- ⬜ 90 jours de test en direct (3 j)
 - ⬜ 30 paris terminés (0)
-- ⬜ Bat « acheter et garder » (+0.5 % / +4.9 %)
-- ✅ En gain, frais compris (+0.5 %)
+- ⬜ Bat « acheter et garder » (+0.6 % / +4.8 %)
+- ✅ En gain, frais compris (+0.6 %)
 - ✅ Chute max sous 15 % (0.1 %)
 
 **Pas encore d'argent réel** : toutes les cases doivent être cochées.
@@ -63,7 +63,7 @@ Valeur : **1067.53 €** (+6.75 %) · 8 paris terminés · 1 en cours
 
 | Actif | Stratégie | Ouvert | Entrée | Prix actuel | Stop | Objectif | Proba. estimée | Latent |
 |---|---|---|---|---|---|---|---|---|
-| ETH | Tendance ↓ | 07/12 04h | 1360 | 1327 | 1466 | 1153 | 47 % | +5.23 € |
+| ETH | Tendance ↓ | 07/12 04h | 1360 | 1324 | 1466 | 1153 | 47 % | +5.87 € |
 
 ## Dernières décisions
 
