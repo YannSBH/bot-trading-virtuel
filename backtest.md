@@ -5,18 +5,18 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder | Mixte (50 % gardé) |
 |---|---|---|---|
-| Performance | **+10.17 %** | -30.95 % | -10.39 % |
-| Valeur finale | 1101.68 € | 690.45 € | 896.07 € |
+| Performance | **+5.18 %** | -27.71 % | -11.26 % |
+| Valeur finale | 1051.82 € | 722.90 € | 887.36 € |
 
-26 trades · réussite 54 % · gain moyen +1.82 % par trade · chute max 9.8 %
-Signaux repérés au total (avant filtre de probabilité) : 310
+27 trades · réussite 52 % · gain moyen +1.50 % par trade · chute max 9.8 %
+Signaux repérés au total (avant filtre de probabilité) : 311
 
 | Stratégie | Paris | Réussite | Gains |
 |---|---|---|---|
 | Tendance | 7 | 29 % | -35.73 € |
 | Cassure | 0 | 0 % | +0.00 € |
 | Rebond | 0 | 0 % | +0.00 € |
-| Tendance ↓ | 19 | 63 % | +145.87 € |
+| Tendance ↓ | 20 | 60 % | +118.80 € |
 | Cassure ↓ | 0 | 0 % | +0.00 € |
 
 ![Courbe](courbe_backtest.svg)
@@ -27,6 +27,7 @@ Signaux repérés au total (avant filtre de probabilité) : 310
 
 | Actif | Stratégie | Ouvert | Fermé | Mise | Résultat | Raison |
 |---|---|---|---|---|---|---|
+| XRP | Tendance ↓ | 08/12 08h | 09/12 08h | 390 € | 🔴 -27.07 € (-6.9 %) | stop-loss |
 | DOT | Tendance ↓ | 03/12 00h | 03/12 16h | 397 € | 🔴 -21.28 € (-5.4 %) | stop-loss |
 | BTC | Tendance ↓ | 23/11 20h | 03/12 04h | 267 € | 🟢 +21.17 € (+7.9 %) | objectif |
 | ETH | Tendance ↓ | 23/11 16h | 03/12 04h | 410 € | 🟢 +36.04 € (+8.8 %) | objectif |
