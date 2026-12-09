@@ -94,6 +94,11 @@
    1796837337,
    974.25,
    50677.5
+  ],
+  [
+   1796850622,
+   974.2,
+   50252.5
   ]
  ],
  "btc_depart": 47649.5,
@@ -781,6 +786,63 @@
      3
     ]
    }
+  },
+  {
+   "t": 1796850622,
+   "prix": {
+    "BTC": 50252.5,
+    "ETH": 1510.05,
+    "SOL": 62.0665,
+    "XRP": 0.814455,
+    "ADA": 0.13027,
+    "DOGE": 0.049024,
+    "LINK": 7.45235,
+    "AVAX": 5.7719,
+    "DOT": 0.53395,
+    "LTC": 35.631
+   },
+   "cons": {
+    "BTC": [
+     0.228,
+     19
+    ],
+    "ETH": [
+     0.009,
+     17
+    ],
+    "SOL": [
+     0.001,
+     10
+    ],
+    "XRP": [
+     0.379,
+     8
+    ],
+    "ADA": [
+     0.101,
+     4
+    ],
+    "DOGE": [
+     0.13,
+     7
+    ],
+    "LINK": [
+     0.012,
+     4
+    ],
+    "AVAX": [
+     0.789,
+     5
+    ],
+    "DOT": [
+     0.8,
+     2
+    ],
+    "LTC": [
+     0.0,
+     3
+    ]
+   }
   }
  ],
  "decisions": [
@@ -794,177 +856,177 @@
   {
    "adresse": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
    "nom": "BobbyBigSize",
-   "roi_mois": 0.8361729975,
-   "roi_total": 3.0028139526,
-   "compte": 26819012.00302
+   "roi_mois": 0.865762956,
+   "roi_total": 3.0219116543,
+   "compte": 28099003.467916
   },
   {
    "adresse": "0x45d26f28196d226497130c4bac709d808fed4029",
    "nom": "",
-   "roi_mois": 1.2037813828,
-   "roi_total": 2.3644562388,
-   "compte": 44097609.099733
+   "roi_mois": 1.2738767944,
+   "roi_total": 2.4044323321,
+   "compte": 45981538.361141
   },
   {
    "adresse": "0xdf954bbe619273a56e0cfa90dad8382195dc7d72",
    "nom": "",
-   "roi_mois": 0.6582564063,
-   "roi_total": 0.9900074312,
-   "compte": 45933764.086234994
+   "roi_mois": 0.7041334679,
+   "roi_total": 1.0436839271,
+   "compte": 48172388.071807005
   },
   {
    "adresse": "0xb695651daa495f59dd2725c6fe98322d8b51a92d",
    "nom": "",
-   "roi_mois": 0.7270640565,
-   "roi_total": 0.9941778323,
-   "compte": 18573226.747334
+   "roi_mois": 0.7447782292,
+   "roi_total": 1.0066479436,
+   "compte": 19156791.357105
   },
   {
    "adresse": "0xfc27136e42af1732ddc9ce2605ea9bff1b959d9d",
    "nom": "",
-   "roi_mois": 0.4776304088,
-   "roi_total": 1.6170126117,
-   "compte": 33825477.563595
+   "roi_mois": 0.4886186239,
+   "roi_total": 1.6349312077,
+   "compte": 30373387.134734
   },
   {
    "adresse": "0x218a65e21eddeece7a9df38c6bbdd89f692b7da2",
    "nom": "",
-   "roi_mois": 2.0224543112,
-   "roi_total": 3.0198277611,
-   "compte": 11672347.315562
+   "roi_mois": 2.0720199173,
+   "roi_total": 3.0681617924,
+   "compte": 13115482.260258
   },
   {
    "adresse": "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb",
    "nom": "",
-   "roi_mois": 0.4255806622,
-   "roi_total": 2.3402809238,
-   "compte": 24019607.244631
+   "roi_mois": 0.4530546355,
+   "roi_total": 2.4047342046,
+   "compte": 25219909.095406998
   },
   {
    "adresse": "0xca4903c207a0df58bf37d4bc8bbc5210726f53c8",
    "nom": "",
-   "roi_mois": 1.0272390085,
-   "roi_total": 2.1204271873,
-   "compte": 14407690.255182
+   "roi_mois": 1.0655692414,
+   "roi_total": 2.1670368286,
+   "compte": 15047278.059134
   },
   {
    "adresse": "0x484bc1608211d0604bf70bae72792a56884562f8",
    "nom": "",
-   "roi_mois": 1.6484298028,
-   "roi_total": 0.2237693989,
-   "compte": 33288826.212128997
+   "roi_mois": 1.8184109309,
+   "roi_total": 0.2389032293,
+   "compte": 34323156.106135
   },
   {
    "adresse": "0x3dc908374e11623d8eb9f07dfc7a2e5e803a54b0",
    "nom": "",
-   "roi_mois": 0.7862241276,
-   "roi_total": 0.6597042341,
-   "compte": 33453569.997499
-  },
-  {
-   "adresse": "0x5d2822d7cf7f3aeefa3b92826645b5838b75caca",
-   "nom": "",
-   "roi_mois": 0.7920009951,
-   "roi_total": 0.7920009951,
-   "compte": 25984012.27875
+   "roi_mois": 0.8053698755,
+   "roi_total": 0.6666958424,
+   "compte": 33707158.269574
   },
   {
    "adresse": "0x4ba3979955f52158c0e4e3378b18985475182ce2",
    "nom": "",
-   "roi_mois": 2.4474136915,
-   "roi_total": 7.7899820683,
-   "compte": 25734773.944435
-  },
-  {
-   "adresse": "0xcf90cfecf74e631feea816d02e757c0c8e895c0e",
-   "nom": "",
-   "roi_mois": 3.4930300812,
-   "roi_total": 1.2143387399,
-   "compte": 13479093.635625
+   "roi_mois": 2.5770043744,
+   "roi_total": 8.0041795022,
+   "compte": 25981566.635749
   },
   {
    "adresse": "0x856c35038594767646266bc7fd68dc26480e910d",
    "nom": "",
-   "roi_mois": 0.206274819,
-   "roi_total": 0.6469195574,
-   "compte": 53525909.400551
+   "roi_mois": 0.2126828468,
+   "roi_total": 0.6487824643,
+   "compte": 53678015.630104996
+  },
+  {
+   "adresse": "0xcf90cfecf74e631feea816d02e757c0c8e895c0e",
+   "nom": "",
+   "roi_mois": 3.4930300801,
+   "roi_total": 1.2143387399,
+   "compte": 13479093.63235
   },
   {
    "adresse": "0xd47587702a91731dc1089b5db0932cf820151a91",
    "nom": "",
-   "roi_mois": 0.6497504923,
-   "roi_total": 0.5277916135,
-   "compte": 9249864.996344
+   "roi_mois": 0.6807378746,
+   "roi_total": 0.5308289487,
+   "compte": 9725123.63858
   },
   {
    "adresse": "0xba5d9cc840745aeeeeedac5712e32f13ab8ea352",
    "nom": "",
-   "roi_mois": 1.0387316903,
-   "roi_total": 1.1608865516,
-   "compte": 3763400.920212
+   "roi_mois": 1.0844715503,
+   "roi_total": 1.1965509814,
+   "compte": 4190675.431174
   },
   {
-   "adresse": "0xfc667adba8d4837586078f4fdcdc29804337ca06",
+   "adresse": "0x5d2822d7cf7f3aeefa3b92826645b5838b75caca",
    "nom": "",
-   "roi_mois": 0.0981942428,
-   "roi_total": 0.5484011628,
-   "compte": 89884746.346885
-  },
-  {
-   "adresse": "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66",
-   "nom": "",
-   "roi_mois": 2.089139948,
-   "roi_total": 16.5320589009,
-   "compte": 44529514.436629005
-  },
-  {
-   "adresse": "0x519c721de735f7c9e6146d167852e60d60496a47",
-   "nom": "",
-   "roi_mois": 1.1101310621,
-   "roi_total": 0.7712919764,
-   "compte": 25228833.173926
-  },
-  {
-   "adresse": "0x6859da14835424957a1e6b397d8026b1d9ff7e1e",
-   "nom": "",
-   "roi_mois": 2.7185400464,
-   "roi_total": 4.5602161365,
-   "compte": 8577646.222856
+   "roi_mois": 0.6926931611,
+   "roi_total": 0.6926931611,
+   "compte": 24544048.804803
   },
   {
    "adresse": "0xfe7ce058edc7cfcde9ef8262ba51f8d4796ab7ae",
    "nom": "",
-   "roi_mois": 0.2355937295,
-   "roi_total": 0.6435913004,
-   "compte": 36937937.601548
+   "roi_mois": 0.2622742143,
+   "roi_total": 0.6632952414,
+   "compte": 37663474.996139996
+  },
+  {
+   "adresse": "0xfc667adba8d4837586078f4fdcdc29804337ca06",
+   "nom": "",
+   "roi_mois": 0.1009093752,
+   "roi_total": 0.5503264001,
+   "compte": 78081639.99875401
+  },
+  {
+   "adresse": "0x6859da14835424957a1e6b397d8026b1d9ff7e1e",
+   "nom": "",
+   "roi_mois": 2.8167793598,
+   "roi_total": 4.5888202591,
+   "compte": 8470236.023219
+  },
+  {
+   "adresse": "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66",
+   "nom": "",
+   "roi_mois": 2.1083229604,
+   "roi_total": 16.4974484628,
+   "compte": 44404952.175915
   },
   {
    "adresse": "0x6df99d59cdada18ade521e05edd5e6a2ec91b734",
    "nom": "",
-   "roi_mois": 1.8616502704,
-   "roi_total": 0.5587337977,
-   "compte": 2033565.223468
+   "roi_mois": 1.4749489494,
+   "roi_total": 0.5656968881,
+   "compte": 3348996.08642
   },
   {
-   "adresse": "0x77eeda199553e33b246e4b4666849b9ad0972902",
+   "adresse": "0x519c721de735f7c9e6146d167852e60d60496a47",
    "nom": "",
-   "roi_mois": 2.3292107572,
-   "roi_total": 0.3594345436,
-   "compte": 4853193.552508
+   "roi_mois": 1.0207638878,
+   "roi_total": 0.7444548984,
+   "compte": 24601661.329335
   },
   {
    "adresse": "0xfb1898bb5955fdd11704e397104c6a0e0725eb17",
    "nom": "",
-   "roi_mois": 2.3981865376,
-   "roi_total": 1.5249485743,
-   "compte": 3788940.342441
+   "roi_mois": 2.6377079288,
+   "roi_total": 1.6430223464,
+   "compte": 3807585.293146
+  },
+  {
+   "adresse": "0x77eeda199553e33b246e4b4666849b9ad0972902",
+   "nom": "",
+   "roi_mois": 2.2983019835,
+   "roi_total": 0.3530533393,
+   "compte": 2770329.216444
   },
   {
    "adresse": "0x08bf75d17046412ae08c95b6106993f714487872",
    "nom": "",
-   "roi_mois": 2.1474710932,
-   "roi_total": 0.9338818145,
-   "compte": 2582184.136508
+   "roi_mois": 2.2617706772,
+   "roi_total": 0.9831211645,
+   "compte": 2856987.295738
   }
  ]
 }
