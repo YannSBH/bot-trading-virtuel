@@ -1,30 +1,30 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 10/12/2026 à 01h45** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 10/12/2026 à 06h05** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché baisse (-0,9 % en moyenne), -6,2 % sur 7 jours. 5 actifs sur 9 sont en tendance baissière : terrain favorable aux paris à la baisse. Prudent : 8 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 7 pari(s) ouvert(s) ces dernières 24 h (MICROSOFT Tendance ↓, GOOGLE Cassure ↓, NASDAQ Tendance ↓). Score : Prudent -1,7 %, Audacieux -0,4 %, acheter et garder -2,8 %, Mixte -2,2 %. En tête : Audacieux. À surveiller : TESLA (Rebond).
+Sur 24 h, le marché baisse (-0,7 % en moyenne), -5,4 % sur 7 jours. 6 actifs sur 9 sont en tendance baissière : terrain favorable aux paris à la baisse. Prudent : 1 pari(s) ouvert(s) ces dernières 24 h (TESLA Rebond). Audacieux : 8 pari(s) ouvert(s) ces dernières 24 h (MICROSOFT Tendance ↓, GOOGLE Cassure ↓, NASDAQ Tendance ↓). Score : Prudent -1,8 %, Audacieux -0,8 %, acheter et garder -2,4 %, Mixte -2,1 %. En tête : Audacieux. À surveiller : META (Tendance).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **995.65 €** (-0.44 %) · 5 paris terminés · 7 en cours
+Valeur : **992.32 €** (-0.77 %) · 5 paris terminés · 8 en cours
 
 ## 👛 Portefeuille Prudent
 
 | | |
 |---|---|
 | Capital de départ | 1000.00 € |
-| Disponible | 983.10 € |
-| Engagé dans des paris en cours | 0.00 € |
-| **Valeur totale** | **983.10 € (-1.69 %)** |
+| Disponible | 692.40 € |
+| Engagé dans des paris en cours | 290.70 € |
+| **Valeur totale** | **981.30 € (-1.87 %)** |
 
 ## 💰 Gains accumulés
 
 | | |
 |---|---|
 | Gains encaissés (paris terminés) | **-16.90 €** |
-| Gains en cours (paris ouverts) | +0.00 € |
+| Gains en cours (paris ouverts) | -1.80 € |
 | Niveau de mise actuel | x0.98 → jusqu'à 1.47 % de risque et 29 % du portefeuille par pari |
 | Humeur du marché | –/100 (indisponible) → mises x1.00 |
 
@@ -32,10 +32,10 @@ Valeur : **995.65 €** (-0.44 %) · 5 paris terminés · 7 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **983.10 €** | 972.17 € |
-| Performance | **-1.69 %** | -2.78 % |
+| Valeur | **982.06 €** | 975.97 € |
+| Performance | **-1.79 %** | -2.40 % |
 
-1 trades terminés · réussite 0 % · gain moyen -6.15 % par trade · chute max 1.7 %
+1 trades terminés · réussite 0 % · gain moyen -6.15 % par trade · chute max 1.8 %
 
 ![Courbe](courbe.svg)
 
@@ -53,28 +53,30 @@ Valeur : **995.65 €** (-0.44 %) · 5 paris terminés · 7 en cours
 
 - ⬜ 90 jours de test en direct (3 j)
 - ⬜ 30 paris terminés (1)
-- ✅ Bat « acheter et garder » (-1.7 % / -2.8 %)
-- ⬜ En gain, frais compris (-1.7 %)
-- ✅ Chute max sous 15 % (1.7 %)
+- ✅ Bat « acheter et garder » (-1.8 % / -2.4 %)
+- ⬜ En gain, frais compris (-1.8 %)
+- ✅ Chute max sous 15 % (1.8 %)
 
 **Pas encore d'argent réel** : toutes les cases doivent être cochées.
 
 ## Positions ouvertes
 
-_Aucune position ouverte._
+| Actif | Stratégie | Ouvert | Entrée | Prix actuel | Stop | Objectif | Proba. estimée | Latent |
+|---|---|---|---|---|---|---|---|---|
+| TESLA | Rebond | 10/12 00h | 323.8 | 323.5 | 309.1 | 340.7 | 57 % | -1.80 € |
 
 ## Dernières décisions
 
 | Quand | Actif | Stratégie | Signaux passés | Proba. gain | Espérance | Décision |
 |---|---|---|---|---|---|---|
+| 10/12 00h | META | Tendance | 86 | 49 % | -0.05 % | espérance négative — pas de mise |
+| 10/12 00h | TESLA | Rebond | 73 | 57 % | +0.28 % | feu vert — 291 € engagés |
 | 09/12 20h | NASDAQ | Tendance ↓ | 50 | 25 % | -0.72 % | espérance négative — pas de mise |
 | 09/12 20h | SP500 | Tendance ↓ | 50 | 25 % | -0.72 % | espérance négative — pas de mise |
 | 09/12 20h | AMAZON | Cassure ↓ | 26 | 32 % | -0.92 % | espérance négative — pas de mise |
 | 09/12 20h | NVIDIA | Tendance ↓ | 50 | 25 % | -0.72 % | espérance négative — pas de mise |
 | 09/12 16h | AMAZON | Tendance | 85 | 49 % | -0.02 % | espérance négative — pas de mise |
 | 09/12 12h | NASDAQ | Tendance ↓ | 50 | 25 % | -0.72 % | espérance négative — pas de mise |
-| 09/12 12h | GOOGLE | Cassure ↓ | 25 | 33 % | -0.90 % | espérance négative — pas de mise |
-| 09/12 08h | MICROSOFT | Tendance ↓ | 50 | 25 % | -0.72 % | espérance négative — pas de mise |
 
 ## Derniers trades
 
