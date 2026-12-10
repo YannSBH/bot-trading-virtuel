@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 10/12/2026 à 09h44** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 10/12/2026 à 13h32** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché monte (+0,8 % en moyenne), -7,1 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 5/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 1 pari(s) ouvert(s) ces dernières 24 h (ADA Tendance ↓). Audacieux : 5 pari(s) ouvert(s) ces dernières 24 h (ADA Tendance ↓, DOGE Tendance ↓, LINK Tendance ↓). Score : Prudent +6,3 %, Audacieux +2,0 %, acheter et garder -13,9 %, Mixte -3,8 %. En tête : Prudent. À surveiller : ADA (Tendance ↓).
+Sur 24 h, le marché baisse (-2,9 % en moyenne), -11,7 % sur 7 jours. 10 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 5/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 1 pari(s) ouvert(s) ces dernières 24 h (ADA Tendance ↓). Audacieux : 5 pari(s) ouvert(s) ces dernières 24 h (ADA Tendance ↓, DOGE Tendance ↓, LINK Tendance ↓). Score : Prudent +7,0 %, Audacieux +2,4 %, acheter et garder -14,4 %, Mixte -3,7 %. En tête : Prudent. À surveiller : ETH (Tendance ↓).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **1020.01 €** (+2.00 %) · 22 paris terminés · 8 en cours
+Valeur : **1024.45 €** (+2.45 %) · 22 paris terminés · 8 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -17,23 +17,23 @@ Valeur : **1020.01 €** (+2.00 %) · 22 paris terminés · 8 en cours
 | Capital de départ | 1000.00 € |
 | Disponible | 0.28 € |
 | Engagé dans des paris en cours | 1074.35 € |
-| **Valeur totale** | **1060.07 € (+6.01 %)** |
+| **Valeur totale** | **1067.51 € (+6.75 %)** |
 
 ## 💰 Gains accumulés
 
 | | |
 |---|---|
 | Gains encaissés (paris terminés) | **+74.63 €** |
-| Gains en cours (paris ouverts) | -14.57 € |
-| Niveau de mise actuel | x1.06 → jusqu'à 1.59 % de risque et 32 % du portefeuille par pari |
+| Gains en cours (paris ouverts) | -7.12 € |
+| Niveau de mise actuel | x1.07 → jusqu'à 1.60 % de risque et 32 % du portefeuille par pari |
 | Humeur du marché | 5/100 (Peur extrême) → mises x1.25 |
 
 ## 📈 Comparaison
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **1062.87 €** | 860.94 € |
-| Performance | **+6.29 %** | -13.91 % |
+| Valeur | **1070.30 €** | 856.29 € |
+| Performance | **+7.03 %** | -14.37 % |
 
 5 trades terminés · réussite 80 % · gain moyen +4.97 % par trade · chute max 6.0 %
 
@@ -51,10 +51,10 @@ Valeur : **1020.01 €** (+2.00 %) · 22 paris terminés · 8 en cours
 
 ## Feu vert pour l'argent réel ?
 
-- ⬜ 90 jours de test en direct (8 j)
+- ⬜ 90 jours de test en direct (9 j)
 - ⬜ 30 paris terminés (5)
-- ✅ Bat « acheter et garder » (+6.3 % / -13.9 %)
-- ✅ En gain, frais compris (+6.3 %)
+- ✅ Bat « acheter et garder » (+7.0 % / -14.4 %)
+- ✅ En gain, frais compris (+7.0 %)
 - ✅ Chute max sous 15 % (6.0 %)
 
 **Pas encore d'argent réel** : toutes les cases doivent être cochées.
@@ -63,10 +63,10 @@ Valeur : **1020.01 €** (+2.00 %) · 22 paris terminés · 8 en cours
 
 | Actif | Stratégie | Ouvert | Entrée | Prix actuel | Stop | Objectif | Proba. estimée | Latent |
 |---|---|---|---|---|---|---|---|---|
-| ETH | Tendance ↓ | 07/12 04h | 1360 | 1356 | 1465 | 1153 | 54 % | -1.88 € |
-| AVAX | Tendance ↓ | 08/12 08h | 5.191 | 5.265 | 5.508 | 4.571 | 53 % | -8.48 € |
-| LTC | Tendance ↓ | 08/12 08h | 32.27 | 32.74 | 34.29 | 28.33 | 53 % | -0.70 € |
-| ADA | Tendance ↓ | 09/12 12h | 0.1192 | 0.1197 | 0.1258 | 0.1065 | 53 % | -3.50 € |
+| ETH | Tendance ↓ | 07/12 04h | 1360 | 1351 | 1465 | 1153 | 54 % | -0.71 € |
+| AVAX | Tendance ↓ | 08/12 08h | 5.191 | 5.218 | 5.508 | 4.571 | 53 % | -5.04 € |
+| LTC | Tendance ↓ | 08/12 08h | 32.27 | 32.96 | 34.29 | 28.33 | 53 % | -0.92 € |
+| ADA | Tendance ↓ | 09/12 12h | 0.1192 | 0.1186 | 0.1258 | 0.1065 | 53 % | -0.44 € |
 
 ## Dernières décisions
 
