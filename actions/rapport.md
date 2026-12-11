@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 11/12/2026 à 09h33** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 11/12/2026 à 13h26** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché baisse (-1,8 % en moyenne), -4,8 % sur 7 jours. 6 actifs sur 9 sont en tendance baissière : terrain favorable aux paris à la baisse. Prudent : 1 pari(s) ouvert(s) ces dernières 24 h (GOOGLE Rebond). Audacieux : 3 pari(s) ouvert(s) ces dernières 24 h (AMAZON Cassure ↓, NASDAQ Tendance ↓, GOOGLE Rebond). Score : Prudent -2,0 %, Audacieux -0,0 %, acheter et garder -4,0 %, Mixte -3,0 %. En tête : Audacieux. À surveiller : NASDAQ (Tendance ↓).
+Sur 24 h, le marché baisse (-0,9 % en moyenne), -3,3 % sur 7 jours. 6 actifs sur 9 sont en tendance baissière : terrain favorable aux paris à la baisse. Prudent : 1 pari(s) ouvert(s) ces dernières 24 h (GOOGLE Rebond). Audacieux : 3 pari(s) ouvert(s) ces dernières 24 h (AMAZON Cassure ↓, NASDAQ Tendance ↓, GOOGLE Rebond). Score : Prudent -2,2 %, Audacieux -0,0 %, acheter et garder -3,3 %, Mixte -2,7 %. En tête : Audacieux. À surveiller : NASDAQ (Tendance ↓).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **999.59 €** (-0.04 %) · 10 paris terminés · 6 en cours
+Valeur : **999.72 €** (-0.03 %) · 13 paris terminés · 3 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -17,14 +17,14 @@ Valeur : **999.59 €** (-0.04 %) · 10 paris terminés · 6 en cours
 | Capital de départ | 1000.00 € |
 | Disponible | 402.78 € |
 | Engagé dans des paris en cours | 580.32 € |
-| **Valeur totale** | **978.74 € (-2.13 %)** |
+| **Valeur totale** | **976.88 € (-2.31 %)** |
 
 ## 💰 Gains accumulés
 
 | | |
 |---|---|
 | Gains encaissés (paris terminés) | **-16.90 €** |
-| Gains en cours (paris ouverts) | -4.36 € |
+| Gains en cours (paris ouverts) | -6.22 € |
 | Niveau de mise actuel | x0.98 → jusqu'à 1.47 % de risque et 29 % du portefeuille par pari |
 | Humeur du marché | –/100 (indisponible) → mises x1.00 |
 
@@ -32,8 +32,8 @@ Valeur : **999.59 €** (-0.04 %) · 10 paris terminés · 6 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **980.24 €** | 960.41 € |
-| Performance | **-1.98 %** | -3.96 % |
+| Valeur | **978.38 €** | 966.78 € |
+| Performance | **-2.16 %** | -3.32 % |
 
 1 trades terminés · réussite 0 % · gain moyen -6.15 % par trade · chute max 2.3 %
 
@@ -51,10 +51,10 @@ Valeur : **999.59 €** (-0.04 %) · 10 paris terminés · 6 en cours
 
 ## Feu vert pour l'argent réel ?
 
-- ⬜ 90 jours de test en direct (4 j)
+- ⬜ 90 jours de test en direct (5 j)
 - ⬜ 30 paris terminés (1)
-- ✅ Bat « acheter et garder » (-2.0 % / -4.0 %)
-- ⬜ En gain, frais compris (-2.0 %)
+- ✅ Bat « acheter et garder » (-2.2 % / -3.3 %)
+- ⬜ En gain, frais compris (-2.2 %)
 - ✅ Chute max sous 15 % (2.3 %)
 
 **Pas encore d'argent réel** : toutes les cases doivent être cochées.
@@ -63,8 +63,8 @@ Valeur : **999.59 €** (-0.04 %) · 10 paris terminés · 6 en cours
 
 | Actif | Stratégie | Ouvert | Entrée | Prix actuel | Stop | Objectif | Proba. estimée | Latent |
 |---|---|---|---|---|---|---|---|---|
-| TESLA | Rebond | 10/12 00h | 323.8 | 322.6 | 309.1 | 340.7 | 57 % | -2.57 € |
-| GOOGLE | Rebond | 11/12 04h | 248.4 | 248.2 | 240.4 | 257.6 | 56 % | -1.79 € |
+| TESLA | Rebond | 10/12 00h | 323.8 | 320.9 | 309.1 | 340.7 | 57 % | -4.08 € |
+| GOOGLE | Rebond | 11/12 04h | 248.4 | 247.9 | 240.4 | 257.6 | 56 % | -2.14 € |
 
 ## Dernières décisions
 
