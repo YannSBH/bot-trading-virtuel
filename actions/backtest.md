@@ -5,17 +5,17 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder | Mixte (50 % gardé) |
 |---|---|---|---|
-| Performance | **-6.10 %** | -4.46 % | -5.28 % |
-| Valeur finale | 939.03 € | 955.44 € | 947.24 € |
+| Performance | **-5.80 %** | -4.48 % | -5.14 % |
+| Valeur finale | 942.00 € | 955.19 € | 948.60 € |
 
 44 trades · réussite 45 % · gain moyen -0.45 % par trade · chute max 9.0 %
-Signaux repérés au total (avant filtre de probabilité) : 318
+Signaux repérés au total (avant filtre de probabilité) : 319
 
 | Stratégie | Paris | Réussite | Gains |
 |---|---|---|---|
 | Tendance | 40 | 48 % | -32.55 € |
 | Cassure | 0 | 0 % | +0.00 € |
-| Rebond | 4 | 25 % | -27.44 € |
+| Rebond | 4 | 25 % | -27.43 € |
 | Tendance ↓ | 0 | 0 % | +0.00 € |
 | Cassure ↓ | 0 | 0 % | +0.00 € |
 
@@ -35,7 +35,7 @@ Signaux repérés au total (avant filtre de probabilité) : 318
 | META | Tendance | 03/12 08h | 03/12 20h | 299 € | 🔴 -8.34 € (-2.8 %) | stop-loss |
 | APPLE | Tendance | 25/11 12h | 30/11 12h | 285 € | 🟢 +0.32 € (+0.1 %) | durée max |
 | TESLA | Tendance | 25/11 12h | 30/11 08h | 285 € | 🟢 +22.01 € (+7.7 %) | objectif |
-| META | Rebond | 21/11 20h | 23/11 00h | 284 € | 🟢 +2.41 € (+0.8 %) | rebond atteint |
+| META | Rebond | 21/11 20h | 23/11 00h | 284 € | 🟢 +2.42 € (+0.8 %) | rebond atteint |
 | TESLA | Tendance | 17/11 16h | 19/11 12h | 294 € | 🔴 -10.04 € (-3.4 %) | stop-loss |
 | APPLE | Tendance | 18/11 08h | 19/11 08h | 292 € | 🔴 -6.09 € (-2.1 %) | stop-loss |
 | TESLA | Tendance | 14/11 20h | 16/11 08h | 302 € | 🔴 -9.05 € (-3.0 %) | stop-loss |
