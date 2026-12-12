@@ -1,41 +1,41 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 11/12/2026 à 21h30** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 12/12/2026 à 15h28** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché monte (+1,4 % en moyenne), -1,8 % sur 7 jours. 6 actifs sur 9 sont en tendance baissière : terrain favorable aux paris à la baisse. Prudent : 1 pari(s) ouvert(s) ces dernières 24 h (GOOGLE Rebond). Audacieux : 1 pari(s) ouvert(s) ces dernières 24 h (GOOGLE Rebond). Score : Prudent -1,5 %, Audacieux -0,1 %, acheter et garder -2,7 %, Mixte -2,1 %. En tête : Audacieux. À surveiller : NASDAQ (Tendance ↓).
+Sur 24 h, le marché monte (+1,0 % en moyenne), -1,1 % sur 7 jours. 6 actifs sur 9 sont en tendance baissière : terrain favorable aux paris à la baisse. Score : Prudent -1,3 %, Audacieux -0,2 %, acheter et garder -2,4 %, Mixte -1,8 %. En tête : Audacieux. À surveiller : NVIDIA (Tendance ↓).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **998.63 €** (-0.14 %) · 13 paris terminés · 3 en cours
+Valeur : **998.38 €** (-0.16 %) · 13 paris terminés · 3 en cours
 
 ## 👛 Portefeuille Prudent
 
 | | |
 |---|---|
 | Capital de départ | 1000.00 € |
-| Disponible | 402.78 € |
-| Engagé dans des paris en cours | 580.32 € |
-| **Valeur totale** | **983.78 € (-1.62 %)** |
+| Disponible | 693.85 € |
+| Engagé dans des paris en cours | 289.62 € |
+| **Valeur totale** | **986.29 € (-1.37 %)** |
 
 ## 💰 Gains accumulés
 
 | | |
 |---|---|
-| Gains encaissés (paris terminés) | **-16.90 €** |
-| Gains en cours (paris ouverts) | +0.68 € |
-| Niveau de mise actuel | x0.98 → jusqu'à 1.48 % de risque et 30 % du portefeuille par pari |
+| Gains encaissés (paris terminés) | **-16.52 €** |
+| Gains en cours (paris ouverts) | +2.81 € |
+| Niveau de mise actuel | x0.99 → jusqu'à 1.48 % de risque et 30 % du portefeuille par pari |
 | Humeur du marché | –/100 (indisponible) → mises x1.00 |
 
 ## 📈 Comparaison
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **985.29 €** | 972.53 € |
-| Performance | **-1.47 %** | -2.75 % |
+| Valeur | **987.05 €** | 975.95 € |
+| Performance | **-1.30 %** | -2.40 % |
 
-1 trades terminés · réussite 0 % · gain moyen -6.15 % par trade · chute max 2.3 %
+2 trades terminés · réussite 50 % · gain moyen -3.01 % par trade · chute max 2.3 %
 
 ![Courbe](courbe.svg)
 
@@ -45,16 +45,16 @@ Valeur : **998.63 €** (-0.14 %) · 13 paris terminés · 3 en cours
 |---|---|---|---|
 | Tendance | 0 | 0 % | +0.00 € |
 | Cassure | 0 | 0 % | +0.00 € |
-| Rebond | 1 | 0 % | -16.90 € |
+| Rebond | 2 | 50 % | -16.52 € |
 | Tendance ↓ | 0 | 0 % | +0.00 € |
 | Cassure ↓ | 0 | 0 % | +0.00 € |
 
 ## Feu vert pour l'argent réel ?
 
-- ⬜ 90 jours de test en direct (5 j)
-- ⬜ 30 paris terminés (1)
-- ✅ Bat « acheter et garder » (-1.5 % / -2.7 %)
-- ⬜ En gain, frais compris (-1.5 %)
+- ⬜ 90 jours de test en direct (6 j)
+- ⬜ 30 paris terminés (2)
+- ✅ Bat « acheter et garder » (-1.3 % / -2.4 %)
+- ⬜ En gain, frais compris (-1.3 %)
 - ✅ Chute max sous 15 % (2.3 %)
 
 **Pas encore d'argent réel** : toutes les cases doivent être cochées.
@@ -63,8 +63,7 @@ Valeur : **998.63 €** (-0.14 %) · 13 paris terminés · 3 en cours
 
 | Actif | Stratégie | Ouvert | Entrée | Prix actuel | Stop | Objectif | Proba. estimée | Latent |
 |---|---|---|---|---|---|---|---|---|
-| TESLA | Rebond | 10/12 00h | 323.8 | 325.4 | 309.1 | 340.7 | 57 % | -0.11 € |
-| GOOGLE | Rebond | 11/12 04h | 248.4 | 250.4 | 240.4 | 257.6 | 56 % | +0.79 € |
+| GOOGLE | Rebond | 11/12 04h | 248.4 | 252.2 | 240.4 | 257.6 | 56 % | +2.81 € |
 
 ## Dernières décisions
 
@@ -83,6 +82,7 @@ Valeur : **998.63 €** (-0.14 %) · 13 paris terminés · 3 en cours
 
 | Actif | Stratégie | Ouvert | Fermé | Mise | Résultat | Raison |
 |---|---|---|---|---|---|---|
+| TESLA | Rebond | 10/12 00h | 12/12 00h | 291 € | 🟢 +0.38 € (+0.1 %) | pas de rebond |
 | TESLA | Rebond | 07/12 20h | 09/12 16h | 275 € | 🔴 -16.90 € (-6.2 %) | stop-loss |
 
 ---

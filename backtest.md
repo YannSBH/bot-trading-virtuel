@@ -5,18 +5,18 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder | Mixte (50 % gardé) |
 |---|---|---|---|
-| Performance | **+6.83 %** | -33.72 % | -13.44 % |
-| Valeur finale | 1068.31 € | 662.83 € | 865.57 € |
+| Performance | **+3.31 %** | -35.71 % | -16.20 % |
+| Valeur finale | 1033.12 € | 642.92 € | 838.02 € |
 
-29 trades · réussite 48 % · gain moyen +0.93 % par trade · chute max 9.7 %
-Signaux repérés au total (avant filtre de probabilité) : 316
+30 trades · réussite 47 % · gain moyen +0.65 % par trade · chute max 9.7 %
+Signaux repérés au total (avant filtre de probabilité) : 324
 
 | Stratégie | Paris | Réussite | Gains |
 |---|---|---|---|
 | Tendance | 7 | 29 % | -35.73 € |
 | Cassure | 0 | 0 % | +0.00 € |
 | Rebond | 0 | 0 % | +0.00 € |
-| Tendance ↓ | 22 | 55 % | +104.66 € |
+| Tendance ↓ | 23 | 52 % | +76.82 € |
 | Cassure ↓ | 0 | 0 % | +0.00 € |
 
 ![Courbe](courbe_backtest.svg)
@@ -27,6 +27,7 @@ Signaux repérés au total (avant filtre de probabilité) : 316
 
 | Actif | Stratégie | Ouvert | Fermé | Mise | Résultat | Raison |
 |---|---|---|---|---|---|---|
+| AVAX | Tendance ↓ | 08/12 08h | 12/12 00h | 387 € | 🔴 -27.84 € (-7.2 %) | stop-loss |
 | DOT | Tendance ↓ | 11/12 00h | 11/12 08h | 31 € | 🔴 -1.97 € (-6.4 %) | stop-loss |
 | LTC | Tendance ↓ | 08/12 08h | 11/12 00h | 33 € | 🔴 -2.38 € (-7.2 %) | stop-loss |
 | XRP | Tendance ↓ | 08/12 08h | 09/12 08h | 383 € | 🔴 -26.57 € (-6.9 %) | stop-loss |
