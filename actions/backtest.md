@@ -5,17 +5,17 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder | Mixte (50 % gardé) |
 |---|---|---|---|
-| Performance | **-6.44 %** | -4.07 % | -5.26 % |
-| Valeur finale | 935.56 € | 959.33 € | 947.44 € |
+| Performance | **-5.20 %** | -4.18 % | -4.69 % |
+| Valeur finale | 948.05 € | 958.19 € | 953.12 € |
 
-46 trades · réussite 46 % · gain moyen -0.50 % par trade · chute max 10.2 %
-Signaux repérés au total (avant filtre de probabilité) : 319
+44 trades · réussite 48 % · gain moyen -0.41 % par trade · chute max 9.0 %
+Signaux repérés au total (avant filtre de probabilité) : 318
 
 | Stratégie | Paris | Réussite | Gains |
 |---|---|---|---|
-| Tendance | 41 | 46 % | -40.75 € |
+| Tendance | 39 | 49 % | -27.71 € |
 | Cassure | 0 | 0 % | +0.00 € |
-| Rebond | 5 | 40 % | -26.94 € |
+| Rebond | 5 | 40 % | -27.35 € |
 | Tendance ↓ | 0 | 0 % | +0.00 € |
 | Cassure ↓ | 0 | 0 % | +0.00 € |
 
@@ -27,10 +27,8 @@ Signaux repérés au total (avant filtre de probabilité) : 319
 
 | Actif | Stratégie | Ouvert | Fermé | Mise | Résultat | Raison |
 |---|---|---|---|---|---|---|
-| TESLA | Rebond | 10/12 00h | 12/12 00h | 261 € | 🟢 +0.34 € (+0.1 %) | pas de rebond |
-| TESLA | Rebond | 07/12 20h | 09/12 16h | 246 € | 🔴 -15.16 € (-6.2 %) | stop-loss |
-| SP500 | Tendance | 06/12 04h | 07/12 08h | 278 € | 🔴 -4.67 € (-1.7 %) | stop-loss |
-| TESLA | Tendance | 06/12 08h | 06/12 20h | 278 € | 🔴 -8.37 € (-3.0 %) | stop-loss |
+| TESLA | Rebond | 10/12 00h | 12/12 00h | 268 € | 🟢 +0.35 € (+0.1 %) | pas de rebond |
+| TESLA | Rebond | 07/12 20h | 09/12 16h | 253 € | 🔴 -15.58 € (-6.2 %) | stop-loss |
 | MICROSOFT | Rebond | 04/12 08h | 06/12 08h | 283 € | 🔴 -5.05 € (-1.8 %) | pas de rebond |
 | TESLA | Tendance | 04/12 04h | 04/12 20h | 289 € | 🔴 -10.25 € (-3.5 %) | stop-loss |
 | AMAZON | Tendance | 03/12 08h | 04/12 08h | 302 € | 🔴 -8.25 € (-2.7 %) | stop-loss |
@@ -67,3 +65,5 @@ Signaux repérés au total (avant filtre de probabilité) : 319
 | GOOGLE | Tendance | 02/10 08h | 07/10 08h | 300 € | 🟢 +3.75 € (+1.2 %) | durée max |
 | META | Tendance | 04/10 20h | 05/10 08h | 302 € | 🟢 +2.86 € (+0.9 %) | objectif |
 | MICROSOFT | Tendance | 30/09 08h | 05/10 08h | 293 € | 🟢 +7.42 € (+2.5 %) | objectif |
+| META | Tendance | 29/09 12h | 04/10 12h | 98 € | 🔴 -1.24 € (-1.2 %) | durée max |
+| SP500 | Tendance | 29/09 00h | 01/10 08h | 302 € | 🟢 +0.87 € (+0.3 %) | objectif |

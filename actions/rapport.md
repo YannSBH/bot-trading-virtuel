@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 12/12/2026 à 15h28** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 13/12/2026 à 04h29** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché monte (+1,0 % en moyenne), -1,1 % sur 7 jours. 6 actifs sur 9 sont en tendance baissière : terrain favorable aux paris à la baisse. Score : Prudent -1,3 %, Audacieux -0,2 %, acheter et garder -2,4 %, Mixte -1,8 %. En tête : Audacieux. À surveiller : NVIDIA (Tendance ↓).
+Sur 24 h, le marché stagne (+0,3 % en moyenne), -1,5 % sur 7 jours. 6 actifs sur 9 sont en tendance baissière : terrain favorable aux paris à la baisse. Score : Prudent -1,3 %, Audacieux -0,3 %, acheter et garder -2,3 %, Mixte -1,8 %. En tête : Audacieux. À surveiller : NVIDIA (Tendance ↓).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **998.38 €** (-0.16 %) · 13 paris terminés · 3 en cours
+Valeur : **997.42 €** (-0.26 %) · 13 paris terminés · 3 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -17,14 +17,14 @@ Valeur : **998.38 €** (-0.16 %) · 13 paris terminés · 3 en cours
 | Capital de départ | 1000.00 € |
 | Disponible | 693.85 € |
 | Engagé dans des paris en cours | 289.62 € |
-| **Valeur totale** | **986.29 € (-1.37 %)** |
+| **Valeur totale** | **986.05 € (-1.39 %)** |
 
 ## 💰 Gains accumulés
 
 | | |
 |---|---|
 | Gains encaissés (paris terminés) | **-16.52 €** |
-| Gains en cours (paris ouverts) | +2.81 € |
+| Gains en cours (paris ouverts) | +2.57 € |
 | Niveau de mise actuel | x0.99 → jusqu'à 1.48 % de risque et 30 % du portefeuille par pari |
 | Humeur du marché | –/100 (indisponible) → mises x1.00 |
 
@@ -32,8 +32,8 @@ Valeur : **998.38 €** (-0.16 %) · 13 paris terminés · 3 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **987.05 €** | 975.95 € |
-| Performance | **-1.30 %** | -2.40 % |
+| Valeur | **986.81 €** | 976.99 € |
+| Performance | **-1.32 %** | -2.30 % |
 
 2 trades terminés · réussite 50 % · gain moyen -3.01 % par trade · chute max 2.3 %
 
@@ -53,7 +53,7 @@ Valeur : **998.38 €** (-0.16 %) · 13 paris terminés · 3 en cours
 
 - ⬜ 90 jours de test en direct (6 j)
 - ⬜ 30 paris terminés (2)
-- ✅ Bat « acheter et garder » (-1.3 % / -2.4 %)
+- ✅ Bat « acheter et garder » (-1.3 % / -2.3 %)
 - ⬜ En gain, frais compris (-1.3 %)
 - ✅ Chute max sous 15 % (2.3 %)
 
@@ -63,7 +63,7 @@ Valeur : **998.38 €** (-0.16 %) · 13 paris terminés · 3 en cours
 
 | Actif | Stratégie | Ouvert | Entrée | Prix actuel | Stop | Objectif | Proba. estimée | Latent |
 |---|---|---|---|---|---|---|---|---|
-| GOOGLE | Rebond | 11/12 04h | 248.4 | 252.2 | 240.4 | 257.6 | 56 % | +2.81 € |
+| GOOGLE | Rebond | 11/12 04h | 248.4 | 252 | 240.4 | 257.6 | 56 % | +2.57 € |
 
 ## Dernières décisions
 
