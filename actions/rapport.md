@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 13/12/2026 à 23h42** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 14/12/2026 à 16h41** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché stagne (-0,1 % en moyenne), -2,7 % sur 7 jours. 7 actifs sur 9 sont en tendance baissière : terrain favorable aux paris à la baisse. Prudent : 1 signal(aux) analysé(s) en 24 h, aucun pari. Score : Prudent -1,5 %, Audacieux -0,2 %, acheter et garder -2,7 %, Mixte -2,1 %. En tête : Audacieux. À surveiller : NASDAQ (Tendance ↓).
+Sur 24 h, le marché baisse (-0,6 % en moyenne), -0,9 % sur 7 jours. 7 actifs sur 9 sont en tendance baissière : terrain favorable aux paris à la baisse. Prudent : 9 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 6 pari(s) ouvert(s) ces dernières 24 h (SP500 Tendance ↓, APPLE Cassure ↓, AMAZON Cassure). Score : Prudent -1,5 %, Audacieux -0,5 %, acheter et garder -3,1 %, Mixte -2,3 %. En tête : Audacieux. À surveiller : NASDAQ (Tendance ↓).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **998.10 €** (-0.19 %) · 14 paris terminés · 2 en cours
+Valeur : **995.13 €** (-0.49 %) · 16 paris terminés · 6 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -32,8 +32,8 @@ Valeur : **998.10 €** (-0.19 %) · 14 paris terminés · 2 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **984.95 €** | 973.40 € |
-| Performance | **-1.51 %** | -2.66 % |
+| Valeur | **984.95 €** | 968.51 € |
+| Performance | **-1.51 %** | -3.15 % |
 
 3 trades terminés · réussite 67 % · gain moyen -1.84 % par trade · chute max 2.3 %
 
@@ -51,9 +51,9 @@ Valeur : **998.10 €** (-0.19 %) · 14 paris terminés · 2 en cours
 
 ## Feu vert pour l'argent réel ?
 
-- ⬜ 90 jours de test en direct (7 j)
+- ⬜ 90 jours de test en direct (8 j)
 - ⬜ 30 paris terminés (3)
-- ✅ Bat « acheter et garder » (-1.5 % / -2.7 %)
+- ✅ Bat « acheter et garder » (-1.5 % / -3.1 %)
 - ⬜ En gain, frais compris (-1.5 %)
 - ✅ Chute max sous 15 % (2.3 %)
 
@@ -67,14 +67,14 @@ _Aucune position ouverte._
 
 | Quand | Actif | Stratégie | Signaux passés | Proba. gain | Espérance | Décision |
 |---|---|---|---|---|---|---|
-| 13/12 16h | NASDAQ | Tendance ↓ | 52 | 26 % | -0.72 % | espérance négative — pas de mise |
-| 11/12 04h | META | Tendance | 84 | 50 % | +0.01 % | gain attendu trop faible — pas de mise |
-| 11/12 04h | GOOGLE | Rebond | 75 | 56 % | +0.15 % | feu vert — 290 € engagés |
-| 10/12 20h | AMAZON | Cassure ↓ | 27 | 31 % | -0.98 % | espérance négative — pas de mise |
-| 10/12 16h | NASDAQ | Cassure ↓ | 27 | 31 % | -0.98 % | espérance négative — pas de mise |
-| 10/12 12h | NASDAQ | Tendance ↓ | 51 | 24 % | -0.80 % | espérance négative — pas de mise |
-| 10/12 12h | AMAZON | Cassure ↓ | 27 | 31 % | -0.98 % | espérance négative — pas de mise |
-| 10/12 08h | GOOGLE | Cassure ↓ | 26 | 32 % | -0.92 % | espérance négative — pas de mise |
+| 14/12 12h | NASDAQ | Tendance ↓ | 55 | 25 % | -0.82 % | espérance négative — pas de mise |
+| 14/12 12h | SP500 | Tendance ↓ | 55 | 25 % | -0.82 % | espérance négative — pas de mise |
+| 14/12 12h | GOOGLE | Tendance ↓ | 55 | 25 % | -0.82 % | espérance négative — pas de mise |
+| 14/12 12h | MICROSOFT | Cassure ↓ | 34 | 31 % | -0.85 % | espérance négative — pas de mise |
+| 14/12 08h | AMAZON | Cassure | 70 | 35 % | -0.64 % | espérance négative — pas de mise |
+| 14/12 08h | APPLE | Cassure ↓ | 33 | 31 % | -0.86 % | espérance négative — pas de mise |
+| 14/12 04h | NASDAQ | Tendance ↓ | 52 | 26 % | -0.72 % | espérance négative — pas de mise |
+| 14/12 04h | SP500 | Tendance ↓ | 52 | 26 % | -0.72 % | espérance négative — pas de mise |
 
 ## Derniers trades
 
