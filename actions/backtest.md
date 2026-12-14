@@ -5,17 +5,17 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder | Mixte (50 % gardé) |
 |---|---|---|---|
-| Performance | **-5.20 %** | -4.18 % | -4.69 % |
-| Valeur finale | 948.05 € | 958.19 € | 953.12 € |
+| Performance | **-5.37 %** | -4.51 % | -4.94 % |
+| Valeur finale | 946.33 € | 954.87 € | 950.60 € |
 
-44 trades · réussite 48 % · gain moyen -0.41 % par trade · chute max 9.0 %
+45 trades · réussite 49 % · gain moyen -0.39 % par trade · chute max 9.0 %
 Signaux repérés au total (avant filtre de probabilité) : 318
 
 | Stratégie | Paris | Réussite | Gains |
 |---|---|---|---|
 | Tendance | 39 | 49 % | -27.71 € |
 | Cassure | 0 | 0 % | +0.00 € |
-| Rebond | 5 | 40 % | -27.35 € |
+| Rebond | 6 | 50 % | -26.00 € |
 | Tendance ↓ | 0 | 0 % | +0.00 € |
 | Cassure ↓ | 0 | 0 % | +0.00 € |
 
@@ -27,6 +27,7 @@ Signaux repérés au total (avant filtre de probabilité) : 318
 
 | Actif | Stratégie | Ouvert | Fermé | Mise | Résultat | Raison |
 |---|---|---|---|---|---|---|
+| GOOGLE | Rebond | 11/12 04h | 13/12 04h | 267 € | 🟢 +1.35 € (+0.5 %) | pas de rebond |
 | TESLA | Rebond | 10/12 00h | 12/12 00h | 268 € | 🟢 +0.35 € (+0.1 %) | pas de rebond |
 | TESLA | Rebond | 07/12 20h | 09/12 16h | 253 € | 🔴 -15.58 € (-6.2 %) | stop-loss |
 | MICROSOFT | Rebond | 04/12 08h | 06/12 08h | 283 € | 🔴 -5.05 € (-1.8 %) | pas de rebond |
@@ -66,4 +67,3 @@ Signaux repérés au total (avant filtre de probabilité) : 318
 | META | Tendance | 04/10 20h | 05/10 08h | 302 € | 🟢 +2.86 € (+0.9 %) | objectif |
 | MICROSOFT | Tendance | 30/09 08h | 05/10 08h | 293 € | 🟢 +7.42 € (+2.5 %) | objectif |
 | META | Tendance | 29/09 12h | 04/10 12h | 98 € | 🔴 -1.24 € (-1.2 %) | durée max |
-| SP500 | Tendance | 29/09 00h | 01/10 08h | 302 € | 🟢 +0.87 € (+0.3 %) | objectif |
