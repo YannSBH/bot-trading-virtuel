@@ -5,17 +5,17 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder | Mixte (50 % gardé) |
 |---|---|---|---|
-| Performance | **-7.49 %** | -5.16 % | -6.32 % |
-| Valeur finale | 925.09 € | 948.43 € | 936.76 € |
+| Performance | **-7.80 %** | -8.43 % | -8.11 % |
+| Valeur finale | 922.00 € | 915.70 € | 918.85 € |
 
-41 trades · réussite 46 % · gain moyen -0.63 % par trade · chute max 10.9 %
-Signaux repérés au total (avant filtre de probabilité) : 320
+43 trades · réussite 47 % · gain moyen -0.63 % par trade · chute max 10.9 %
+Signaux repérés au total (avant filtre de probabilité) : 318
 
 | Stratégie | Paris | Réussite | Gains |
 |---|---|---|---|
 | Tendance | 35 | 46 % | -50.21 € |
 | Cassure | 0 | 0 % | +0.00 € |
-| Rebond | 6 | 50 % | -24.69 € |
+| Rebond | 8 | 50 % | -27.78 € |
 | Tendance ↓ | 0 | 0 % | +0.00 € |
 | Cassure ↓ | 0 | 0 % | +0.00 € |
 
@@ -27,6 +27,8 @@ Signaux repérés au total (avant filtre de probabilité) : 320
 
 | Actif | Stratégie | Ouvert | Fermé | Mise | Résultat | Raison |
 |---|---|---|---|---|---|---|
+| APPLE | Rebond | 14/12 16h | 15/12 08h | 257 € | 🔴 -5.52 € (-2.1 %) | stop-loss |
+| MICROSOFT | Rebond | 14/12 20h | 15/12 04h | 257 € | 🟢 +2.43 € (+0.9 %) | objectif |
 | GOOGLE | Rebond | 11/12 04h | 13/12 04h | 256 € | 🟢 +1.30 € (+0.5 %) | pas de rebond |
 | TESLA | Rebond | 10/12 00h | 12/12 00h | 256 € | 🟢 +0.34 € (+0.1 %) | pas de rebond |
 | TESLA | Rebond | 07/12 20h | 09/12 16h | 242 € | 🔴 -14.88 € (-6.2 %) | stop-loss |
@@ -65,5 +67,3 @@ Signaux repérés au total (avant filtre de probabilité) : 320
 | META | Tendance | 04/10 20h | 05/10 08h | 301 € | 🟢 +2.85 € (+0.9 %) | objectif |
 | MICROSOFT | Tendance | 30/09 08h | 05/10 08h | 293 € | 🟢 +7.40 € (+2.5 %) | objectif |
 | META | Tendance | 29/09 12h | 04/10 12h | 100 € | 🔴 -1.25 € (-1.2 %) | durée max |
-| SP500 | Tendance | 29/09 00h | 01/10 08h | 301 € | 🟢 +0.87 € (+0.3 %) | objectif |
-| NASDAQ | Tendance | 29/09 04h | 01/10 00h | 300 € | 🟢 +2.51 € (+0.8 %) | objectif |

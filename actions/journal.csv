@@ -2,3 +2,5 @@ actif,strategie,ouverture,fermeture,prix_entree,prix_sortie,mise,resultat,result
 TESLA,rebond,07/12 20h,09/12 16h,340.4508,321.4859,274.63,-16.9,-6.15,stop-loss
 TESLA,rebond,10/12 00h,12/12 00h,323.7971,326.2373,290.7,0.38,0.13,pas de rebond
 GOOGLE,rebond,11/12 04h,13/12 04h,248.4367,251.2484,289.62,1.47,0.51,pas de rebond
+MICROSOFT,rebond,14/12 20h,15/12 04h,401.7689,408.0881,291.13,2.75,0.94,objectif
+APPLE,rebond,14/12 16h,15/12 08h,311.1962,306.4158,291.79,-6.26,-2.14,stop-loss
