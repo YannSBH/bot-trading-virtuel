@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 15/12/2026 à 15h24** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 16/12/2026 à 05h10** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché baisse (-2,0 % en moyenne), -2,4 % sur 7 jours. 7 actifs sur 9 sont en tendance baissière : terrain favorable aux paris à la baisse. Prudent : 2 pari(s) ouvert(s) ces dernières 24 h (APPLE Rebond, MICROSOFT Rebond). Audacieux : 5 pari(s) ouvert(s) ces dernières 24 h (MICROSOFT Cassure ↓, GOOGLE Tendance ↓, NASDAQ Tendance ↓). Score : Prudent -1,9 %, Audacieux -0,4 %, acheter et garder -4,0 %, Mixte -2,9 %. En tête : Audacieux. À surveiller : AMAZON (Tendance).
+Sur 24 h, le marché baisse (-1,1 % en moyenne), -2,5 % sur 7 jours. 7 actifs sur 9 sont en tendance baissière : terrain favorable aux paris à la baisse. Prudent : 8 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 4 pari(s) ouvert(s) ces dernières 24 h (NVIDIA Cassure ↓, APPLE Rebond, MICROSOFT Cassure ↓). Score : Prudent -1,9 %, Audacieux -0,8 %, acheter et garder -4,2 %, Mixte -3,0 %. En tête : Audacieux. À surveiller : AMAZON (Tendance).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **996.42 €** (-0.36 %) · 19 paris terminés · 5 en cours
+Valeur : **991.70 €** (-0.83 %) · 21 paris terminés · 6 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -32,8 +32,8 @@ Valeur : **996.42 €** (-0.36 %) · 19 paris terminés · 5 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **981.44 €** | 959.74 € |
-| Performance | **-1.86 %** | -4.03 % |
+| Valeur | **981.44 €** | 958.02 € |
+| Performance | **-1.86 %** | -4.20 % |
 
 5 trades terminés · réussite 60 % · gain moyen -1.34 % par trade · chute max 2.3 %
 
@@ -53,7 +53,7 @@ Valeur : **996.42 €** (-0.36 %) · 19 paris terminés · 5 en cours
 
 - ⬜ 90 jours de test en direct (9 j)
 - ⬜ 30 paris terminés (5)
-- ✅ Bat « acheter et garder » (-1.9 % / -4.0 %)
+- ✅ Bat « acheter et garder » (-1.9 % / -4.2 %)
 - ⬜ En gain, frais compris (-1.9 %)
 - ✅ Chute max sous 15 % (2.3 %)
 
@@ -67,14 +67,14 @@ _Aucune position ouverte._
 
 | Quand | Actif | Stratégie | Signaux passés | Proba. gain | Espérance | Décision |
 |---|---|---|---|---|---|---|
+| 15/12 20h | APPLE | Rebond | 81 | 55 % | +0.10 % | gain attendu trop faible — pas de mise |
+| 15/12 16h | AMAZON | Cassure ↓ | 36 | 32 % | -0.83 % | espérance négative — pas de mise |
+| 15/12 12h | NASDAQ | Cassure ↓ | 36 | 32 % | -0.83 % | espérance négative — pas de mise |
+| 15/12 12h | MICROSOFT | Cassure ↓ | 36 | 32 % | -0.83 % | espérance négative — pas de mise |
+| 15/12 12h | APPLE | Rebond | 81 | 55 % | +0.10 % | gain attendu trop faible — pas de mise |
 | 15/12 08h | SP500 | Cassure ↓ | 35 | 30 % | -0.87 % | espérance négative — pas de mise |
 | 15/12 08h | GOOGLE | Cassure ↓ | 35 | 30 % | -0.87 % | espérance négative — pas de mise |
 | 15/12 08h | NVIDIA | Cassure ↓ | 35 | 30 % | -0.87 % | espérance négative — pas de mise |
-| 15/12 00h | AMAZON | Cassure | 65 | 30 % | -0.75 % | espérance négative — pas de mise |
-| 14/12 20h | MICROSOFT | Rebond | 79 | 56 % | +0.12 % | feu vert — 291 € engagés |
-| 14/12 16h | APPLE | Rebond | 79 | 56 % | +0.12 % | feu vert — 292 € engagés |
-| 14/12 12h | NASDAQ | Tendance ↓ | 55 | 25 % | -0.82 % | espérance négative — pas de mise |
-| 14/12 12h | SP500 | Tendance ↓ | 55 | 25 % | -0.82 % | espérance négative — pas de mise |
 
 ## Derniers trades
 
