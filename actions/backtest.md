@@ -5,17 +5,17 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder | Mixte (50 % gardé) |
 |---|---|---|---|
-| Performance | **-6.59 %** | -7.86 % | -7.22 % |
-| Valeur finale | 934.15 € | 921.40 € | 927.77 € |
+| Performance | **-7.03 %** | -7.64 % | -7.34 % |
+| Valeur finale | 929.68 € | 923.57 € | 926.62 € |
 
-37 trades · réussite 49 % · gain moyen -0.57 % par trade · chute max 9.4 %
-Signaux repérés au total (avant filtre de probabilité) : 324
+38 trades · réussite 47 % · gain moyen -0.60 % par trade · chute max 9.9 %
+Signaux repérés au total (avant filtre de probabilité) : 327
 
 | Stratégie | Paris | Réussite | Gains |
 |---|---|---|---|
-| Tendance | 29 | 48 % | -37.62 € |
+| Tendance | 30 | 47 % | -42.36 € |
 | Cassure | 0 | 0 % | +0.00 € |
-| Rebond | 8 | 50 % | -28.22 € |
+| Rebond | 8 | 50 % | -27.94 € |
 | Tendance ↓ | 0 | 0 % | +0.00 € |
 | Cassure ↓ | 0 | 0 % | +0.00 € |
 
@@ -27,15 +27,16 @@ Signaux repérés au total (avant filtre de probabilité) : 324
 
 | Actif | Stratégie | Ouvert | Fermé | Mise | Résultat | Raison |
 |---|---|---|---|---|---|---|
-| APPLE | Rebond | 14/12 16h | 15/12 08h | 264 € | 🔴 -5.67 € (-2.1 %) | stop-loss |
-| MICROSOFT | Rebond | 14/12 20h | 15/12 04h | 264 € | 🟢 +2.49 € (+0.9 %) | objectif |
-| GOOGLE | Rebond | 11/12 04h | 13/12 04h | 262 € | 🟢 +1.33 € (+0.5 %) | pas de rebond |
-| TESLA | Rebond | 10/12 00h | 12/12 00h | 263 € | 🟢 +0.34 € (+0.1 %) | pas de rebond |
-| TESLA | Rebond | 07/12 20h | 09/12 16h | 248 € | 🔴 -15.28 € (-6.2 %) | stop-loss |
-| MICROSOFT | Rebond | 04/12 08h | 06/12 08h | 275 € | 🔴 -4.90 € (-1.8 %) | pas de rebond |
-| MICROSOFT | Rebond | 03/12 16h | 04/12 04h | 280 € | 🔴 -8.90 € (-3.2 %) | stop-loss |
-| META | Rebond | 21/11 20h | 23/11 00h | 279 € | 🟢 +2.37 € (+0.8 %) | rebond atteint |
-| TESLA | Tendance | 14/11 20h | 16/11 08h | 287 € | 🔴 -8.58 € (-3.0 %) | stop-loss |
+| APPLE | Rebond | 14/12 16h | 15/12 08h | 262 € | 🔴 -5.61 € (-2.1 %) | stop-loss |
+| MICROSOFT | Rebond | 14/12 20h | 15/12 04h | 261 € | 🟢 +2.47 € (+0.9 %) | objectif |
+| GOOGLE | Rebond | 11/12 04h | 13/12 04h | 260 € | 🟢 +1.32 € (+0.5 %) | pas de rebond |
+| TESLA | Rebond | 10/12 00h | 12/12 00h | 261 € | 🟢 +0.34 € (+0.1 %) | pas de rebond |
+| TESLA | Rebond | 07/12 20h | 09/12 16h | 246 € | 🔴 -15.14 € (-6.2 %) | stop-loss |
+| MICROSOFT | Rebond | 04/12 08h | 06/12 08h | 272 € | 🔴 -4.86 € (-1.8 %) | pas de rebond |
+| MICROSOFT | Rebond | 03/12 16h | 04/12 04h | 277 € | 🔴 -8.81 € (-3.2 %) | stop-loss |
+| META | Rebond | 21/11 20h | 23/11 00h | 276 € | 🟢 +2.35 € (+0.8 %) | rebond atteint |
+| SP500 | Tendance | 14/11 16h | 16/11 12h | 287 € | 🔴 -4.75 € (-1.6 %) | stop-loss |
+| TESLA | Tendance | 14/11 20h | 16/11 08h | 286 € | 🔴 -8.57 € (-3.0 %) | stop-loss |
 | AMAZON | Tendance | 14/11 16h | 16/11 08h | 287 € | 🔴 -6.10 € (-2.1 %) | stop-loss |
 | APPLE | Tendance | 06/11 08h | 11/11 08h | 284 € | 🟢 +5.87 € (+2.1 %) | durée max |
 | MICROSOFT | Tendance | 06/11 04h | 11/11 04h | 283 € | 🟢 +0.72 € (+0.3 %) | durée max |

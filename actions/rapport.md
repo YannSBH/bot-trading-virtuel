@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 16/12/2026 à 16h59** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 17/12/2026 à 01h38** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché monte (+1,5 % en moyenne), -0,9 % sur 7 jours. 6 actifs sur 9 sont en tendance baissière : terrain favorable aux paris à la baisse. Prudent : 4 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 3 pari(s) ouvert(s) ces dernières 24 h (AMAZON Cassure ↓, META Tendance, AMAZON Cassure ↓). Score : Prudent -1,9 %, Audacieux -1,5 %, acheter et garder -3,2 %, Mixte -2,5 %. En tête : Audacieux. À surveiller : GOOGLE (Tendance ↓).
+Sur 24 h, le marché monte (+2,0 % en moyenne), +0,3 % sur 7 jours. 6 actifs sur 9 sont en tendance baissière : terrain favorable aux paris à la baisse. Prudent : 2 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 2 pari(s) ouvert(s) ces dernières 24 h (META Tendance, AMAZON Cassure ↓). Score : Prudent -1,9 %, Audacieux -1,7 %, acheter et garder -2,5 %, Mixte -2,2 %. En tête : Audacieux. À surveiller : SP500 (Tendance ↓).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **984.99 €** (-1.50 %) · 25 paris terminés · 4 en cours
+Valeur : **982.58 €** (-1.74 %) · 27 paris terminés · 2 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -32,8 +32,8 @@ Valeur : **984.99 €** (-1.50 %) · 25 paris terminés · 4 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **981.44 €** | 967.80 € |
-| Performance | **-1.86 %** | -3.22 % |
+| Valeur | **981.44 €** | 974.75 € |
+| Performance | **-1.86 %** | -2.52 % |
 
 5 trades terminés · réussite 60 % · gain moyen -1.34 % par trade · chute max 2.3 %
 
@@ -53,7 +53,7 @@ Valeur : **984.99 €** (-1.50 %) · 25 paris terminés · 4 en cours
 
 - ⬜ 90 jours de test en direct (10 j)
 - ⬜ 30 paris terminés (5)
-- ✅ Bat « acheter et garder » (-1.9 % / -3.2 %)
+- ✅ Bat « acheter et garder » (-1.9 % / -2.5 %)
 - ⬜ En gain, frais compris (-1.9 %)
 - ✅ Chute max sous 15 % (2.3 %)
 
