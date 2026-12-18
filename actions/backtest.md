@@ -5,15 +5,15 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder | Mixte (50 % gardé) |
 |---|---|---|---|
-| Performance | **-7.03 %** | -4.26 % | -5.64 % |
-| Valeur finale | 929.68 € | 957.44 € | 943.56 € |
+| Performance | **-7.03 %** | -4.65 % | -5.84 % |
+| Valeur finale | 929.68 € | 953.49 € | 941.59 € |
 
 38 trades · réussite 47 % · gain moyen -0.60 % par trade · chute max 9.9 %
 Signaux repérés au total (avant filtre de probabilité) : 330
 
 | Stratégie | Paris | Réussite | Gains |
 |---|---|---|---|
-| Tendance | 30 | 47 % | -42.36 € |
+| Tendance | 30 | 47 % | -42.37 € |
 | Cassure | 0 | 0 % | +0.00 € |
 | Rebond | 8 | 50 % | -27.94 € |
 | Tendance ↓ | 0 | 0 % | +0.00 € |
@@ -47,7 +47,7 @@ Signaux repérés au total (avant filtre de probabilité) : 330
 | APPLE | Tendance | 17/10 04h | 20/10 08h | 302 € | 🔴 -6.06 € (-2.0 %) | stop-loss |
 | APPLE | Tendance | 16/10 08h | 16/10 12h | 306 € | 🔴 -6.42 € (-2.1 %) | stop-loss |
 | MICROSOFT | Tendance | 15/10 08h | 16/10 08h | 310 € | 🔴 -6.58 € (-2.1 %) | stop-loss |
-| SP500 | Tendance | 13/10 00h | 14/10 12h | 316 € | 🔴 -4.22 € (-1.3 %) | stop-loss |
+| SP500 | Tendance | 13/10 00h | 14/10 12h | 316 € | 🔴 -4.23 € (-1.3 %) | stop-loss |
 | AMAZON | Tendance | 14/10 04h | 14/10 08h | 315 € | 🔴 -5.41 € (-1.7 %) | stop-loss |
 | GOOGLE | Tendance | 13/10 00h | 14/10 08h | 316 € | 🟢 +4.84 € (+1.5 %) | objectif |
 | AMAZON | Tendance | 13/10 08h | 13/10 16h | 316 € | 🔴 -5.56 € (-1.8 %) | stop-loss |
