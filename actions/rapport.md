@@ -1,10 +1,10 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 18/12/2026 à 01h00** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 18/12/2026 à 10h53** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché monte (+2,2 % en moyenne), +4,2 % sur 7 jours. Pas de direction claire (2 en hausse, 4 en baisse, 3 indécis) : les signaux sont rares, c'est normal. Prudent : 1 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 1 pari(s) ouvert(s) ces dernières 24 h (MICROSOFT Tendance ↓). Score : Prudent -1,9 %, Audacieux -2,0 %, acheter et garder -0,5 %, Mixte -1,2 %. En tête : Prudent. À surveiller : APPLE (Tendance ↓).
+Sur 24 h, le marché monte (+2,1 % en moyenne), +4,7 % sur 7 jours. Pas de direction claire (2 en hausse, 2 en baisse, 5 indécis) : les signaux sont rares, c'est normal. Prudent : 1 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 1 pari(s) ouvert(s) ces dernières 24 h (MICROSOFT Tendance ↓). Score : Prudent -1,9 %, Audacieux -2,0 %, acheter et garder +0,4 %, Mixte -0,7 %. En tête : Prudent. À surveiller : APPLE (Tendance ↓).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
@@ -32,8 +32,8 @@ Valeur : **979.51 €** (-2.05 %) · 30 paris terminés · 0 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **981.44 €** | 995.46 € |
-| Performance | **-1.86 %** | -0.45 % |
+| Valeur | **981.44 €** | 1004.35 € |
+| Performance | **-1.86 %** | +0.44 % |
 
 5 trades terminés · réussite 60 % · gain moyen -1.34 % par trade · chute max 2.3 %
 
@@ -51,9 +51,9 @@ Valeur : **979.51 €** (-2.05 %) · 30 paris terminés · 0 en cours
 
 ## Feu vert pour l'argent réel ?
 
-- ⬜ 90 jours de test en direct (11 j)
+- ⬜ 90 jours de test en direct (12 j)
 - ⬜ 30 paris terminés (5)
-- ⬜ Bat « acheter et garder » (-1.9 % / -0.5 %)
+- ⬜ Bat « acheter et garder » (-1.9 % / +0.4 %)
 - ⬜ En gain, frais compris (-1.9 %)
 - ✅ Chute max sous 15 % (2.3 %)
 
