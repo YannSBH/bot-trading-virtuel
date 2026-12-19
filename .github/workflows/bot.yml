@@ -68,6 +68,14 @@ jobs:
         run: |
           python traqueur/traqueur.py
           sed -i 's#<h1>📈 Bot de trading virtuel</h1>#&<div class="sous"><a href="traqueur/" style="color:var(--accent)">🕵️ Voir le Traqueur des meilleurs traders →</a></div>#' site/index.html
+      - name: Bot V2 (prudence renforcée, test séparé de la V1)
+        continue-on-error: true      # si la V2 échoue, la V1 continue normalement
+        run: |
+          python v2/bot_v2.py
+          python v2/dashboard_v2.py
+          cp icone-192.png icone-512.png site/v2/ || true
+          sed -i 's#<title>#<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><title>#' site/v2/index.html
+          sed -i 's#<h1>📈 Bot de trading virtuel</h1>#&<div class="sous"><a href="v2/" style="color:var(--accent)">🛡️ Voir le bot V2 →</a></div>#' site/index.html
       - name: Enregistrer les résultats
         run: |
           git config user.name "bot-trading"
