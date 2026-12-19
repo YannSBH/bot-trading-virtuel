@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 18/12/2026 à 16h27** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 19/12/2026 à 00h54** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché monte (+2,4 % en moyenne), +6,0 % sur 7 jours. Pas de direction claire (3 en hausse, 2 en baisse, 4 indécis) : les signaux sont rares, c'est normal. Prudent : 1 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 1 pari(s) ouvert(s) ces dernières 24 h (TESLA Cassure). Score : Prudent -1,9 %, Audacieux -2,1 %, acheter et garder +2,7 %, Mixte +0,4 %. En tête : Prudent.
+Sur 24 h, le marché monte (+4,0 % en moyenne), +6,4 % sur 7 jours. Pas de direction claire (3 en hausse, 1 en baisse, 5 indécis) : les signaux sont rares, c'est normal. Prudent : 1 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 1 pari(s) ouvert(s) ces dernières 24 h (TESLA Cassure). Score : Prudent -1,9 %, Audacieux -1,9 %, acheter et garder +3,4 %, Mixte +0,8 %. En tête : Prudent.
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **979.47 €** (-2.05 %) · 30 paris terminés · 1 en cours
+Valeur : **980.88 €** (-1.91 %) · 30 paris terminés · 1 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -32,8 +32,8 @@ Valeur : **979.47 €** (-2.05 %) · 30 paris terminés · 1 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **981.44 €** | 1027.29 € |
-| Performance | **-1.86 %** | +2.73 % |
+| Valeur | **981.44 €** | 1034.43 € |
+| Performance | **-1.86 %** | +3.44 % |
 
 5 trades terminés · réussite 60 % · gain moyen -1.34 % par trade · chute max 2.3 %
 
@@ -53,7 +53,7 @@ Valeur : **979.47 €** (-2.05 %) · 30 paris terminés · 1 en cours
 
 - ⬜ 90 jours de test en direct (12 j)
 - ⬜ 30 paris terminés (5)
-- ⬜ Bat « acheter et garder » (-1.9 % / +2.7 %)
+- ⬜ Bat « acheter et garder » (-1.9 % / +3.4 %)
 - ⬜ En gain, frais compris (-1.9 %)
 - ✅ Chute max sous 15 % (2.3 %)
 
