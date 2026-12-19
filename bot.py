@@ -44,6 +44,9 @@ GLISSEMENT = 0.001             # écart de prix défavorable par ordre (0,1 %)
 FRAIS_EMPRUNT = 0.0002         # pari à la baisse : frais d'emprunt Kraken (0,02 % à l'ouverture + 0,02 % toutes les 4 h)
 RISQUE_BASE = 0.015           # perte max acceptée par trade au départ : 1,5 % du capital
 POSITION_BASE = 0.30           # taille max d'une position au départ : 30 % du capital
+POSITION_PLAFOND = 0.50        # plafond absolu d'une position (la V2 le baisse à 20 %)
+EXPOSITION_MAX_SENS = None     # plafond d'exposition dans un même sens (V2 : 45 % ; None = pas de plafond, V1)
+PEUR_AUGMENTE_MISES = True     # V1 : peur extrême = mises x1,25 ; V2 : jamais d'augmentation
 MULT_MIN, MULT_MAX = 0.5, 2.0  # la mise grandit avec le portefeuille, jusqu'à x2 (et se réduit après des pertes)
 STOP_ATR = 2.0                 # stop-loss à 2 x la volatilité moyenne (ATR)
 OBJECTIF_ATR = 4.0             # objectif de gain à 4 x l'ATR (gain visé = 2 x risque)
@@ -122,7 +125,9 @@ def multiplicateur_peur(v):
     """Peur extrême : on mise un peu plus. Avidité extrême : un peu moins."""
     if v is None:
         return 1.0
-    return 1.25 if v <= 25 else 0.75 if v >= 75 else 1.0
+    if v <= 25:
+        return 1.25 if PEUR_AUGMENTE_MISES else 1.0
+    return 0.75 if v >= 75 else 1.0
 
 
 def charger_donnees(source=None):
@@ -352,7 +357,7 @@ def estimer(issues, t_decision, strategie):
 def niveau_mise(capital):
     """Plus le portefeuille grandit, plus le pourcentage misé augmente (et inversement)."""
     mult = min(MULT_MAX, max(MULT_MIN, capital / CAPITAL_INITIAL))
-    return mult, RISQUE_BASE * mult, min(0.5, POSITION_BASE * mult)
+    return mult, RISQUE_BASE * mult, min(POSITION_PLAFOND, POSITION_BASE * mult)
 
 
 def taille_position(capital, liquidites, prix, stop, est, mult_peur=1.0):
@@ -360,7 +365,7 @@ def taille_position(capital, liquidites, prix, stop, est, mult_peur=1.0):
     puis ajustée selon l'humeur du marché (Peur et Avidité)."""
     _, risque_max, position_max = niveau_mise(capital)
     risque = min(risque_max, est["kelly"] / 4) * mult_peur
-    position_max = min(0.5, position_max * mult_peur)
+    position_max = min(POSITION_PLAFOND, position_max * mult_peur)
     if risque <= 0:
         return 0.0
     distance = abs(prix - stop) / prix
@@ -422,12 +427,12 @@ def acheter_et_garder(etat, donnees, t):
     return CAPITAL_INITIAL * (sum(parts) / len(parts)) if parts else CAPITAL_INITIAL
 
 
-def avancer(etat, donnees, issues, audacieux=False):
-    """Traite toutes les bougies fermées après etat['dernier_t'].
+def avancer(etat, donnees, issues, audacieux=False, t_fin=None):
+    """Traite toutes les bougies fermées après etat['dernier_t'] (et jusqu'à t_fin si donné).
     audacieux=True : parie sur tous les signaux, mise fixe, sans filtre de probabilité."""
     max_pos = MAX_POSITIONS_AUDACIEUX if audacieux else MAX_POSITIONS
     temps = sorted({b["t"] for d in donnees.values() for b in d["b"]
-                    if b["t"] > etat["dernier_t"]})
+                    if b["t"] > etat["dernier_t"] and (t_fin is None or b["t"] <= t_fin)})
     for t in temps:
         # 1) sorties
         for a in list(etat["positions"]):
@@ -484,7 +489,17 @@ def avancer(etat, donnees, issues, audacieux=False):
                 else:
                     valeur = taille_position(capital, etat["liquidites"], d["c"][i], stop, est,
                                              multiplicateur_peur(peur))
-                if valeur > 0:
+                if valeur > 0 and EXPOSITION_MAX_SENS is not None and not audacieux:
+                    # Plafond d'exposition dans un même sens : les cryptos bougent
+                    # souvent ensemble, 4 paris à la baisse = un seul gros pari corrélé.
+                    sens_baisse = strat in BAISSE
+                    exposition = sum(p["cout"] for p in etat["positions"].values()
+                                     if (p.get("strategie") in BAISSE) == sens_baisse)
+                    reste = capital * EXPOSITION_MAX_SENS - exposition
+                    valeur = min(valeur, max(reste, 0.0) / (1 + FRAIS + GLISSEMENT))
+                    if valeur < 10:
+                        decision["raison"] = "plafond d'exposition atteint"
+                if valeur >= 10:
                     baisse = strat in BAISSE
                     prix = d["c"][i] * (1 - GLISSEMENT if baisse else 1 + GLISSEMENT)
                     cout = valeur * (1 + FRAIS + (FRAIS_EMPRUNT if baisse else 0))
@@ -495,7 +510,7 @@ def avancer(etat, donnees, issues, audacieux=False):
                         "p": est.get("p"), "esperance": est.get("esperance"),
                     }
                     decision["mise"] = round(cout, 2)
-                else:
+                elif "plafond" not in decision["raison"]:
                     decision["raison"] = "mise trop faible"
             etat["decisions"].append(decision)
         etat["decisions"] = etat["decisions"][-50:]
@@ -825,6 +840,19 @@ def ecrire_backtest(donnees, issues):
     t_debut = max(d["b"][CHAUFFE]["t"] for d in donnees.values())
     bt = avancer(etat_neuf(t_debut, donnees), donnees, issues)
     s = stats(bt)
+    # Contrôle anti sur-ajustement : le même test rejoué en deux moitiés séparées.
+    # Si une moitié s'effondre, les réglages tiennent peut-être surtout sur l'autre.
+    temps = sorted({b["t"] for d in donnees.values() for b in d["b"] if b["t"] >= t_debut})
+    t_milieu = temps[len(temps) // 2]
+    moitie1 = stats(avancer(etat_neuf(t_debut, donnees), donnees, issues, t_fin=t_milieu))
+    moitie2 = stats(avancer(etat_neuf(t_milieu, donnees), donnees, issues))
+    # Résultats par sens : d'où vient le gain, paris à la hausse ou à la baisse ?
+    sens = {}
+    for nom, test in (("Paris à la hausse", lambda x: x.get("strategie") not in BAISSE),
+                      ("Paris à la baisse", lambda x: x.get("strategie") in BAISSE)):
+        tr = [x for x in bt["trades"] if test(x)]
+        sens[nom] = (len(tr), 100 * sum(x["resultat"] > 0 for x in tr) / len(tr) if tr else 0,
+                     sum(x["resultat"] for x in tr))
     with open(F_BACKTEST, "w", encoding="utf-8") as f:
         f.write(f"""# 🔁 Test historique (backtest)
 
@@ -845,6 +873,20 @@ Signaux repérés au total (avant filtre de probabilité) : {len(issues)}
                 for v in stats_strategies(bt["trades"]).values()) + f"""
 
 ![Courbe](courbe_backtest.svg)
+
+## Contrôle en deux moitiés (anti sur-ajustement)
+
+| Période | Performance | Acheter et garder | Trades | Réussite | Chute max |
+|---|---|---|---|---|---|
+| Première moitié | {moitie1['perf']:+.2f} % | {moitie1['perf_bh']:+.2f} % | {moitie1['nb']} | {moitie1['reussite']:.0f} % | {moitie1['dd']:.1f} % |
+| Deuxième moitié | {moitie2['perf']:+.2f} % | {moitie2['perf_bh']:+.2f} % | {moitie2['nb']} | {moitie2['reussite']:.0f} % | {moitie2['dd']:.1f} % |
+
+## Par sens de pari
+
+| Sens | Paris | Réussite | Gains |
+|---|---|---|---|
+""" + "\n".join(f"| {nom} | {nb} | {reussite:.0f} % | {gains:+.2f} € |"
+                for nom, (nb, reussite, gains) in sens.items()) + f"""
 
 ⚠️ Un bon test historique ne garantit rien : seul le test en direct sur plusieurs mois compte.
 
