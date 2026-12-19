@@ -5,11 +5,11 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder | Mixte (50 % gardé) |
 |---|---|---|---|
-| Performance | **+17.09 %** | -12.22 % | +2.44 % |
-| Valeur finale | 1170.94 € | 877.81 € | 1024.38 € |
+| Performance | **+17.12 %** | -12.63 % | +2.25 % |
+| Valeur finale | 1171.23 € | 873.69 € | 1022.46 € |
 
 47 trades · réussite 43 % · gain moyen +1.05 % par trade · chute max 14.5 %
-Signaux repérés au total (avant filtre de probabilité) : 521
+Signaux repérés au total (avant filtre de probabilité) : 519
 
 | Stratégie | Paris | Réussite | Gains |
 |---|---|---|---|
@@ -20,6 +20,20 @@ Signaux repérés au total (avant filtre de probabilité) : 521
 | Cassure ↓ | 0 | 0 % | +0.00 € |
 
 ![Courbe](courbe_backtest.svg)
+
+## Contrôle en deux moitiés (anti sur-ajustement)
+
+| Période | Performance | Acheter et garder | Trades | Réussite | Chute max |
+|---|---|---|---|---|---|
+| Première moitié | -11.56 % | +29.46 % | 22 | 18 % | 12.4 % |
+| Deuxième moitié | +35.99 % | -31.96 % | 25 | 64 % | 8.2 % |
+
+## Par sens de pari
+
+| Sens | Paris | Réussite | Gains |
+|---|---|---|---|
+| Paris à la hausse | 19 | 21 % | -98.17 € |
+| Paris à la baisse | 28 | 57 % | +270.13 € |
 
 ⚠️ Un bon test historique ne garantit rien : seul le test en direct sur plusieurs mois compte.
 
