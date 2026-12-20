@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 20/12/2026 à 15h55** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 20/12/2026 à 19h21** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché baisse (-1,1 % en moyenne), +4,7 % sur 7 jours. Pas de direction claire (0 en hausse, 2 en baisse, 9 indécis) : les signaux sont rares, c'est normal. Humeur du marché : 13/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 1 signal(aux) analysé(s) en 24 h, aucun pari. Score : Prudent -2,3 %, Audacieux +2,6 %, acheter et garder +12,0 %, Mixte +4,9 %. En tête : Audacieux. À surveiller : OR (Tendance ↓).
+Sur 24 h, le marché stagne (+0,3 % en moyenne), +5,3 % sur 7 jours. Pas de direction claire (0 en hausse, 1 en baisse, 10 indécis) : les signaux sont rares, c'est normal. Humeur du marché : 13/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 1 signal(aux) analysé(s) en 24 h, aucun pari. Score : Prudent -2,3 %, Audacieux +2,7 %, acheter et garder +13,0 %, Mixte +5,3 %. En tête : Audacieux. À surveiller : LTC (Cassure).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **1026.27 €** (+2.63 %) · 22 paris terminés · 2 en cours
+Valeur : **1027.12 €** (+2.71 %) · 22 paris terminés · 2 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -17,14 +17,14 @@ Valeur : **1026.27 €** (+2.63 %) · 22 paris terminés · 2 en cours
 | Capital de départ | 1000.00 € |
 | Disponible | 643.40 € |
 | Engagé dans des paris en cours | 334.26 € |
-| **Valeur totale** | **976.48 € (-2.35 %)** |
+| **Valeur totale** | **976.41 € (-2.36 %)** |
 
 ## 💰 Gains accumulés
 
 | | |
 |---|---|
 | Gains encaissés (paris terminés) | **-22.34 €** |
-| Gains en cours (paris ouverts) | -1.17 € |
+| Gains en cours (paris ouverts) | -1.25 € |
 | Niveau de mise actuel | x0.98 → jusqu'à 1.46 % de risque et 29 % du portefeuille par pari |
 | Humeur du marché | 13/100 (Peur extrême) → mises x1.25 |
 
@@ -32,8 +32,8 @@ Valeur : **1026.27 €** (+2.63 %) · 22 paris terminés · 2 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **976.82 €** | 1120.35 € |
-| Performance | **-2.32 %** | +12.03 % |
+| Valeur | **976.74 €** | 1129.67 € |
+| Performance | **-2.33 %** | +12.97 % |
 
 6 trades terminés · réussite 0 % · gain moyen -2.93 % par trade · chute max 8.5 %
 
@@ -53,7 +53,7 @@ Valeur : **1026.27 €** (+2.63 %) · 22 paris terminés · 2 en cours
 
 - ⬜ 90 jours de test en direct (15 j)
 - ⬜ 30 paris terminés (6)
-- ⬜ Bat « acheter et garder » (-2.3 % / +12.0 %)
+- ⬜ Bat « acheter et garder » (-2.3 % / +13.0 %)
 - ⬜ En gain, frais compris (-2.3 %)
 - ✅ Chute max sous 15 % (8.5 %)
 
@@ -63,7 +63,7 @@ Valeur : **1026.27 €** (+2.63 %) · 22 paris terminés · 2 en cours
 
 | Actif | Stratégie | Ouvert | Entrée | Prix actuel | Stop | Objectif | Proba. estimée | Latent |
 |---|---|---|---|---|---|---|---|---|
-| OR | Tendance ↓ | 17/12 08h | 3412 | 3404 | 3466 | 3314 | 47 % | -1.17 € |
+| OR | Tendance ↓ | 17/12 08h | 3412 | 3404 | 3466 | 3314 | 47 % | -1.25 € |
 
 ## Dernières décisions
 
