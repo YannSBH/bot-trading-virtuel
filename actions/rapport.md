@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 19/12/2026 à 18h56** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 20/12/2026 à 00h44** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché monte (+0,7 % en moyenne), +6,3 % sur 7 jours. Pas de direction claire (4 en hausse, 0 en baisse, 5 indécis) : les signaux sont rares, c'est normal. Score : Prudent -1,9 %, Audacieux -1,9 %, acheter et garder +3,5 %, Mixte +0,8 %. En tête : Prudent.
+Sur 24 h, le marché stagne (-0,1 % en moyenne), +6,1 % sur 7 jours. 5 actifs sur 9 sont en tendance haussière : terrain favorable aux paris à la hausse. Score : Prudent -1,9 %, Audacieux -2,0 %, acheter et garder +3,3 %, Mixte +0,7 %. En tête : Prudent.
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **980.77 €** (-1.92 %) · 30 paris terminés · 1 en cours
+Valeur : **980.47 €** (-1.95 %) · 30 paris terminés · 1 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -32,8 +32,8 @@ Valeur : **980.77 €** (-1.92 %) · 30 paris terminés · 1 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **981.44 €** | 1034.82 € |
-| Performance | **-1.86 %** | +3.48 % |
+| Valeur | **981.44 €** | 1033.31 € |
+| Performance | **-1.86 %** | +3.33 % |
 
 5 trades terminés · réussite 60 % · gain moyen -1.34 % par trade · chute max 2.3 %
 
@@ -53,7 +53,7 @@ Valeur : **980.77 €** (-1.92 %) · 30 paris terminés · 1 en cours
 
 - ⬜ 90 jours de test en direct (13 j)
 - ⬜ 30 paris terminés (5)
-- ⬜ Bat « acheter et garder » (-1.9 % / +3.5 %)
+- ⬜ Bat « acheter et garder » (-1.9 % / +3.3 %)
 - ⬜ En gain, frais compris (-1.9 %)
 - ✅ Chute max sous 15 % (2.3 %)
 
