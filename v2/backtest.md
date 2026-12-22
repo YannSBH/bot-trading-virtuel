@@ -5,18 +5,18 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder | Mixte (50 % gardé) |
 |---|---|---|---|
-| Performance | **-1.00 %** | -41.67 % | -21.33 % |
-| Valeur finale | 990.03 € | 583.34 € | 786.68 € |
+| Performance | **-1.26 %** | -41.29 % | -21.27 % |
+| Valeur finale | 987.43 € | 587.15 € | 787.29 € |
 
-35 trades · réussite 40 % · gain moyen +0.02 % par trade · chute max 6.9 %
-Signaux repérés au total (avant filtre de probabilité) : 350
+36 trades · réussite 42 % · gain moyen +0.04 % par trade · chute max 6.9 %
+Signaux repérés au total (avant filtre de probabilité) : 352
 
 | Stratégie | Paris | Réussite | Gains |
 |---|---|---|---|
 | Tendance | 3 | 0 % | -16.33 € |
 | Cassure | 0 | 0 % | +0.00 € |
 | Rebond | 0 | 0 % | +0.00 € |
-| Tendance ↓ | 30 | 47 % | +13.13 € |
+| Tendance ↓ | 31 | 48 % | +15.00 € |
 | Cassure ↓ | 2 | 0 % | -10.65 € |
 
 ![Courbe](courbe_backtest.svg)
@@ -25,15 +25,15 @@ Signaux repérés au total (avant filtre de probabilité) : 350
 
 | Période | Performance | Acheter et garder | Trades | Réussite | Chute max |
 |---|---|---|---|---|---|
-| Première moitié | -3.18 % | -20.30 % | 14 | 21 % | 6.9 % |
-| Deuxième moitié | +2.12 % | -27.09 % | 20 | 50 % | 5.0 % |
+| Première moitié | -3.18 % | -20.58 % | 15 | 27 % | 6.9 % |
+| Deuxième moitié | +1.85 % | -26.39 % | 21 | 52 % | 5.0 % |
 
 ## Par sens de pari
 
 | Sens | Paris | Réussite | Gains |
 |---|---|---|---|
 | Paris à la hausse | 3 | 0 % | -16.33 € |
-| Paris à la baisse | 32 | 44 % | +2.48 € |
+| Paris à la baisse | 33 | 45 % | +4.35 € |
 
 ⚠️ Un bon test historique ne garantit rien : seul le test en direct sur plusieurs mois compte.
 
@@ -41,6 +41,7 @@ Signaux repérés au total (avant filtre de probabilité) : 350
 
 | Actif | Stratégie | Ouvert | Fermé | Mise | Résultat | Raison |
 |---|---|---|---|---|---|---|
+| OR | Tendance ↓ | 17/12 04h | 22/12 04h | 196 € | 🟢 +1.87 € (+0.9 %) | objectif |
 | BTC | Tendance ↓ | 17/12 16h | 18/12 20h | 87 € | 🔴 -5.19 € (-5.9 %) | stop-loss |
 | ADA | Tendance ↓ | 09/12 12h | 18/12 04h | 162 € | 🔴 -0.93 € (-0.6 %) | fin de baisse |
 | ETH | Tendance ↓ | 07/12 04h | 17/12 04h | 136 € | 🔴 -0.38 € (-0.3 %) | durée max |

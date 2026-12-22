@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 22/12/2026 à 07h20** (heure de Saint-Barth) · 11 actifs (cryptos + or — V2 prudence renforcée) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 22/12/2026 à 15h08** (heure de Saint-Barth) · 11 actifs (cryptos + or — V2 prudence renforcée) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché baisse (-3,9 % en moyenne), +4,1 % sur 7 jours. Pas de direction claire (1 en hausse, 3 en baisse, 7 indécis) : les signaux sont rares, c'est normal. Humeur du marché : 12/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 6 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 6 pari(s) ouvert(s) ces dernières 24 h (AVAX Cassure ↓, DOT Cassure ↓, XRP Cassure ↓). Score : Prudent +0,3 %, Audacieux +0,5 %, acheter et garder -5,8 %, Mixte -2,7 %. En tête : Audacieux. À surveiller : DOGE (Cassure).
+Sur 24 h, le marché baisse (-0,8 % en moyenne), +3,5 % sur 7 jours. Pas de direction claire (1 en hausse, 5 en baisse, 5 indécis) : les signaux sont rares, c'est normal. Humeur du marché : 12/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 4 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 4 pari(s) ouvert(s) ces dernières 24 h (ETH Cassure ↓, LINK Cassure ↓, OR Cassure ↓). Score : Prudent +0,1 %, Audacieux +0,5 %, acheter et garder -5,4 %, Mixte -2,6 %. En tête : Audacieux. À surveiller : LTC (Tendance).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **1005.32 €** (+0.53 %) · 1 paris terminés · 7 en cours
+Valeur : **1004.61 €** (+0.46 %) · 1 paris terminés · 8 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -17,14 +17,14 @@ Valeur : **1005.32 €** (+0.53 %) · 1 paris terminés · 7 en cours
 | Capital de départ | 1000.00 € |
 | Disponible | 800.71 € |
 | Engagé dans des paris en cours | 200.56 € |
-| **Valeur totale** | **1002.60 € (+0.26 %)** |
+| **Valeur totale** | **1000.17 € (+0.02 %)** |
 
 ## 💰 Gains accumulés
 
 | | |
 |---|---|
 | Gains encaissés (paris terminés) | **+1.27 €** |
-| Gains en cours (paris ouverts) | +1.33 € |
+| Gains en cours (paris ouverts) | -1.11 € |
 | Niveau de mise actuel | x1.00 → jusqu'à 1.00 % de risque et 20 % du portefeuille par pari |
 | Humeur du marché | 12/100 (Peur extrême) → mises x1.00 |
 
@@ -32,8 +32,8 @@ Valeur : **1005.32 €** (+0.53 %) · 1 paris terminés · 7 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **1003.12 €** | 942.13 € |
-| Performance | **+0.31 %** | -5.79 % |
+| Valeur | **1000.68 €** | 946.47 € |
+| Performance | **+0.07 %** | -5.35 % |
 
 1 trades terminés · réussite 100 % · gain moyen +0.63 % par trade · chute max 0.5 %
 
@@ -51,10 +51,10 @@ Valeur : **1005.32 €** (+0.53 %) · 1 paris terminés · 7 en cours
 
 ## Feu vert pour l'argent réel ?
 
-- ⬜ 90 jours de test en direct (2 j)
+- ⬜ 90 jours de test en direct (3 j)
 - ⬜ 30 paris terminés (1)
-- ✅ Bat « acheter et garder » (+0.3 % / -5.8 %)
-- ✅ En gain, frais compris (+0.3 %)
+- ✅ Bat « acheter et garder » (+0.1 % / -5.4 %)
+- ✅ En gain, frais compris (+0.1 %)
 - ✅ Chute max sous 15 % (0.5 %)
 
 **Pas encore d'argent réel** : toutes les cases doivent être cochées.
@@ -63,12 +63,13 @@ Valeur : **1005.32 €** (+0.53 %) · 1 paris terminés · 7 en cours
 
 | Actif | Stratégie | Ouvert | Entrée | Prix actuel | Stop | Objectif | Proba. estimée | Latent |
 |---|---|---|---|---|---|---|---|---|
-| BTC | Tendance ↓ | 20/12 20h | 4.261e+04 | 4.204e+04 | 4.437e+04 | 3.921e+04 | 46 % | +1.33 € |
+| BTC | Tendance ↓ | 20/12 20h | 4.261e+04 | 4.254e+04 | 4.437e+04 | 3.921e+04 | 46 % | -1.11 € |
 
 ## Dernières décisions
 
 | Quand | Actif | Stratégie | Signaux passés | Proba. gain | Espérance | Décision |
 |---|---|---|---|---|---|---|
+| 22/12 04h | LTC | Tendance | 52 | 17 % | -2.54 % | espérance négative — pas de mise |
 | 22/12 00h | OR | Cassure ↓ | 88 | 30 % | -0.77 % | espérance négative — pas de mise |
 | 22/12 00h | LINK | Cassure ↓ | 88 | 30 % | -0.77 % | espérance négative — pas de mise |
 | 22/12 00h | ETH | Cassure ↓ | 88 | 30 % | -0.77 % | espérance négative — pas de mise |
@@ -76,7 +77,6 @@ Valeur : **1005.32 €** (+0.53 %) · 1 paris terminés · 7 en cours
 | 21/12 04h | DOT | Cassure ↓ | 89 | 30 % | -0.78 % | espérance négative — pas de mise |
 | 21/12 04h | AVAX | Cassure ↓ | 89 | 30 % | -0.78 % | espérance négative — pas de mise |
 | 20/12 20h | OR | Tendance ↓ | 181 | 46 % | +0.56 % | feu vert — 201 € engagés |
-| 20/12 20h | BTC | Tendance ↓ | 181 | 46 % | +0.56 % | feu vert — 201 € engagés |
 
 ## Derniers trades
 
