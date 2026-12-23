@@ -5,17 +5,17 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder | Mixte (50 % gardé) |
 |---|---|---|---|
-| Performance | **-7.53 %** | -0.54 % | -4.04 % |
-| Valeur finale | 924.68 € | 994.57 € | 959.62 € |
+| Performance | **-7.23 %** | -0.03 % | -3.63 % |
+| Valeur finale | 927.74 € | 999.67 € | 963.70 € |
 
-31 trades · réussite 42 % · gain moyen -0.83 % par trade · chute max 9.8 %
-Signaux repérés au total (avant filtre de probabilité) : 323
+32 trades · réussite 44 % · gain moyen -0.77 % par trade · chute max 9.8 %
+Signaux repérés au total (avant filtre de probabilité) : 322
 
 | Stratégie | Paris | Réussite | Gains |
 |---|---|---|---|
 | Tendance | 23 | 39 % | -47.69 € |
 | Cassure | 0 | 0 % | +0.00 € |
-| Rebond | 8 | 50 % | -27.64 € |
+| Rebond | 9 | 56 % | -24.58 € |
 | Tendance ↓ | 0 | 0 % | +0.00 € |
 | Cassure ↓ | 0 | 0 % | +0.00 € |
 
@@ -25,14 +25,14 @@ Signaux repérés au total (avant filtre de probabilité) : 323
 
 | Période | Performance | Acheter et garder | Trades | Réussite | Chute max |
 |---|---|---|---|---|---|
-| Première moitié | -2.81 % | -2.11 % | 18 | 39 % | 5.8 % |
-| Deuxième moitié | -4.96 % | +1.34 % | 11 | 36 % | 5.6 % |
+| Première moitié | -2.90 % | -2.42 % | 18 | 39 % | 5.8 % |
+| Deuxième moitié | -4.63 % | +2.21 % | 12 | 42 % | 5.6 % |
 
 ## Par sens de pari
 
 | Sens | Paris | Réussite | Gains |
 |---|---|---|---|
-| Paris à la hausse | 31 | 42 % | -75.33 € |
+| Paris à la hausse | 32 | 44 % | -72.27 € |
 | Paris à la baisse | 0 | 0 % | +0.00 € |
 
 ⚠️ Un bon test historique ne garantit rien : seul le test en direct sur plusieurs mois compte.
@@ -41,6 +41,7 @@ Signaux repérés au total (avant filtre de probabilité) : 323
 
 | Actif | Stratégie | Ouvert | Fermé | Mise | Résultat | Raison |
 |---|---|---|---|---|---|---|
+| APPLE | Rebond | 15/12 12h | 16/12 04h | 257 € | 🟢 +3.06 € (+1.2 %) | objectif |
 | APPLE | Rebond | 14/12 16h | 15/12 08h | 259 € | 🔴 -5.55 € (-2.1 %) | stop-loss |
 | MICROSOFT | Rebond | 14/12 20h | 15/12 04h | 258 € | 🟢 +2.44 € (+0.9 %) | objectif |
 | GOOGLE | Rebond | 11/12 04h | 13/12 04h | 257 € | 🟢 +1.30 € (+0.5 %) | pas de rebond |

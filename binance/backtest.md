@@ -5,18 +5,18 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder | Mixte (50 % gardé) |
 |---|---|---|---|
-| Performance | **+17.29 %** | -17.01 % | +0.14 % |
-| Valeur finale | 1172.92 € | 829.86 € | 1001.39 € |
+| Performance | **+14.89 %** | -12.82 % | +1.04 % |
+| Valeur finale | 1148.93 € | 871.81 € | 1010.37 € |
 
-43 trades · réussite 44 % · gain moyen +1.01 % par trade · chute max 12.9 %
-Signaux repérés au total (avant filtre de probabilité) : 507
+44 trades · réussite 43 % · gain moyen +0.88 % par trade · chute max 12.9 %
+Signaux repérés au total (avant filtre de probabilité) : 511
 
 | Stratégie | Paris | Réussite | Gains |
 |---|---|---|---|
 | Tendance | 0 | 0 % | +0.00 € |
 | Cassure | 19 | 21 % | -98.33 € |
 | Rebond | 0 | 0 % | +0.00 € |
-| Tendance ↓ | 24 | 62 % | +268.06 € |
+| Tendance ↓ | 25 | 60 % | +243.92 € |
 | Cassure ↓ | 0 | 0 % | +0.00 € |
 
 ![Courbe](courbe_backtest.svg)
@@ -25,15 +25,15 @@ Signaux repérés au total (avant filtre de probabilité) : 507
 
 | Période | Performance | Acheter et garder | Trades | Réussite | Chute max |
 |---|---|---|---|---|---|
-| Première moitié | -9.83 % | +30.64 % | 19 | 21 % | 10.9 % |
-| Deuxième moitié | +32.77 % | -35.71 % | 24 | 62 % | 8.2 % |
+| Première moitié | -9.83 % | +32.02 % | 19 | 21 % | 10.9 % |
+| Deuxième moitié | +29.70 % | -33.20 % | 25 | 60 % | 8.7 % |
 
 ## Par sens de pari
 
 | Sens | Paris | Réussite | Gains |
 |---|---|---|---|
 | Paris à la hausse | 19 | 21 % | -98.33 € |
-| Paris à la baisse | 24 | 62 % | +268.06 € |
+| Paris à la baisse | 25 | 60 % | +243.92 € |
 
 ⚠️ Un bon test historique ne garantit rien : seul le test en direct sur plusieurs mois compte.
 
@@ -41,6 +41,7 @@ Signaux repérés au total (avant filtre de probabilité) : 507
 
 | Actif | Stratégie | Ouvert | Fermé | Mise | Résultat | Raison |
 |---|---|---|---|---|---|---|
+| BTC | Tendance ↓ | 20/12 20h | 22/12 16h | 513 € | 🔴 -24.14 € (-4.7 %) | stop-loss |
 | XRP | Tendance ↓ | 08/12 08h | 18/12 08h | 424 € | 🔴 -3.97 € (-0.9 %) | durée max |
 | ADA | Tendance ↓ | 08/12 08h | 18/12 04h | 415 € | 🔴 -4.88 € (-1.2 %) | fin de baisse |
 | ETH | Tendance ↓ | 07/12 04h | 17/12 04h | 340 € | 🔴 -0.03 € (-0.0 %) | durée max |
@@ -80,4 +81,3 @@ Signaux repérés au total (avant filtre de probabilité) : 507
 | ADA | Cassure | 08/09 08h | 08/09 20h | 271 € | 🔴 -15.02 € (-5.5 %) | stop-loss |
 | SOL | Cassure | 05/09 20h | 07/09 08h | 283 € | 🔴 -8.69 € (-3.1 %) | cassure ratée |
 | LTC | Cassure | 04/09 20h | 06/09 20h | 276 € | 🟢 +15.80 € (+5.7 %) | objectif |
-| DOGE | Cassure | 03/09 08h | 04/09 08h | 99 € | 🔴 -4.16 € (-4.2 %) | stop-loss |
