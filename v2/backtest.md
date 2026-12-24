@@ -5,18 +5,18 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder | Mixte (50 % gardé) |
 |---|---|---|---|
-| Performance | **-1.01 %** | -40.00 % | -20.51 % |
-| Valeur finale | 989.85 € | 600.02 € | 794.93 € |
+| Performance | **-1.76 %** | -39.83 % | -20.80 % |
+| Valeur finale | 982.35 € | 601.75 € | 792.05 € |
 
-33 trades · réussite 45 % · gain moyen +0.32 % par trade · chute max 6.3 %
-Signaux repérés au total (avant filtre de probabilité) : 343
+35 trades · réussite 43 % · gain moyen +0.07 % par trade · chute max 7.0 %
+Signaux repérés au total (avant filtre de probabilité) : 345
 
 | Stratégie | Paris | Réussite | Gains |
 |---|---|---|---|
 | Tendance | 3 | 0 % | -16.33 € |
 | Cassure | 0 | 0 % | +0.00 € |
 | Rebond | 0 | 0 % | +0.00 € |
-| Tendance ↓ | 30 | 50 % | +14.98 € |
+| Tendance ↓ | 32 | 47 % | -1.33 € |
 | Cassure ↓ | 0 | 0 % | +0.00 € |
 
 ![Courbe](courbe_backtest.svg)
@@ -25,15 +25,15 @@ Signaux repérés au total (avant filtre de probabilité) : 343
 
 | Période | Performance | Acheter et garder | Trades | Réussite | Chute max |
 |---|---|---|---|---|---|
-| Première moitié | -2.20 % | -21.10 % | 12 | 33 % | 4.8 % |
-| Deuxième moitié | +1.12 % | -24.29 % | 21 | 52 % | 6.3 % |
+| Première moitié | -1.76 % | -22.88 % | 12 | 33 % | 4.8 % |
+| Deuxième moitié | +0.33 % | -22.28 % | 21 | 43 % | 7.1 % |
 
 ## Par sens de pari
 
 | Sens | Paris | Réussite | Gains |
 |---|---|---|---|
 | Paris à la hausse | 3 | 0 % | -16.33 € |
-| Paris à la baisse | 30 | 50 % | +14.98 € |
+| Paris à la baisse | 32 | 47 % | -1.33 € |
 
 ⚠️ Un bon test historique ne garantit rien : seul le test en direct sur plusieurs mois compte.
 
@@ -41,6 +41,8 @@ Signaux repérés au total (avant filtre de probabilité) : 343
 
 | Actif | Stratégie | Ouvert | Fermé | Mise | Résultat | Raison |
 |---|---|---|---|---|---|---|
+| ADA | Tendance ↓ | 22/12 20h | 24/12 00h | 194 € | 🔴 -7.19 € (-3.7 %) | fin de baisse |
+| XRP | Tendance ↓ | 22/12 20h | 24/12 00h | 200 € | 🔴 -9.12 € (-4.6 %) | fin de baisse |
 | BTC | Tendance ↓ | 20/12 20h | 22/12 16h | 202 € | 🔴 -10.09 € (-5.0 %) | stop-loss |
 | OR | Tendance ↓ | 17/12 04h | 22/12 04h | 202 € | 🟢 +1.93 € (+0.9 %) | objectif |
 | BTC | Tendance ↓ | 17/12 16h | 18/12 20h | 84 € | 🔴 -4.96 € (-5.9 %) | stop-loss |
