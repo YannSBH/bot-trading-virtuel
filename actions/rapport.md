@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 24/12/2026 à 07h21** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 24/12/2026 à 14h38** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché monte (+0,9 % en moyenne), +6,9 % sur 7 jours. 7 actifs sur 9 sont en tendance haussière : terrain favorable aux paris à la hausse. Prudent : 2 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 1 pari(s) ouvert(s) ces dernières 24 h (SP500 Cassure). Score : Prudent -1,9 %, Audacieux -3,1 %, acheter et garder +4,5 %, Mixte +1,3 %. En tête : Prudent. À surveiller : MICROSOFT (Cassure).
+Sur 24 h, le marché monte (+1,4 % en moyenne), +5,4 % sur 7 jours. 7 actifs sur 9 sont en tendance haussière : terrain favorable aux paris à la hausse. Prudent : 3 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 1 pari(s) ouvert(s) ces dernières 24 h (SP500 Cassure). Score : Prudent -1,9 %, Audacieux -3,0 %, acheter et garder +4,9 %, Mixte +1,5 %. En tête : Prudent. À surveiller : MICROSOFT (Cassure).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **968.76 €** (-3.12 %) · 36 paris terminés · 5 en cours
+Valeur : **969.58 €** (-3.04 %) · 36 paris terminés · 5 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -32,8 +32,8 @@ Valeur : **968.76 €** (-3.12 %) · 36 paris terminés · 5 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **981.44 €** | 1045.42 € |
-| Performance | **-1.86 %** | +4.54 % |
+| Valeur | **981.44 €** | 1049.20 € |
+| Performance | **-1.86 %** | +4.92 % |
 
 5 trades terminés · réussite 60 % · gain moyen -1.34 % par trade · chute max 2.3 %
 
@@ -51,9 +51,9 @@ Valeur : **968.76 €** (-3.12 %) · 36 paris terminés · 5 en cours
 
 ## Feu vert pour l'argent réel ?
 
-- ⬜ 90 jours de test en direct (17 j)
+- ⬜ 90 jours de test en direct (18 j)
 - ⬜ 30 paris terminés (5)
-- ⬜ Bat « acheter et garder » (-1.9 % / +4.5 %)
+- ⬜ Bat « acheter et garder » (-1.9 % / +4.9 %)
 - ⬜ En gain, frais compris (-1.9 %)
 - ✅ Chute max sous 15 % (2.3 %)
 
@@ -67,14 +67,14 @@ _Aucune position ouverte._
 
 | Quand | Actif | Stratégie | Signaux passés | Proba. gain | Espérance | Décision |
 |---|---|---|---|---|---|---|
+| 24/12 08h | SP500 | Cassure | 64 | 26 % | -0.93 % | espérance négative — pas de mise |
+| 24/12 08h | META | Cassure | 64 | 26 % | -0.93 % | espérance négative — pas de mise |
 | 23/12 12h | SP500 | Cassure | 66 | 28 % | -0.87 % | espérance négative — pas de mise |
 | 23/12 08h | NASDAQ | Tendance | 70 | 46 % | -0.13 % | espérance négative — pas de mise |
 | 23/12 00h | NASDAQ | Tendance | 71 | 47 % | -0.11 % | espérance négative — pas de mise |
 | 22/12 20h | META | Cassure | 66 | 28 % | -0.87 % | espérance négative — pas de mise |
 | 22/12 12h | TESLA | Tendance | 72 | 47 % | -0.11 % | espérance négative — pas de mise |
 | 22/12 08h | AMAZON | Cassure | 65 | 28 % | -0.86 % | espérance négative — pas de mise |
-| 22/12 00h | NVIDIA | Cassure ↓ | 43 | 27 % | -1.09 % | espérance négative — pas de mise |
-| 21/12 20h | SP500 | Cassure | 64 | 27 % | -0.84 % | espérance négative — pas de mise |
 
 ## Derniers trades
 

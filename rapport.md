@@ -1,30 +1,30 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 24/12/2026 à 07h20** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 24/12/2026 à 14h38** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché monte (+1,6 % en moyenne), +4,7 % sur 7 jours. Pas de direction claire (1 en hausse, 3 en baisse, 7 indécis) : les signaux sont rares, c'est normal. Humeur du marché : 13/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 1 signal(aux) analysé(s) en 24 h, aucun pari. Score : Prudent -2,7 %, Audacieux -4,3 %, acheter et garder -10,0 %, Mixte -6,4 %. En tête : Prudent. À surveiller : LTC (Tendance).
+Sur 24 h, le marché monte (+4,8 % en moyenne), +4,7 % sur 7 jours. Pas de direction claire (1 en hausse, 2 en baisse, 8 indécis) : les signaux sont rares, c'est normal. Humeur du marché : 13/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 1 pari(s) ouvert(s) ces dernières 24 h (OR Tendance ↓). Audacieux : 1 pari(s) ouvert(s) ces dernières 24 h (OR Tendance ↓). Score : Prudent -2,8 %, Audacieux -4,3 %, acheter et garder -8,3 %, Mixte -5,6 %. En tête : Prudent. À surveiller : OR (Tendance ↓).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **957.24 €** (-4.28 %) · 44 paris terminés · 1 en cours
+Valeur : **956.55 €** (-4.35 %) · 44 paris terminés · 2 en cours
 
 ## 👛 Portefeuille Prudent
 
 | | |
 |---|---|
 | Capital de départ | 1000.00 € |
-| Disponible | 972.93 € |
-| Engagé dans des paris en cours | 0.00 € |
-| **Valeur totale** | **972.93 € (-2.71 %)** |
+| Disponible | 616.96 € |
+| Engagé dans des paris en cours | 355.97 € |
+| **Valeur totale** | **970.66 € (-2.93 %)** |
 
 ## 💰 Gains accumulés
 
 | | |
 |---|---|
 | Gains encaissés (paris terminés) | **-27.06 €** |
-| Gains en cours (paris ouverts) | +0.00 € |
+| Gains en cours (paris ouverts) | -2.27 € |
 | Niveau de mise actuel | x0.97 → jusqu'à 1.46 % de risque et 29 % du portefeuille par pari |
 | Humeur du marché | 13/100 (Peur extrême) → mises x1.25 |
 
@@ -32,10 +32,10 @@ Valeur : **957.24 €** (-4.28 %) · 44 paris terminés · 1 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **972.93 €** | 900.00 € |
-| Performance | **-2.71 %** | -10.00 % |
+| Valeur | **971.58 €** | 916.68 € |
+| Performance | **-2.84 %** | -8.33 % |
 
-17 trades terminés · réussite 35 % · gain moyen -0.92 % par trade · chute max 12.4 %
+17 trades terminés · réussite 35 % · gain moyen -0.92 % par trade · chute max 12.5 %
 
 ![Courbe](courbe.svg)
 
@@ -51,22 +51,25 @@ Valeur : **957.24 €** (-4.28 %) · 44 paris terminés · 1 en cours
 
 ## Feu vert pour l'argent réel ?
 
-- ⬜ 90 jours de test en direct (22 j)
+- ⬜ 90 jours de test en direct (23 j)
 - ⬜ 30 paris terminés (17)
-- ✅ Bat « acheter et garder » (-2.7 % / -10.0 %)
-- ⬜ En gain, frais compris (-2.7 %)
-- ✅ Chute max sous 15 % (12.4 %)
+- ✅ Bat « acheter et garder » (-2.8 % / -8.3 %)
+- ⬜ En gain, frais compris (-2.8 %)
+- ✅ Chute max sous 15 % (12.5 %)
 
 **Pas encore d'argent réel** : toutes les cases doivent être cochées.
 
 ## Positions ouvertes
 
-_Aucune position ouverte._
+| Actif | Stratégie | Ouvert | Entrée | Prix actuel | Stop | Objectif | Proba. estimée | Latent |
+|---|---|---|---|---|---|---|---|---|
+| OR | Tendance ↓ | 24/12 08h | 3367 | 3371 | 3409 | 3295 | 47 % | -2.27 € |
 
 ## Dernières décisions
 
 | Quand | Actif | Stratégie | Signaux passés | Proba. gain | Espérance | Décision |
 |---|---|---|---|---|---|---|
+| 24/12 08h | OR | Tendance ↓ | 190 | 47 % | +0.50 % | feu vert — 356 € engagés |
 | 23/12 12h | LTC | Tendance | 40 | 14 % | -2.70 % | espérance négative — pas de mise |
 | 22/12 20h | ADA | Tendance ↓ | 190 | 48 % | +0.61 % | feu vert — 368 € engagés |
 | 22/12 20h | XRP | Tendance ↓ | 190 | 48 % | +0.61 % | feu vert — 379 € engagés |
@@ -74,7 +77,6 @@ _Aucune position ouverte._
 | 22/12 04h | LTC | Tendance | 52 | 17 % | -2.54 % | espérance négative — pas de mise |
 | 22/12 00h | LINK | Cassure ↓ | 88 | 30 % | -0.77 % | espérance négative — pas de mise |
 | 22/12 00h | ETH | Cassure ↓ | 88 | 30 % | -0.77 % | espérance négative — pas de mise |
-| 21/12 08h | XRP | Cassure ↓ | 89 | 30 % | -0.78 % | espérance négative — pas de mise |
 
 ## Derniers trades
 
