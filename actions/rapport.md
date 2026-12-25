@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 25/12/2026 à 11h38** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 25/12/2026 à 17h15** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché stagne (+0,1 % en moyenne), +4,3 % sur 7 jours. 7 actifs sur 9 sont en tendance haussière : terrain favorable aux paris à la hausse. Prudent : 5 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 1 pari(s) ouvert(s) ces dernières 24 h (APPLE Cassure). Score : Prudent -1,9 %, Audacieux -3,2 %, acheter et garder +4,7 %, Mixte +1,4 %. En tête : Prudent. À surveiller : TESLA (Tendance).
+Sur 24 h, le marché stagne (-0,0 % en moyenne), +1,8 % sur 7 jours. 7 actifs sur 9 sont en tendance haussière : terrain favorable aux paris à la hausse. Prudent : 2 signal(aux) analysé(s) en 24 h, aucun pari. Score : Prudent -1,9 %, Audacieux -3,2 %, acheter et garder +4,6 %, Mixte +1,4 %. En tête : Prudent. À surveiller : TESLA (Tendance).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **968.43 €** (-3.16 %) · 36 paris terminés · 6 en cours
+Valeur : **967.79 €** (-3.22 %) · 36 paris terminés · 6 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -32,8 +32,8 @@ Valeur : **968.43 €** (-3.16 %) · 36 paris terminés · 6 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **981.44 €** | 1047.22 € |
-| Performance | **-1.86 %** | +4.72 % |
+| Valeur | **981.44 €** | 1045.73 € |
+| Performance | **-1.86 %** | +4.57 % |
 
 5 trades terminés · réussite 60 % · gain moyen -1.34 % par trade · chute max 2.3 %
 
@@ -51,9 +51,9 @@ Valeur : **968.43 €** (-3.16 %) · 36 paris terminés · 6 en cours
 
 ## Feu vert pour l'argent réel ?
 
-- ⬜ 90 jours de test en direct (18 j)
+- ⬜ 90 jours de test en direct (19 j)
 - ⬜ 30 paris terminés (5)
-- ⬜ Bat « acheter et garder » (-1.9 % / +4.7 %)
+- ⬜ Bat « acheter et garder » (-1.9 % / +4.6 %)
 - ⬜ En gain, frais compris (-1.9 %)
 - ✅ Chute max sous 15 % (2.3 %)
 
