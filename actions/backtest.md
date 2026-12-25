@@ -5,17 +5,17 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder | Mixte (50 % gardé) |
 |---|---|---|---|
-| Performance | **-8.77 %** | -0.30 % | -4.53 % |
-| Valeur finale | 912.33 € | 997.00 € | 954.66 € |
+| Performance | **-8.34 %** | -0.17 % | -4.25 % |
+| Valeur finale | 916.63 € | 998.33 € | 957.48 € |
 
-25 trades · réussite 32 % · gain moyen -1.28 % par trade · chute max 9.5 %
-Signaux repérés au total (avant filtre de probabilité) : 309
+24 trades · réussite 33 % · gain moyen -1.27 % par trade · chute max 9.1 %
+Signaux repérés au total (avant filtre de probabilité) : 308
 
 | Stratégie | Paris | Réussite | Gains |
 |---|---|---|---|
-| Tendance | 16 | 19 % | -63.91 € |
+| Tendance | 15 | 20 % | -59.39 € |
 | Cassure | 0 | 0 % | +0.00 € |
-| Rebond | 9 | 56 % | -23.74 € |
+| Rebond | 9 | 56 % | -23.98 € |
 | Tendance ↓ | 0 | 0 % | +0.00 € |
 | Cassure ↓ | 0 | 0 % | +0.00 € |
 
@@ -25,14 +25,14 @@ Signaux repérés au total (avant filtre de probabilité) : 309
 
 | Période | Performance | Acheter et garder | Trades | Réussite | Chute max |
 |---|---|---|---|---|---|
-| Première moitié | -4.54 % | -2.11 % | 13 | 23 % | 5.6 % |
-| Deuxième moitié | -4.63 % | +1.71 % | 12 | 42 % | 5.6 % |
+| Première moitié | -4.54 % | -1.89 % | 13 | 23 % | 5.6 % |
+| Deuxième moitié | -4.16 % | +1.64 % | 11 | 45 % | 5.0 % |
 
 ## Par sens de pari
 
 | Sens | Paris | Réussite | Gains |
 |---|---|---|---|
-| Paris à la hausse | 25 | 32 % | -87.65 € |
+| Paris à la hausse | 24 | 33 % | -83.37 € |
 | Paris à la baisse | 0 | 0 % | +0.00 € |
 
 ⚠️ Un bon test historique ne garantit rien : seul le test en direct sur plusieurs mois compte.
@@ -41,17 +41,16 @@ Signaux repérés au total (avant filtre de probabilité) : 309
 
 | Actif | Stratégie | Ouvert | Fermé | Mise | Résultat | Raison |
 |---|---|---|---|---|---|---|
-| APPLE | Rebond | 15/12 12h | 16/12 04h | 249 € | 🟢 +2.96 € (+1.2 %) | objectif |
-| APPLE | Rebond | 14/12 16h | 15/12 08h | 250 € | 🔴 -5.37 € (-2.1 %) | stop-loss |
-| MICROSOFT | Rebond | 14/12 20h | 15/12 04h | 250 € | 🟢 +2.36 € (+0.9 %) | objectif |
-| GOOGLE | Rebond | 11/12 04h | 13/12 04h | 249 € | 🟢 +1.26 € (+0.5 %) | pas de rebond |
-| TESLA | Rebond | 10/12 00h | 12/12 00h | 250 € | 🟢 +0.33 € (+0.1 %) | pas de rebond |
-| TESLA | Rebond | 07/12 20h | 09/12 16h | 235 € | 🔴 -14.47 € (-6.2 %) | stop-loss |
-| MICROSOFT | Rebond | 04/12 08h | 06/12 08h | 260 € | 🔴 -4.64 € (-1.8 %) | pas de rebond |
-| MICROSOFT | Rebond | 03/12 16h | 04/12 04h | 265 € | 🔴 -8.42 € (-3.2 %) | stop-loss |
-| META | Rebond | 21/11 20h | 23/11 00h | 264 € | 🟢 +2.25 € (+0.8 %) | rebond atteint |
-| SP500 | Tendance | 14/11 16h | 16/11 12h | 274 € | 🔴 -4.53 € (-1.6 %) | stop-loss |
-| TESLA | Tendance | 14/11 20h | 16/11 08h | 273 € | 🔴 -8.18 € (-3.0 %) | stop-loss |
+| APPLE | Rebond | 15/12 12h | 16/12 04h | 251 € | 🟢 +2.99 € (+1.2 %) | objectif |
+| APPLE | Rebond | 14/12 16h | 15/12 08h | 253 € | 🔴 -5.42 € (-2.1 %) | stop-loss |
+| MICROSOFT | Rebond | 14/12 20h | 15/12 04h | 252 € | 🟢 +2.38 € (+0.9 %) | objectif |
+| GOOGLE | Rebond | 11/12 04h | 13/12 04h | 251 € | 🟢 +1.27 € (+0.5 %) | pas de rebond |
+| TESLA | Rebond | 10/12 00h | 12/12 00h | 252 € | 🟢 +0.33 € (+0.1 %) | pas de rebond |
+| TESLA | Rebond | 07/12 20h | 09/12 16h | 237 € | 🔴 -14.61 € (-6.2 %) | stop-loss |
+| MICROSOFT | Rebond | 04/12 08h | 06/12 08h | 263 € | 🔴 -4.69 € (-1.8 %) | pas de rebond |
+| MICROSOFT | Rebond | 03/12 16h | 04/12 04h | 267 € | 🔴 -8.50 € (-3.2 %) | stop-loss |
+| META | Rebond | 21/11 20h | 23/11 00h | 266 € | 🟢 +2.27 € (+0.8 %) | rebond atteint |
+| TESLA | Tendance | 14/11 20h | 16/11 08h | 274 € | 🔴 -8.19 € (-3.0 %) | stop-loss |
 | AMAZON | Tendance | 14/11 16h | 16/11 08h | 274 € | 🔴 -5.83 € (-2.1 %) | stop-loss |
 | APPLE | Tendance | 06/11 08h | 11/11 08h | 272 € | 🟢 +5.60 € (+2.1 %) | durée max |
 | MICROSOFT | Tendance | 06/11 04h | 11/11 04h | 270 € | 🟢 +0.69 € (+0.3 %) | durée max |

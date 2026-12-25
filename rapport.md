@@ -1,41 +1,41 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 25/12/2026 à 01h42** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 25/12/2026 à 11h37** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché monte (+2,1 % en moyenne), +5,1 % sur 7 jours. Pas de direction claire (1 en hausse, 2 en baisse, 8 indécis) : les signaux sont rares, c'est normal. Humeur du marché : 15/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 2 pari(s) ouvert(s) ces dernières 24 h (OR Tendance ↓, DOT Tendance ↓). Audacieux : 2 pari(s) ouvert(s) ces dernières 24 h (OR Tendance ↓, DOT Tendance ↓). Score : Prudent -3,8 %, Audacieux -4,6 %, acheter et garder -9,1 %, Mixte -6,4 %. En tête : Prudent. À surveiller : OR (Tendance ↓).
+Sur 24 h, le marché monte (+2,0 % en moyenne), +7,3 % sur 7 jours. Pas de direction claire (1 en hausse, 1 en baisse, 9 indécis) : les signaux sont rares, c'est normal. Humeur du marché : 15/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 2 pari(s) ouvert(s) ces dernières 24 h (OR Tendance ↓, DOT Tendance ↓). Audacieux : 2 pari(s) ouvert(s) ces dernières 24 h (OR Tendance ↓, DOT Tendance ↓). Score : Prudent -5,0 %, Audacieux -4,9 %, acheter et garder -7,7 %, Mixte -6,4 %. En tête : Audacieux. À surveiller : LTC (Tendance).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **954.20 €** (-4.58 %) · 44 paris terminés · 3 en cours
+Valeur : **951.02 €** (-4.90 %) · 45 paris terminés · 2 en cours
 
 ## 👛 Portefeuille Prudent
 
 | | |
 |---|---|
 | Capital de départ | 1000.00 € |
-| Disponible | 262.19 € |
-| Engagé dans des paris en cours | 710.74 € |
-| **Valeur totale** | **960.58 € (-3.94 %)** |
+| Disponible | 596.46 € |
+| Engagé dans des paris en cours | 355.97 € |
+| **Valeur totale** | **948.98 € (-5.10 %)** |
 
 ## 💰 Gains accumulés
 
 | | |
 |---|---|
-| Gains encaissés (paris terminés) | **-27.06 €** |
-| Gains en cours (paris ouverts) | -12.35 € |
-| Niveau de mise actuel | x0.96 → jusqu'à 1.44 % de risque et 29 % du portefeuille par pari |
+| Gains encaissés (paris terminés) | **-47.56 €** |
+| Gains en cours (paris ouverts) | -3.46 € |
+| Niveau de mise actuel | x0.95 → jusqu'à 1.42 % de risque et 28 % du portefeuille par pari |
 | Humeur du marché | 15/100 (Peur extrême) → mises x1.25 |
 
 ## 📈 Comparaison
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **962.44 €** | 908.63 € |
-| Performance | **-3.76 %** | -9.14 % |
+| Valeur | **949.90 €** | 922.53 € |
+| Performance | **-5.01 %** | -7.75 % |
 
-17 trades terminés · réussite 35 % · gain moyen -0.92 % par trade · chute max 13.3 %
+18 trades terminés · réussite 33 % · gain moyen -1.19 % par trade · chute max 14.4 %
 
 ![Courbe](courbe.svg)
 
@@ -46,16 +46,16 @@ Valeur : **954.20 €** (-4.58 %) · 44 paris terminés · 3 en cours
 | Tendance | 0 | 0 % | +0.00 € |
 | Cassure | 0 | 0 % | +0.00 € |
 | Rebond | 0 | 0 % | +0.00 € |
-| Tendance ↓ | 17 | 35 % | -27.06 € |
+| Tendance ↓ | 18 | 33 % | -47.56 € |
 | Cassure ↓ | 0 | 0 % | +0.00 € |
 
 ## Feu vert pour l'argent réel ?
 
-- ⬜ 90 jours de test en direct (23 j)
-- ⬜ 30 paris terminés (17)
-- ✅ Bat « acheter et garder » (-3.8 % / -9.1 %)
-- ⬜ En gain, frais compris (-3.8 %)
-- ✅ Chute max sous 15 % (13.3 %)
+- ⬜ 90 jours de test en direct (24 j)
+- ⬜ 30 paris terminés (18)
+- ✅ Bat « acheter et garder » (-5.0 % / -7.7 %)
+- ⬜ En gain, frais compris (-5.0 %)
+- ✅ Chute max sous 15 % (14.4 %)
 
 **Pas encore d'argent réel** : toutes les cases doivent être cochées.
 
@@ -63,8 +63,7 @@ Valeur : **954.20 €** (-4.58 %) · 44 paris terminés · 3 en cours
 
 | Actif | Stratégie | Ouvert | Entrée | Prix actuel | Stop | Objectif | Proba. estimée | Latent |
 |---|---|---|---|---|---|---|---|---|
-| OR | Tendance ↓ | 24/12 08h | 3367 | 3374 | 3409 | 3295 | 47 % | -2.83 € |
-| DOT | Tendance ↓ | 24/12 12h | 0.5133 | 0.5241 | 0.5392 | 0.4629 | 47 % | -9.52 € |
+| OR | Tendance ↓ | 24/12 08h | 3367 | 3379 | 3409 | 3295 | 47 % | -3.46 € |
 
 ## Dernières décisions
 
@@ -83,6 +82,7 @@ Valeur : **954.20 €** (-4.58 %) · 44 paris terminés · 3 en cours
 
 | Actif | Stratégie | Ouvert | Fermé | Mise | Résultat | Raison |
 |---|---|---|---|---|---|---|
+| DOT | Tendance ↓ | 24/12 12h | 25/12 04h | 355 € | 🔴 -20.50 € (-5.8 %) | stop-loss |
 | ADA | Tendance ↓ | 22/12 20h | 24/12 00h | 368 € | 🔴 -13.62 € (-3.7 %) | fin de baisse |
 | XRP | Tendance ↓ | 22/12 20h | 24/12 00h | 379 € | 🔴 -17.27 € (-4.6 %) | fin de baisse |
 | BTC | Tendance ↓ | 20/12 20h | 22/12 16h | 390 € | 🔴 -19.50 € (-5.0 %) | stop-loss |
@@ -97,7 +97,6 @@ Valeur : **954.20 €** (-4.58 %) · 44 paris terminés · 3 en cours
 | LTC | Tendance ↓ | 08/12 08h | 11/12 00h | 32 € | 🔴 -2.28 € (-7.2 %) | stop-loss |
 | XRP | Tendance ↓ | 08/12 08h | 09/12 08h | 384 € | 🔴 -26.64 € (-6.9 %) | stop-loss |
 | DOT | Tendance ↓ | 03/12 12h | 04/12 16h | 303 € | 🟢 +39.79 € (+13.2 %) | objectif |
-| ETH | Tendance ↓ | 02/12 16h | 03/12 04h | 248 € | 🟢 +16.72 € (+6.8 %) | objectif |
 
 ---
 Test historique sur ~4 mois : voir [backtest.md](backtest.md) · Journal complet : [journal.csv](journal.csv)
