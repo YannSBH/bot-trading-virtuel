@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 27/12/2026 à 11h15** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 27/12/2026 à 16h32** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché stagne (+0,1 % en moyenne), +1,3 % sur 7 jours. 7 actifs sur 9 sont en tendance haussière : terrain favorable aux paris à la hausse. Prudent : 1 signal(aux) analysé(s) en 24 h, aucun pari. Score : Prudent -1,9 %, Audacieux -3,3 %, acheter et garder +4,7 %, Mixte +1,4 %. En tête : Prudent. À surveiller : TESLA (Tendance).
+Sur 24 h, le marché stagne (+0,2 % en moyenne), +1,3 % sur 7 jours. 7 actifs sur 9 sont en tendance haussière : terrain favorable aux paris à la hausse. Prudent : 1 signal(aux) analysé(s) en 24 h, aucun pari. Score : Prudent -1,9 %, Audacieux -3,3 %, acheter et garder +4,7 %, Mixte +1,4 %. En tête : Prudent. À surveiller : MICROSOFT (Cassure).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **967.06 €** (-3.29 %) · 37 paris terminés · 5 en cours
+Valeur : **966.86 €** (-3.31 %) · 38 paris terminés · 4 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -32,8 +32,8 @@ Valeur : **967.06 €** (-3.29 %) · 37 paris terminés · 5 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **981.44 €** | 1046.81 € |
-| Performance | **-1.86 %** | +4.68 % |
+| Valeur | **981.44 €** | 1047.39 € |
+| Performance | **-1.86 %** | +4.74 % |
 
 5 trades terminés · réussite 60 % · gain moyen -1.34 % par trade · chute max 2.3 %
 
@@ -51,7 +51,7 @@ Valeur : **967.06 €** (-3.29 %) · 37 paris terminés · 5 en cours
 
 ## Feu vert pour l'argent réel ?
 
-- ⬜ 90 jours de test en direct (20 j)
+- ⬜ 90 jours de test en direct (21 j)
 - ⬜ 30 paris terminés (5)
 - ⬜ Bat « acheter et garder » (-1.9 % / +4.7 %)
 - ⬜ En gain, frais compris (-1.9 %)
