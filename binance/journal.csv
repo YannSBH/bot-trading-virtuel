@@ -9,3 +9,4 @@ BTC,tendance_baisse,20/12 20h,22/12 16h,42600.6367,44373.5837,358.37,-16.86,-4.7
 XRP,tendance_baisse,22/12 20h,24/12 00h,0.7117,0.7387,349.42,-14.88,-4.26,fin de baisse
 ADA,tendance_baisse,22/12 20h,24/12 04h,0.1176,0.1221,276.9,-11.98,-4.32,fin de baisse
 OR,tendance_baisse,17/12 08h,27/12 08h,3411.7669,3381.3137,334.26,-2.09,-0.62,durée max
+OR,tendance_baisse,27/12 16h,27/12 20h,3359.5844,3383.261,332.2,-3.47,-1.05,stop-loss
