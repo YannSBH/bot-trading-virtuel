@@ -1,41 +1,41 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 30/12/2026 à 17h57** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 31/12/2026 à 01h59** (heure de Saint-Barth) · 11 actifs (cryptos + or) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché monte (+0,5 % en moyenne), -2,2 % sur 7 jours. 8 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 10/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 2 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 1 pari(s) ouvert(s) ces dernières 24 h (ADA Tendance ↓). Score : Prudent -3,0 %, Audacieux -5,1 %, acheter et garder -13,3 %, Mixte -8,1 %. En tête : Prudent. À surveiller : DOT (Tendance ↓).
+Sur 24 h, le marché monte (+5,2 % en moyenne), +1,9 % sur 7 jours. 8 actifs sur 11 sont en tendance baissière : terrain favorable aux paris à la baisse. Humeur du marché : 19/100 (peur extrême). Historiquement, ces périodes de panique précèdent souvent des rebonds. Prudent : 2 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 2 pari(s) ouvert(s) ces dernières 24 h (ADA Tendance ↓, ETH Cassure). Score : Prudent -6,8 %, Audacieux -7,3 %, acheter et garder -9,4 %, Mixte -8,1 %. En tête : Prudent. À surveiller : SOL (Cassure).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **949.44 €** (-5.06 %) · 50 paris terminés · 6 en cours
+Valeur : **926.62 €** (-7.34 %) · 54 paris terminés · 3 en cours
 
 ## 👛 Portefeuille Prudent
 
 | | |
 |---|---|
 | Capital de départ | 1000.00 € |
-| Disponible | 0.20 € |
-| Engagé dans des paris en cours | 952.23 € |
-| **Valeur totale** | **967.96 € (-3.20 %)** |
+| Disponible | 245.23 € |
+| Engagé dans des paris en cours | 695.36 € |
+| **Valeur totale** | **929.78 € (-7.02 %)** |
 
 ## 💰 Gains accumulés
 
 | | |
 |---|---|
-| Gains encaissés (paris terminés) | **-47.56 €** |
-| Gains en cours (paris ouverts) | +15.53 € |
-| Niveau de mise actuel | x0.97 → jusqu'à 1.45 % de risque et 29 % du portefeuille par pari |
-| Humeur du marché | 10/100 (Peur extrême) → mises x1.25 |
+| Gains encaissés (paris terminés) | **-59.40 €** |
+| Gains en cours (paris ouverts) | -10.81 € |
+| Niveau de mise actuel | x0.93 → jusqu'à 1.39 % de risque et 28 % du portefeuille par pari |
+| Humeur du marché | 19/100 (Peur extrême) → mises x1.25 |
 
 ## 📈 Comparaison
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **970.36 €** | 867.02 € |
-| Performance | **-2.96 %** | -13.30 % |
+| Valeur | **931.59 €** | 906.38 € |
+| Performance | **-6.84 %** | -9.36 % |
 
-18 trades terminés · réussite 33 % · gain moyen -1.19 % par trade · chute max 14.5 %
+19 trades terminés · réussite 32 % · gain moyen -1.37 % par trade · chute max 16.1 %
 
 ![Courbe](courbe.svg)
 
@@ -46,16 +46,16 @@ Valeur : **949.44 €** (-5.06 %) · 50 paris terminés · 6 en cours
 | Tendance | 0 | 0 % | +0.00 € |
 | Cassure | 0 | 0 % | +0.00 € |
 | Rebond | 0 | 0 % | +0.00 € |
-| Tendance ↓ | 18 | 33 % | -47.56 € |
+| Tendance ↓ | 19 | 32 % | -59.40 € |
 | Cassure ↓ | 0 | 0 % | +0.00 € |
 
 ## Feu vert pour l'argent réel ?
 
 - ⬜ 90 jours de test en direct (29 j)
-- ⬜ 30 paris terminés (18)
-- ✅ Bat « acheter et garder » (-3.0 % / -13.3 %)
-- ⬜ En gain, frais compris (-3.0 %)
-- ✅ Chute max sous 15 % (14.5 %)
+- ⬜ 30 paris terminés (19)
+- ✅ Bat « acheter et garder » (-6.8 % / -9.4 %)
+- ⬜ En gain, frais compris (-6.8 %)
+- ⬜ Chute max sous 15 % (16.1 %)
 
 **Pas encore d'argent réel** : toutes les cases doivent être cochées.
 
@@ -63,14 +63,14 @@ Valeur : **949.44 €** (-5.06 %) · 50 paris terminés · 6 en cours
 
 | Actif | Stratégie | Ouvert | Entrée | Prix actuel | Stop | Objectif | Proba. estimée | Latent |
 |---|---|---|---|---|---|---|---|---|
-| OR | Tendance ↓ | 24/12 08h | 3367 | 3308 | 3409 | 3295 | 47 % | +1.73 € |
-| DOT | Tendance ↓ | 25/12 20h | 0.5144 | 0.493 | 0.5396 | 0.4655 | 47 % | +10.38 € |
-| LINK | Tendance ↓ | 29/12 00h | 7.106 | 6.961 | 7.373 | 6.595 | 47 % | +3.41 € |
+| OR | Tendance ↓ | 24/12 08h | 3367 | 3351 | 3409 | 3295 | 47 % | -2.92 € |
+| DOT | Tendance ↓ | 25/12 20h | 0.5144 | 0.5205 | 0.5396 | 0.4655 | 47 % | -7.89 € |
 
 ## Dernières décisions
 
 | Quand | Actif | Stratégie | Signaux passés | Proba. gain | Espérance | Décision |
 |---|---|---|---|---|---|---|
+| 30/12 20h | ETH | Cassure | 14 | 12 % | -2.31 % | espérance négative — pas de mise |
 | 30/12 12h | ADA | Tendance ↓ | 187 | 47 % | +0.41 % | mise trop faible — pas de mise |
 | 29/12 20h | AVAX | Cassure ↓ | 99 | 26 % | -1.10 % | espérance négative — pas de mise |
 | 29/12 04h | DOGE | Cassure ↓ | 98 | 26 % | -1.06 % | espérance négative — pas de mise |
@@ -78,12 +78,12 @@ Valeur : **949.44 €** (-5.06 %) · 50 paris terminés · 6 en cours
 | 28/12 12h | LTC | Cassure ↓ | 95 | 27 % | -1.01 % | espérance négative — pas de mise |
 | 28/12 00h | LTC | Cassure ↓ | 94 | 27 % | -1.00 % | espérance négative — pas de mise |
 | 28/12 00h | LINK | Cassure ↓ | 94 | 27 % | -1.00 % | espérance négative — pas de mise |
-| 28/12 00h | DOGE | Cassure ↓ | 94 | 27 % | -1.00 % | espérance négative — pas de mise |
 
 ## Derniers trades
 
 | Actif | Stratégie | Ouvert | Fermé | Mise | Résultat | Raison |
 |---|---|---|---|---|---|---|
+| LINK | Tendance ↓ | 29/12 00h | 30/12 20h | 257 € | 🔴 -11.84 € (-4.6 %) | stop-loss |
 | DOT | Tendance ↓ | 24/12 12h | 25/12 04h | 355 € | 🔴 -20.50 € (-5.8 %) | stop-loss |
 | ADA | Tendance ↓ | 22/12 20h | 24/12 00h | 368 € | 🔴 -13.62 € (-3.7 %) | fin de baisse |
 | XRP | Tendance ↓ | 22/12 20h | 24/12 00h | 379 € | 🔴 -17.27 € (-4.6 %) | fin de baisse |
@@ -98,7 +98,6 @@ Valeur : **949.44 €** (-5.06 %) · 50 paris terminés · 6 en cours
 | DOT | Tendance ↓ | 11/12 00h | 11/12 08h | 30 € | 🔴 -1.89 € (-6.4 %) | stop-loss |
 | LTC | Tendance ↓ | 08/12 08h | 11/12 00h | 32 € | 🔴 -2.28 € (-7.2 %) | stop-loss |
 | XRP | Tendance ↓ | 08/12 08h | 09/12 08h | 384 € | 🔴 -26.64 € (-6.9 %) | stop-loss |
-| DOT | Tendance ↓ | 03/12 12h | 04/12 16h | 303 € | 🟢 +39.79 € (+13.2 %) | objectif |
 
 ---
 Test historique sur ~4 mois : voir [backtest.md](backtest.md) · Journal complet : [journal.csv](journal.csv)

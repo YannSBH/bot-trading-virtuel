@@ -5,18 +5,18 @@ Les probabilités sont estimées uniquement avec le passé de chaque décision.
 
 | | Bot | Acheter et garder | Mixte (50 % gardé) |
 |---|---|---|---|
-| Performance | **+0.50 %** | -42.83 % | -21.17 % |
-| Valeur finale | 1004.95 € | 571.72 € | 788.34 € |
+| Performance | **-1.16 %** | -39.21 % | -20.18 % |
+| Valeur finale | 988.43 € | 607.89 € | 798.16 € |
 
-30 trades · réussite 47 % · gain moyen +0.60 % par trade · chute max 8.3 %
-Signaux repérés au total (avant filtre de probabilité) : 314
+31 trades · réussite 45 % · gain moyen +0.43 % par trade · chute max 8.8 %
+Signaux repérés au total (avant filtre de probabilité) : 323
 
 | Stratégie | Paris | Réussite | Gains |
 |---|---|---|---|
 | Tendance | 0 | 0 % | +0.00 € |
 | Cassure | 0 | 0 % | +0.00 € |
 | Rebond | 0 | 0 % | +0.00 € |
-| Tendance ↓ | 30 | 47 % | -3.95 € |
+| Tendance ↓ | 31 | 45 % | -6.35 € |
 | Cassure ↓ | 0 | 0 % | +0.00 € |
 
 ![Courbe](courbe_backtest.svg)
@@ -25,15 +25,15 @@ Signaux repérés au total (avant filtre de probabilité) : 314
 
 | Période | Performance | Acheter et garder | Trades | Réussite | Chute max |
 |---|---|---|---|---|---|
-| Première moitié | +4.19 % | -31.75 % | 10 | 70 % | 3.9 % |
-| Deuxième moitié | -2.33 % | -16.70 % | 19 | 32 % | 8.3 % |
+| Première moitié | +4.29 % | -31.66 % | 11 | 73 % | 3.9 % |
+| Deuxième moitié | -4.13 % | -11.39 % | 20 | 30 % | 8.8 % |
 
 ## Par sens de pari
 
 | Sens | Paris | Réussite | Gains |
 |---|---|---|---|
 | Paris à la hausse | 0 | 0 % | +0.00 € |
-| Paris à la baisse | 30 | 47 % | -3.95 € |
+| Paris à la baisse | 31 | 45 % | -6.35 € |
 
 ⚠️ Un bon test historique ne garantit rien : seul le test en direct sur plusieurs mois compte.
 
@@ -41,6 +41,7 @@ Signaux repérés au total (avant filtre de probabilité) : 314
 
 | Actif | Stratégie | Ouvert | Fermé | Mise | Résultat | Raison |
 |---|---|---|---|---|---|---|
+| LINK | Tendance ↓ | 29/12 00h | 30/12 20h | 52 € | 🔴 -2.40 € (-4.6 %) | stop-loss |
 | DOT | Tendance ↓ | 24/12 12h | 25/12 04h | 202 € | 🔴 -11.67 € (-5.8 %) | stop-loss |
 | ADA | Tendance ↓ | 22/12 20h | 24/12 00h | 204 € | 🔴 -7.57 € (-3.7 %) | fin de baisse |
 | XRP | Tendance ↓ | 22/12 20h | 24/12 00h | 206 € | 🔴 -9.37 € (-4.6 %) | fin de baisse |
