@@ -1,14 +1,14 @@
 # 🤖 Bot de trading virtuel
 
-**Mis à jour le 01/01/2027 à 18h05** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
+**Mis à jour le 02/01/2027 à 01h51** (heure de Saint-Barth) · 9 actifs (actions + indices US) en euros · bougies de 4 h · **aucun argent réel**
 
 ## 🧠 Analyse du bot
 
-Sur 24 h, le marché monte (+0,6 % en moyenne), -0,8 % sur 7 jours. Pas de direction claire (4 en hausse, 1 en baisse, 4 indécis) : les signaux sont rares, c'est normal. Prudent : 2 signal(aux) analysé(s) en 24 h, aucun pari. Audacieux : 2 pari(s) ouvert(s) ces dernières 24 h (MICROSOFT Tendance, AMAZON Tendance). Score : Prudent -1,9 %, Audacieux -6,0 %, acheter et garder +3,7 %, Mixte +0,9 %. En tête : Prudent. À surveiller : AMAZON (Tendance).
+Sur 24 h, le marché baisse (-0,9 % en moyenne), -1,6 % sur 7 jours. Pas de direction claire (3 en hausse, 1 en baisse, 5 indécis) : les signaux sont rares, c'est normal. Score : Prudent -1,9 %, Audacieux -6,2 %, acheter et garder +2,7 %, Mixte +0,4 %. En tête : Prudent. À surveiller : MICROSOFT (Tendance).
 
 ## 🔥 Portefeuille Audacieux (parie sur tous les signaux)
 
-Valeur : **940.00 €** (-6.00 %) · 55 paris terminés · 2 en cours
+Valeur : **938.32 €** (-6.17 %) · 56 paris terminés · 1 en cours
 
 ## 👛 Portefeuille Prudent
 
@@ -32,8 +32,8 @@ Valeur : **940.00 €** (-6.00 %) · 55 paris terminés · 2 en cours
 
 | | Bot | Acheter et garder |
 |---|---|---|
-| Valeur | **981.44 €** | 1036.81 € |
-| Performance | **-1.86 %** | +3.68 % |
+| Valeur | **981.44 €** | 1027.07 € |
+| Performance | **-1.86 %** | +2.71 % |
 
 5 trades terminés · réussite 60 % · gain moyen -1.34 % par trade · chute max 2.3 %
 
@@ -53,7 +53,7 @@ Valeur : **940.00 €** (-6.00 %) · 55 paris terminés · 2 en cours
 
 - ⬜ 90 jours de test en direct (26 j)
 - ⬜ 30 paris terminés (5)
-- ⬜ Bat « acheter et garder » (-1.9 % / +3.7 %)
+- ⬜ Bat « acheter et garder » (-1.9 % / +2.7 %)
 - ⬜ En gain, frais compris (-1.9 %)
 - ✅ Chute max sous 15 % (2.3 %)
 
